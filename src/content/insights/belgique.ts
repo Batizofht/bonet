@@ -25,7 +25,7 @@ Ce guide s’adresse aux entrepreneurs et investisseurs belges qui envisagent le
 
 ## Pourquoi le Rwanda attire les entrepreneurs belges
 
-Le droit rwandais des sociétés ne prévoit pas de conditions liées à la nationalité : un entrepreneur belge immatricule sa société dans les mêmes conditions que tout autre investisseur étranger. L’administration est rapide et transparente : une société se crée en ligne, sans frais gouvernementaux ni capital minimum. Les étrangers peuvent détenir 100 % du capital dans la plupart des secteurs. Le Rwanda s’est classé deuxième en Afrique dans le dernier rapport Doing Business de la Banque mondiale et figure régulièrement parmi les pays les moins corrompus du continent. Il appartient à la Communauté d’Afrique de l’Est, qui compte désormais huit pays et plus de 300 millions d’habitants, et à la Zone de libre-échange continentale africaine. Enfin, le français reste l’une des langues officielles, même si l’anglais domine aujourd’hui les affaires.
+Le droit rwandais des sociétés ne prévoit pas de conditions liées à la nationalité : un entrepreneur belge immatricule sa société dans les mêmes conditions que tout autre investisseur étranger. L’administration est rapide et transparente : une société se crée en ligne, sans frais gouvernementaux ni capital minimum. Les étrangers peuvent détenir 100 % du capital dans la plupart des secteurs. Le Rwanda figure régulièrement parmi les pays les moins corrompus du continent. Il appartient à la Communauté d’Afrique de l’Est, qui compte désormais huit pays et plus de 300 millions d’habitants, et à la Zone de libre-échange continentale africaine. Enfin, le français reste l’une des langues officielles, même si l’anglais domine aujourd’hui les affaires.
 
 ## Les démarches, de la structure aux premières embauches
 
@@ -35,7 +35,7 @@ Viennent ensuite le compte bancaire, l’inscription à la RSSB, la sécurité s
 
 ## La fiscalité en bref
 
-L’impôt sur les sociétés est de 28 %, la TVA de 18 %, et une retenue à la source de 15 % s’applique en règle générale aux dividendes. Les investisseurs étrangers qui investissent au moins 250 000 USD peuvent demander un certificat d’investissement, qui ouvre droit selon les cas à un taux préférentiel de 15 % dans les secteurs prioritaires, à un amortissement accéléré et à des allègements douaniers. Côté belge, demandez à votre expert-comptable comment seront traités les dividendes de la filiale, notamment au regard du régime des revenus définitivement taxés, et s’il existe une convention fiscale applicable.
+L’impôt sur les sociétés est de 28 %, la TVA de 18 %, et une retenue à la source de 15 % s’applique en règle générale aux dividendes. Une société immatriculée peut demander au RDB un certificat d’investissement (frais de 500 USD, sans montant minimum pour l’enregistrement), qui ouvre droit selon les cas à un taux préférentiel de 15 % dans les secteurs prioritaires, à un amortissement accéléré et à des allègements douaniers. Côté belge, demandez à votre expert-comptable comment seront traités les dividendes de la filiale, notamment au regard du régime des revenus définitivement taxés, et s’il existe une convention fiscale applicable.
 
 ## Les secteurs qui intéressent les entrepreneurs belges
 
@@ -94,7 +94,7 @@ Le RDB vérifie puis réserve la dénomination. Les statuts sont rédigés en an
 
 ## Après l’immatriculation
 
-L’ouverture du compte bancaire est l’étape la plus longue. Les banques contrôlent chaque associé et dirigeant et, lorsque l’associé est une société, remontent jusqu’aux personnes physiques. Préparez des justificatifs de domicile, des CV et l’origine des fonds. Si votre activité est réglementée, obtenez la licence sectorielle avant de commencer : c’est l’erreur la plus fréquente. Organisez la comptabilité dès le départ, avec des déclarations mensuelles ou trimestrielles et une déclaration annuelle d’impôt sur les sociétés. Et si vous investissez au moins 250 000 USD, demandez un certificat d’investissement pour accéder aux incitations.
+L’ouverture du compte bancaire est l’étape la plus longue. Les banques contrôlent chaque associé et dirigeant et, lorsque l’associé est une société, remontent jusqu’aux personnes physiques. Préparez des justificatifs de domicile, des CV et l’origine des fonds. Si votre activité est réglementée, obtenez la licence sectorielle avant de commencer : c’est l’erreur la plus fréquente. Organisez la comptabilité dès le départ, avec des déclarations mensuelles ou trimestrielles et une déclaration annuelle d’impôt sur les sociétés. Et si votre projet peut prétendre aux incitations, demandez un certificat d’investissement auprès du RDB.
 
 ## Gérer sa société depuis la Belgique
 
@@ -186,7 +186,7 @@ Deze gids legt uit waarom Rwanda interessant is, hoe een vestiging in de praktij
 
 ## Waarom Rwanda aantrekkelijk is
 
-Het Rwandese vennootschapsrecht stelt geen voorwaarden op basis van nationaliteit: een Belgische ondernemer registreert een vennootschap zoals elke andere buitenlandse investeerder. Een vennootschap wordt online opgericht, zonder overheidskosten en zonder minimumkapitaal. Buitenlanders mogen in de meeste sectoren honderd procent van het kapitaal bezitten. Rwanda eindigde als tweede in Afrika in het laatste Doing Business-rapport van de Wereldbank en scoort consequent goed op corruptie-indexen. Het land is lid van de Oost-Afrikaanse Gemeenschap, die inmiddels acht landen en meer dan 300 miljoen inwoners telt, en van de Afrikaanse continentale vrijhandelszone. Engels is de belangrijkste zakentaal; Frans is eveneens een officiële taal.
+Het Rwandese vennootschapsrecht stelt geen voorwaarden op basis van nationaliteit: een Belgische ondernemer registreert een vennootschap zoals elke andere buitenlandse investeerder. Een vennootschap wordt online opgericht, zonder overheidskosten en zonder minimumkapitaal. Buitenlanders mogen in de meeste sectoren honderd procent van het kapitaal bezitten. Rwanda scoort consequent goed op corruptie-indexen. Het land is lid van de Oost-Afrikaanse Gemeenschap, die inmiddels acht landen en meer dan 300 miljoen inwoners telt, en van de Afrikaanse continentale vrijhandelszone. Engels is de belangrijkste zakentaal; Frans is eveneens een officiële taal.
 
 Nederlandse en Vlaamse bedrijven zijn er al actief. Heineken is via Bralirwa al decennia aanwezig, en KLM verbindt Amsterdam met Kigali, wat voor Vlaamse reizigers een handige route is.
 
@@ -202,7 +202,7 @@ De registratie gebeurt online bij het Rwanda Development Board. Het fiscaal numm
 
 ## Fiscaliteit
 
-De vennootschapsbelasting bedraagt 28 procent, de btw 18 procent, en op dividenden geldt doorgaans een bronheffing van 15 procent. Buitenlandse investeerders die minstens 250.000 dollar investeren, kunnen een investeringscertificaat aanvragen. Afhankelijk van sector en omvang geeft dat recht op een voorkeurtarief van 15 procent, versnelde afschrijvingen en douanevrijstellingen voor uitrusting. Laat uw Belgische boekhouder nagaan hoe dividenden van de Rwandese dochter in België worden behandeld, onder meer in het licht van de regeling voor definitief belaste inkomsten.
+De vennootschapsbelasting bedraagt 28 procent, de btw 18 procent, en op dividenden geldt doorgaans een bronheffing van 15 procent. Een geregistreerde vennootschap kan bij de RDB een investeringscertificaat aanvragen. De registratie kost 500 dollar en kent geen minimumbedrag. Afhankelijk van sector en omvang geeft dat recht op een voorkeurtarief van 15 procent, versnelde afschrijvingen en douanevrijstellingen voor uitrusting. Laat uw Belgische boekhouder nagaan hoe dividenden van de Rwandese dochter in België worden behandeld, onder meer in het licht van de regeling voor definitief belaste inkomsten.
 
 ## Aandachtspunten
 
@@ -258,7 +258,7 @@ Het RDB controleert en reserveert eerst de naam. De statuten worden in het Engel
 
 ## Na de oprichting
 
-De bankrekening neemt doorgaans de meeste tijd in beslag. Banken in Kigali controleren elke aandeelhouder en bestuurder en willen bij een Belgische moedervennootschap weten wie er uiteindelijk achter staat. Een volledig pakket met adresbewijzen, cv’s en een duidelijke uitleg over de herkomst van de middelen kan die termijn halveren. Is uw activiteit gereglementeerd, regel dan eerst de sectorvergunning: beginnen zonder vergunning is de meest voorkomende vermijdbare fout. Organiseer ook meteen de boekhouding, met maandelijkse of driemaandelijkse aangiften en een jaarlijkse aangifte vennootschapsbelasting. Investeert u minstens 250.000 dollar, dan is dit ook het moment om een investeringscertificaat aan te vragen.
+De bankrekening neemt doorgaans de meeste tijd in beslag. Banken in Kigali controleren elke aandeelhouder en bestuurder en willen bij een Belgische moedervennootschap weten wie er uiteindelijk achter staat. Een volledig pakket met adresbewijzen, cv’s en een duidelijke uitleg over de herkomst van de middelen kan die termijn halveren. Is uw activiteit gereglementeerd, regel dan eerst de sectorvergunning: beginnen zonder vergunning is de meest voorkomende vermijdbare fout. Organiseer ook meteen de boekhouding, met maandelijkse of driemaandelijkse aangiften en een jaarlijkse aangifte vennootschapsbelasting. Komt uw project in aanmerking voor stimulansen, dan is dit ook het moment om een investeringscertificaat aan te vragen.
 
 ## Uw dochter beheren vanuit België
 

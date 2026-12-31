@@ -1,174 +1,118 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
-import { Shield, Globe, Users, MapPin, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import HowWeWork from "@/components/HowWeWork";
 
+const SOURCES = {
+  RDB: "https://rdb.rw/one-stop-centre/",
+  RRA: "https://www.rra.gov.rw",
+  DGIE: "https://migration.gov.rw/our-services/permit/employment",
+} as const;
+
+/** Homepage: the rules investors ask about, with the agency that sets each one */
 const WhyRwandaSection = () => {
   const { i18n } = useTranslation();
   const L = (en: string, fr: string, ch: string) =>
     i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en;
 
-  const highlights = [
+  const rows: { topic: string; rule: string; source: keyof typeof SOURCES }[] = [
     {
-      stat: "RDB",
-      label: L("Company Registration", "Enregistrement d'Entreprise", "公司注册"),
-      desc: L(
-        "Certificate, TIN, and RSSB included. 100% foreign ownership permitted.",
-        "Certificat, NIF et RSSB inclus. 100% de propriété étrangère autorisée.",
-        "证书、TIN和RSSB一并办理。允许100%外资所有权。"
-      ),
+      topic: L("Company registration", "Immatriculation de société", "公司注册"),
+      rule: L("Online at RDB with no government fee. The certificate includes the tax number (TIN).", "En ligne auprès du RDB, sans frais administratifs. Le certificat comprend le numéro fiscal (NIF).", "在RDB在线办理，无政府费用。证书包含税号（TIN）。"),
+      source: "RDB",
     },
     {
-      stat: "15%",
-      label: L("Tax Incentives", "Incitations Fiscales", "税收优惠"),
-      desc: L(
-        "15% preferential corporate tax for priority sectors. Tax holidays for very large investments.",
-        "Impôt sur les sociétés préférentiel de 15 % pour les secteurs prioritaires. Exonérations pour les très grands investissements.",
-        "优先行业享受15%优惠企业所得税。超大型投资可享受免税期。"
-      ),
+      topic: L("Foreign ownership", "Détention étrangère", "外资持股"),
+      rule: L("100% foreign ownership is allowed. No local shareholder is required.", "La détention à 100 % par des étrangers est autorisée. Aucun associé local n'est exigé.", "允许外资100%持股，无需本地股东。"),
+      source: "RDB",
     },
     {
-      stat: "Cert",
-      label: L("Investment Certificate", "Certificat d'Investissement", "投资证书"),
-      desc: L(
-        "Fast-track RDB certification unlocks tax exemptions and investor protections.",
-        "La certification RDB accélérée débloque des exonérations fiscales et des protections d'investisseurs.",
-        "快速获得RDB认证，解锁税收豁免和投资者保护。"
-      ),
+      topic: L("Investment registration", "Enregistrement de l'investissement", "投资登记"),
+      rule: L("No minimum amount to register a project. RDB's registration fee is USD 500.", "Aucun montant minimum pour enregistrer un projet. Les frais d'enregistrement du RDB sont de 500 USD.", "登记项目无最低金额要求。RDB登记费为500美元。"),
+      source: "RDB",
     },
     {
-      stat: "100%",
-      label: L("Licensing", "Licences", "许可证"),
-      desc: L(
-        "All permits handled: trade licenses, sector-specific, work permits, residency.",
-        "Tous les permis gérés : licences commerciales, sectorielles, permis de travail, résidence.",
-        "所有许可证均办理：营业执照、行业许可、工作许可、居留许可。"
-      ),
+      topic: L("Corporate income tax", "Impôt sur les sociétés", "企业所得税"),
+      rule: L("28% standard rate. 15% for qualifying investments in priority sectors such as exports, energy, transport and ICT.", "Taux normal de 28 %. 15 % pour les investissements éligibles dans les secteurs prioritaires (exportation, énergie, transport, TIC).", "标准税率28%。出口、能源、交通、信息通信等优先行业的合格投资适用15%。"),
+      source: "RRA",
     },
     {
-      stat: "1.6B+",
-      label: L("Market Access", "Accès au Marché", "市场准入"),
-      desc: L(
-        "EAC, COMESA, EU, AfCFTA — reach 1.6+ billion consumers.",
-        "EAC, COMESA, UE, ZLECAf — accès à plus de 1,6 milliard de consommateurs.",
-        "东非共同体、康迈萨、欧盟、非洲自贸区——覆盖16亿+消费者。"
-      ),
+      topic: L("International headquarters", "Siège international", "国际总部"),
+      rule: L("0% corporate income tax for qualifying investments of USD 10 million or more.", "Impôt sur les sociétés à 0 % pour les investissements éligibles de 10 millions USD ou plus.", "合格投资达1000万美元及以上，企业所得税为0%。"),
+      source: "RDB",
     },
     {
-      stat: "1",
-      label: L("One Team", "Une Équipe", "一站式团队"),
-      desc: L(
-        "Single point of contact for registration, compliance, housing, transport, operations.",
-        "Point de contact unique pour l'immatriculation, la conformité, le logement, le transport, les opérations.",
-        "一个联络点，负责注册、合规、住房、交通、运营。"
-      ),
+      topic: L("VAT", "TVA", "增值税"),
+      rule: L("18% standard rate.", "Taux normal de 18 %.", "标准税率18%。"),
+      source: "RRA",
     },
     {
-      stat: "15+",
-      label: L("Built for Foreigners", "Conçu pour les Étrangers", "专为外籍人士"),
-      desc: L(
-        "Clients from 15+ countries. We understand the unique needs of international investors.",
-        "Clients de 15+ pays. Nous comprenons les besoins uniques des investisseurs internationaux.",
-        "服务来自15+国家的客户。我们深刻理解国际投资者的独特需求。"
-      ),
+      topic: L("Skilled worker permit", "Permis de travailleur qualifié", "技术工人许可"),
+      rule: L("Class H1 or H2: RWF 150,000, valid for up to three years (H1) or two years (H2).", "Classe H1 ou H2 : 150 000 RWF, valable jusqu'à trois ans (H1) ou deux ans (H2).", "H1或H2类：150,000卢旺达法郎，有效期最长三年（H1）或两年（H2）。"),
+      source: "DGIE",
     },
-    {
-      stat: L("Free", "Gratuit", "免费"),
-      label: L("Consultation", "Consultation", "咨询"),
-      desc: L(
-        "No-obligation 30-minute call. Clear roadmap for your Rwanda market entry.",
-        "Appel de 30 minutes sans engagement. Feuille de route claire pour votre entrée sur le marché rwandais.",
-        "无需承诺的30分钟通话。清晰制定您的卢旺达市场进入路线图。"
-      ),
-    },
-  ];
-
-  const features = [
-    { icon: Users, text: L("Built for foreign professionals", "Conçu pour les professionnels étrangers", "专为外籍专业人士服务") },
-    { icon: Shield, text: L("Full compliance & licensing handled", "Conformité complète et licences gérées", "全面处理合规与许可证事务") },
-    { icon: MapPin, text: L("Office, housing, transport — all arranged", "Bureau, logement, transport — tout organisé", "办公室、住房、交通——一应俱全") },
-    { icon: Globe, text: L("Clients from 15+ countries served", "Clients de plus de 15 pays servis", "服务来自15+国家的客户") },
   ];
 
   return (
     <>
-      {/* The opportunity */}
       <section className="border-t border-line bg-white py-16 md:py-24">
         <div className="container-x">
-          <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-            <div className="lg:sticky lg:top-32 lg:self-start">
-              <p className="eyebrow">{L("The Opportunity", "L'Opportunité", "投资机遇")}</p>
-              <h2 className="h-display mt-3 text-[1.75rem] sm:text-[2rem] md:text-[2.35rem]">
-                {L("Why Rwanda and Why With Us", "Pourquoi le Rwanda et Pourquoi Nous", "为什么选择卢旺达和我们")}
-              </h2>
-              <p className="lead mt-6">
-                {L(
-                  "Rwanda ranked second in Africa for ease of doing business in the World Bank's last Doing Business report. We turn that advantage into a working company, a team and a home for you.",
-                  "Le Rwanda s'est classé 2e en Afrique dans le dernier rapport Doing Business de la Banque mondiale. Nous transformons cet avantage en une entreprise opérationnelle, une équipe et un foyer pour vous.",
-                  "在世界银行最新一期《营商环境报告》中，卢旺达位列非洲第二。我们将这一优势转化为您的公司、团队与家园。"
-                )}
-              </p>
-              <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-[10px] lg:block">
-                <Image src="/assets/images/cert.jpg" alt="Kigali Convention Centre and Radisson Blu, Kigali" fill sizes="480px" className="object-cover" />
-              </div>
-              <Link href="/investment" className="link-arrow mt-7">
-                {L("Explore Investment Services", "Explorer les services d'investissement", "探索投资服务")}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="hairline-grid sm:grid-cols-2">
-              {highlights.map((h, i) => (
-                <div key={i} className="p-6 md:p-7">
-                  <div className="font-display text-[1.5rem] font-semibold leading-none text-gold-600">{h.stat}</div>
-                  <h3 className="mt-4 text-[1rem] font-semibold text-ink-900">{h.label}</h3>
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-ink-500">{h.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why us */}
-      <section className="bg-ink-900 py-16 text-white md:py-24">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[10px]">
-            <Image src="/assets/images/kiga1.jpeg" alt="Kigali city centre at dusk" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
-          </div>
-
-          <div>
-            <p className="eyebrow eyebrow-light">{L("Your Partner", "Votre Partenaire", "您的合作伙伴")}</p>
-            <h2 className="h-display mt-3 !text-white text-[1.75rem] sm:text-[2rem] md:text-[2.35rem]">
-              {L("Why Do It With Us?", "Pourquoi Nous Choisir ?", "为什么选择我们？")}
+          <div className="max-w-3xl">
+            <h2 className="h-display text-[1.75rem] sm:text-[2rem] md:text-[2.35rem]">
+              {L("The rules for investors in Rwanda, in brief", "Les règles pour les investisseurs au Rwanda, en bref", "卢旺达投资规定一览")}
             </h2>
-            <p className="mt-5 text-[1.05rem] leading-relaxed text-white/70">
+            <p className="lead mt-4">
               {L(
-                "We handle everything — from company registration to daily operations. One team. One contact. Zero bureaucracy for you.",
-                "Nous gérons tout — de l'immatriculation de l'entreprise aux opérations quotidiennes. Une équipe. Un contact. Zéro bureaucratie pour vous.",
-                "我们处理一切——从公司注册到日常运营。一个团队，一个联系人，零繁文缛节。"
+                "These are the questions we are asked first. Each answer names the government agency that sets the rule, so you can check it.",
+                "Voici les questions que l'on nous pose en premier. Chaque réponse cite l'administration qui fixe la règle, afin que vous puissiez la vérifier.",
+                "这些是客户最先问到的问题。每条答案都注明了制定规则的政府机构，便于您核实。"
               )}
             </p>
-            <ul className="mt-8 border-t border-white/10">
-              {features.map((f, i) => (
-                <li key={i} className="flex items-center gap-4 border-b border-white/10 py-4">
-                  <f.icon className="h-5 w-5 shrink-0 text-gold-500" />
-                  <span className="text-[15px] text-white/85">{f.text}</span>
-                </li>
-              ))}
-              <li className="flex items-center gap-4 border-b border-white/10 py-4">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-gold-500" />
-                <span className="text-[15px] text-white/85">{L("Free 30-Min Consultation — no obligation, clear roadmap", "Consultation gratuite de 30 minutes — sans engagement", "免费30分钟咨询——无需承诺，清晰路线图")}</span>
-              </li>
-            </ul>
-            <Link href="/consulting" className="btn btn-gold btn-lg mt-8">
-              {L("Explore Consulting Services", "Explorer les services de conseil", "探索咨询服务")}
+          </div>
+
+          <div className="mt-10 overflow-x-auto rounded-[10px] border border-line">
+            <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
+              <thead>
+                <tr className="bg-sand text-[13px] text-ink-600">
+                  <th scope="col" className="px-5 py-3.5 font-display font-semibold">{L("Topic", "Sujet", "事项")}</th>
+                  <th scope="col" className="px-5 py-3.5 font-display font-semibold">{L("What applies", "Règle applicable", "适用规定")}</th>
+                  <th scope="col" className="px-5 py-3.5 font-display font-semibold">{L("Set by", "Fixé par", "制定机构")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.topic} className="border-t border-line align-top">
+                    <th scope="row" className="w-[26%] px-5 py-4 font-display text-[14.5px] font-semibold text-ink-900">{r.topic}</th>
+                    <td className="px-5 py-4 leading-relaxed text-ink-600">{r.rule}</td>
+                    <td className="w-[90px] px-5 py-4">
+                      <a href={SOURCES[r.source]} target="_blank" rel="noopener noreferrer" className="font-medium text-ink-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-700">
+                        {r.source}
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[13.5px] text-ink-400">
+              {L(
+                "Checked in December 2026. Incentives apply to qualifying investments and are confirmed by RDB case by case.",
+                "Vérifié en décembre 2026. Les incitations s'appliquent aux investissements éligibles et sont confirmées au cas par cas par le RDB.",
+                "信息核实于2026年12月。优惠政策适用于合格投资，由RDB逐案确认。"
+              )}
+            </p>
+            <Link href="/investment" className="link-arrow shrink-0">
+              {L("Investment certificate and incentives", "Certificat d'investissement et incitations", "投资证书与优惠政策")}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
+
+      <HowWeWork dark />
     </>
   );
 };

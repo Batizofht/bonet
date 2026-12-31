@@ -76,8 +76,7 @@ export default async function MarketHub({ params }: Props) {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950/95 via-ink-950/80 to-ink-950/40" />
         <div className="container-x pb-16 pt-16 md:pb-24 md:pt-24">
           <Breadcrumbs light items={[{ name: m.hub.home, href: "/" }, { name: m.hub.eyebrow }]} />
-          <p className="eyebrow eyebrow-light mt-8">{m.hub.eyebrow}</p>
-          <h1 className="h-display mt-3 max-w-3xl !text-white text-[2.1rem] sm:text-[2.6rem] md:text-[3.1rem]">{m.hub.title}</h1>
+          <h1 className="h-display mt-8 max-w-3xl !text-white text-[2.1rem] sm:text-[2.6rem] md:text-[3.1rem]">{m.hub.title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{m.hub.intro}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href="/contact" size="lg">{m.hub.ctaButton}</ButtonLink>
@@ -94,8 +93,8 @@ export default async function MarketHub({ params }: Props) {
                 <Image src={lead.image} alt={lead.imageAlt} fill sizes="(min-width: 1024px) 660px, 100vw" className="object-cover" />
               </div>
               <div className="flex flex-col justify-center p-8 md:p-10">
-                <p className="eyebrow">{lead.category}</p>
-                <h2 className="mt-3 text-[1.5rem] font-semibold leading-snug text-ink-900 group-hover:text-gold-700 md:text-[1.8rem]">{lead.title}</h2>
+                <p className="text-[13.5px] font-medium text-gold-700">{lead.category}</p>
+                <h2 className="mt-2 text-[1.5rem] font-semibold leading-snug text-ink-900 group-hover:text-gold-700 md:text-[1.8rem]">{lead.title}</h2>
                 <p className="mt-5 text-[15.5px] leading-relaxed text-ink-600">{lead.description}</p>
                 <p className="mt-6 flex items-center gap-4 text-[13px] text-ink-500">
                   <time dateTime={lead.date}>{formatDate(lead.date, lead.lang)}</time>
@@ -113,7 +112,7 @@ export default async function MarketHub({ params }: Props) {
                   <Image src={a.image} alt={a.imageAlt} fill sizes="(min-width: 1024px) 300px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-gold-700">{a.category}</p>
+                  <p className="text-[13px] font-medium text-gold-700">{a.category}</p>
                   <h3 className="mt-2 text-[1.05rem] font-semibold leading-snug text-ink-900 group-hover:text-gold-700">{a.title}</h3>
                   <p className="mt-auto pt-5 text-[13px] text-ink-500">{a.readMinutes} {uiFor(a.lang).min}</p>
                 </div>
@@ -122,7 +121,7 @@ export default async function MarketHub({ params }: Props) {
           </div>
 
           <div className="mt-16 border-t border-line pt-10">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ink-500">{ui.insights}</p>
+            <p className="font-display text-[1.05rem] font-semibold text-ink-900">{ui.insights}</p>
             <div className="mt-4 flex flex-wrap gap-2.5">
               {MARKETS.filter((x) => x.slug !== m.slug).map((x) => (
                 <Link key={x.slug} href={`/${x.slug}`} className="rounded-md border border-line bg-white px-4 py-2 text-[14px] font-medium text-ink-800 transition-colors hover:border-ink-900">

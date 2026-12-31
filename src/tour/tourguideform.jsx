@@ -94,7 +94,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
       return;
     }
     if (!values.travelDates || values.travelDates.length !== 2 || !values.travelDates[0] || !values.travelDates[1]) {
-      modernToast.error("❌ Please select both start and end dates for your travel.");
+      modernToast.error("Please select both start and end dates for your trip.");
       return;
     }
     try {
@@ -123,7 +123,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
         payload
       );
 
-      modernToast.success("🎉 Tour guide request submitted successfully!");
+      modernToast.success("Tour guide request sent. We will reply within one working day.");
       setValues({
         fullName: "",
         email: "",
@@ -152,7 +152,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
       }
     } catch (error) {
       console.error(error);
-      modernToast.error("❌ Failed to submit tour guide request.");
+      modernToast.error("Your request could not be sent. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -215,7 +215,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
       <div className="bg-white rounded-xl p-8 border border-gray-200">
         <div className="text-center mb-8">
           <h1 className="text-2xl font-bold text-gray-800 mb-2">
-            {L("Tour Guide Request","Demande de guide touristique","导游请求")}
+            {L("Tour guide request","Demande de guide touristique","导游请求")}
           </h1>
         </div>
 
@@ -226,10 +226,10 @@ const TourGuideForm = ({ onTourSubmit }) => {
                 {/* Personal Information */}
                 <div className="mb-8">
                   <SectionTitle icon={<User className="w-5 h-5" />}>
-                    {L("Personal Information","Informations personnelles","个人信息")}
+                    {L("Your details","Informations personnelles","个人信息")}
                   </SectionTitle>
                   <div className="grid grid-cols-1 gap-4">
-                    <Field label={L("Full Name","Nom complet","全名")} required error={errors.fullName}>
+                    <Field label={L("Full name","Nom complet","全名")} required error={errors.fullName}>
                       <TextInput
                         icon={<User className="w-4 h-4" />}
                         placeholder={L("Enter your full name","Entrez votre nom complet","输入您的全名")}
@@ -239,7 +239,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
                       />
                     </Field>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <Field label={L("Email Address","Adresse e-mail","电子邮件地址")} required error={errors.email}>
+                      <Field label={L("Email address","Adresse e-mail","电子邮件地址")} required error={errors.email}>
                         <TextInput
                           icon={<Mail className="w-4 h-4" />}
                           placeholder="your.email@example.com"
@@ -248,7 +248,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
                           error={errors.email}
                         />
                       </Field>
-                      <Field label={L("Phone Number","Numéro de téléphone","电话号码")} required error={errors.phone}>
+                      <Field label={L("Phone number","Numéro de téléphone","电话号码")} required error={errors.phone}>
                         <TextInput
                           icon={<Phone className="w-4 h-4" />}
                           placeholder="+250 78X XXX XXX"
@@ -258,7 +258,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
                         />
                       </Field>
                     </div>
-                    <Field label={L("Preferred Language","Langue préférée","首选语言")} required error={errors.language}>
+                    <Field label={L("Preferred language","Langue préférée","首选语言")} required error={errors.language}>
                       <Select
                         value={values.language || undefined}
                         onChange={(v) => set("language", v)}
@@ -273,10 +273,10 @@ const TourGuideForm = ({ onTourSubmit }) => {
                 {/* Tour Details */}
                 <div className="mb-8">
                   <SectionTitle icon={<Calendar className="w-5 h-5" />}>
-                    {L("Tour Details","Détails de la visite","旅游详情")}
+                    {L("Your trip","Détails de la visite","旅游详情")}
                   </SectionTitle>
                   <div className="grid grid-cols-1 gap-4">
-                    <Field label={L("Destinations to Visit","Destinations à visiter","目的地")} required error={errors.destinations}>
+                    <Field label={L("Places you want to visit","Destinations à visiter","目的地")} required error={errors.destinations}>
                       <TextInput
                         icon={<MapPin className="w-4 h-4" />}
                         placeholder={L("e.g., Volcanoes National Park, Lake Kivu, Kigali City","ex. : Parc des Volcans, Lac Kivu, Kigali","如：火山国家公园、基伍湖、基加利")}
@@ -285,7 +285,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
                         error={errors.destinations}
                       />
                     </Field>
-                    <Field label={L("Travel Dates","Dates de voyage","旅行日期")} required error={errors.travelDates}>
+                    <Field label={L("Travel dates","Dates de voyage","旅行日期")} required error={errors.travelDates}>
                       <DateRangePicker
                         value={values.travelDates}
                         onChange={(v) => set("travelDates", v)}
@@ -294,7 +294,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
                         endPlaceholder={L('End date','Date de fin','结束日期')}
                       />
                     </Field>
-                    <Field label={L("Number of Travelers","Nombre de voyageurs","旅行人数")} required error={errors.travelers}>
+                    <Field label={L("Number of travellers","Nombre de voyageurs","旅行人数")} required error={errors.travelers}>
                       <NumberInput
                         min={1}
                         max={50}
@@ -313,10 +313,10 @@ const TourGuideForm = ({ onTourSubmit }) => {
                 {/* Tour Preferences */}
                 <div className="mb-8">
                   <SectionTitle icon={<Globe className="w-5 h-5" />}>
-                    {L("Tour Preferences","Préférences de visite","旅游偏好")}
+                    {L("Type of tour","Préférences de visite","旅游偏好")}
                   </SectionTitle>
                   <div className="grid grid-cols-1 gap-4">
-                    <Field label={L("Tour Type","Type de visite","旅游类型")} required error={errors.tourType}>
+                    <Field label={L("Tour type","Type de visite","旅游类型")} required error={errors.tourType}>
                       <Select
                         multiple
                         value={values.tourType}
@@ -327,7 +327,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
                       />
                     </Field>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <Field label={L("Activity Level","Niveau d'activité","活动强度")} required error={errors.activityLevel}>
+                      <Field label={L("Activity level","Niveau d'activité","活动强度")} required error={errors.activityLevel}>
                         <Select
                           value={values.activityLevel || undefined}
                           onChange={(v) => set("activityLevel", v)}
@@ -336,7 +336,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
                           error={errors.activityLevel}
                         />
                       </Field>
-                      <Field label={L("Tour Duration","Durée de la visite","旅游时长")} required error={errors.duration}>
+                      <Field label={L("Tour duration","Durée de la visite","旅游时长")} required error={errors.duration}>
                         <Select
                           value={values.duration || undefined}
                           onChange={handleDurationSelect}
@@ -347,7 +347,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
                       </Field>
                     </div>
                     {durationType === "multiple_days" && (
-                      <Field label={L("Number of Days","Nombre de jours","天数")} required error={errors.number_of_days}>
+                      <Field label={L("Number of days","Nombre de jours","天数")} required error={errors.number_of_days}>
                         <NumberInput
                           min={2}
                           max={30}
@@ -364,10 +364,10 @@ const TourGuideForm = ({ onTourSubmit }) => {
                 {/* Budget & Transport */}
                 <div className="mb-8">
                   <SectionTitle icon={<DollarSign className="w-5 h-5" />}>
-                    {L("Budget & Transport","Budget et transport","预算与交通")}
+                    {L("Budget and transport","Budget et transport","预算与交通")}
                   </SectionTitle>
                   <div className="grid grid-cols-1 gap-4">
-                    <Field label={L("Budget Range","Fourchette de budget","预算范围")} required error={errors.budget}>
+                    <Field label={L("Budget range","Fourchette de budget","预算范围")} required error={errors.budget}>
                       <Select
                         value={values.budget || undefined}
                         onChange={handleBudgetSelect}
@@ -377,7 +377,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
                       />
                     </Field>
                     {isCustomBudget && (
-                      <Field label={L("Custom Budget Amount","Montant du budget personnalisé","自定义预算金额")} required error={errors.estimatedBudget}>
+                      <Field label={L("Your budget amount","Montant du budget personnalisé","自定义预算金额")} required error={errors.estimatedBudget}>
                         <NumberInput
                           icon={<DollarSign className="w-4 h-4" />}
                           placeholder={L("Enter your total budget","Entrez votre budget total","输入您的总预算")}
@@ -387,7 +387,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
                         />
                       </Field>
                     )}
-                    <Field label={L("Preferred Transport","Transport préféré","首选交通")}>
+                    <Field label={L("Preferred transport","Transport préféré","首选交通")}>
                       <Select
                         value={values.transport || undefined}
                         onChange={(v) => set("transport", v)}
@@ -401,10 +401,10 @@ const TourGuideForm = ({ onTourSubmit }) => {
                 {/* Additional Services */}
                 <div className="mb-8">
                   <SectionTitle icon={<Lightbulb className="w-5 h-5" />}>
-                    {L("Additional Services","Services supplémentaires","附加服务")}
+                    {L("Additional services","Services supplémentaires","附加服务")}
                   </SectionTitle>
                   <div className="grid grid-cols-1 gap-4">
-                    <Field label={L("Additional Services","Services supplémentaires","附加服务")}>
+                    <Field label={L("Additional services","Services supplémentaires","附加服务")}>
                       <Select
                         multiple
                         value={values.addons}
@@ -413,7 +413,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
                         placeholder={L("Select additional services (optional)","Services supplémentaires (optionnel)","选择附加服务（可选）")}
                       />
                     </Field>
-                    <Field label={L("Special Requests","Demandes spéciales","特殊要求")}>
+                    <Field label={L("Special requests","Demandes spéciales","特殊要求")}>
                       <TextArea
                         rows={4}
                         placeholder={L("Any special requirements, specific interests, dietary restrictions, or additional information...","Exigences spéciales, intérêts particuliers, restrictions alimentaires...","任何特殊要求、特定兴趣、饮食限制或附加信息...")}
@@ -429,7 +429,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
             {/* Submit Button */}
             <div className="mt-8 text-center">
               <SubmitButton loading={isLoading} className="px-16">
-                {isLoading ? L('Submitting Your Request...','Envoi en cours...','提交中...') : L('Submit Tour Request','Soumettre la demande de visite','提交旅游请求')}
+                {isLoading ? L('Sending your request','Envoi en cours','提交中') : L('Send tour request','Soumettre la demande de visite','提交旅游请求')}
               </SubmitButton>
             </div>
           </form>

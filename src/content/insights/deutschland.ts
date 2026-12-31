@@ -25,7 +25,7 @@ Dieser Leitfaden richtet sich an Geschäftsführer, Investoren und Gründer aus 
 
 ## Was deutsche Unternehmen an Ruanda schätzen
 
-Das Erste, was deutsche Besucher nach ihrer ersten Reise berichten, ist, dass die Dinge funktionieren. Im letzten Doing-Business-Bericht der Weltbank, erschienen 2020, lag Ruanda auf Platz 2 in Afrika, nur hinter Mauritius. Das Land gilt regelmäßig als eines der korruptionsärmsten des Kontinents. Firmengründung, Steuererklärungen und viele Genehmigungen laufen über Online-Portale mit veröffentlichten Gebühren. Für ein Unternehmen mit Compliance-Abteilung und Pflichten aus dem Lieferkettensorgfaltspflichtengesetz ist diese Transparenz keine Nebensache, sondern Voraussetzung für eine Investitionsentscheidung.
+Das Erste, was deutsche Besucher nach ihrer ersten Reise berichten, ist, dass die Dinge funktionieren. Das Land gilt regelmäßig als eines der korruptionsärmsten des Kontinents. Firmengründung, Steuererklärungen und viele Genehmigungen laufen über Online-Portale mit veröffentlichten Gebühren. Für ein Unternehmen mit Compliance-Abteilung und Pflichten aus dem Lieferkettensorgfaltspflichtengesetz ist diese Transparenz keine Nebensache, sondern Voraussetzung für eine Investitionsentscheidung.
 
 Das Zweite ist die Offenheit für ausländisches Kapital. In den meisten Branchen ist eine hundertprozentige ausländische Beteiligung erlaubt, ein Mindestkapital gibt es für private Gesellschaften nicht, und Investitionsanreize sind gesetzlich geregelt statt im Einzelfall verhandelt.
 
@@ -55,7 +55,7 @@ Der Binnenmarkt ist klein; die tragfähigsten Konzepte bedienen die Region. Ruan
 
 ## Steuern im Überblick
 
-Der reguläre Körperschaftsteuersatz beträgt 28 Prozent, die Mehrwertsteuer 18 Prozent. Ausländische Investoren, die mindestens 250.000 US-Dollar investieren, können beim RDB ein Investitionszertifikat beantragen. Je nach Branche und Volumen eröffnet es einen Vorzugssatz von 15 Prozent, eine Sonderabschreibung von 50 Prozent im ersten Jahr, Zollerleichterungen für Anlagen und erleichterte Aufenthaltstitel. Auf deutscher Seite sollten die Behandlung von Dividenden und die Hinzurechnungsbesteuerung früh mit dem Steuerberater geklärt werden. Details finden Sie in [Steuern und Investitionsanreize in Ruanda](/deutschland/steuern-und-investitionsanreize-in-ruanda).
+Der reguläre Körperschaftsteuersatz beträgt 28 Prozent, die Mehrwertsteuer 18 Prozent. Eine eingetragene Gesellschaft kann beim RDB ein Investitionszertifikat beantragen. Die Registrierung kostet 500 US-Dollar; einen Mindestbetrag verlangt das RDB dafür nicht. Je nach Branche und Volumen eröffnet es einen Vorzugssatz von 15 Prozent, eine Sonderabschreibung von 50 Prozent im ersten Jahr, Zollerleichterungen für Anlagen und erleichterte Aufenthaltstitel. Auf deutscher Seite sollten die Behandlung von Dividenden und die Hinzurechnungsbesteuerung früh mit dem Steuerberater geklärt werden. Details finden Sie in [Steuern und Investitionsanreize in Ruanda](/deutschland/steuern-und-investitionsanreize-in-ruanda).
 
 ## Ein realistisches Beispiel
 
@@ -125,7 +125,7 @@ Am meisten Zeit kostet erfahrungsgemäß das Bankkonto. Die Banken in Kigali pr�
 
 Ist Ihre Tätigkeit reguliert, folgt die Branchenlizenz. Finanzdienstleistungen, Energie, Telekommunikation, Gesundheitsprodukte, Transport und Tourismus haben jeweils eigene Aufsichtsbehörden, und manche Lizenzen dauern länger als die Gründung selbst. Wer vor Erteilung der Lizenz tätig wird, macht den häufigsten vermeidbaren Fehler.
 
-Denken Sie schließlich vom ersten Tag an die Buchhaltung: monatliche oder quartalsweise Steuererklärungen und die jährliche Körperschaftsteuererklärung. Wer mindestens 250.000 US-Dollar investiert, sollte jetzt das Investitionszertifikat beantragen; siehe [Steuern und Investitionsanreize in Ruanda](/deutschland/steuern-und-investitionsanreize-in-ruanda).
+Denken Sie schließlich vom ersten Tag an die Buchhaltung: monatliche oder quartalsweise Steuererklärungen und die jährliche Körperschaftsteuererklärung. Wer für Investitionsanreize infrage kommt, sollte jetzt das Investitionszertifikat beantragen; siehe [Steuern und Investitionsanreize in Ruanda](/deutschland/steuern-und-investitionsanreize-in-ruanda).
 
 ## Die Tochter aus Deutschland führen
 
@@ -172,7 +172,7 @@ Der reguläre Körperschaftsteuersatz beträgt 28 Prozent; das 2023 verabschiede
 
 ## Das Investitionszertifikat als Schlüssel
 
-Die meisten Vorteile erhält man nicht schon dadurch, dass man eine ruandische Gesellschaft besitzt. Sie setzen ein Investitionszertifikat des Rwanda Development Board voraus. Ausländische Investoren müssen dafür in der Regel mindestens 250.000 US-Dollar investieren. Das Zertifikat hat auch außersteuerliche Vorteile: Es erleichtert Aufenthaltstitel für Investoren und Schlüsselpersonal und öffnet den Zugang zum Investorenbetreuungsteam des RDB, das hilft, wenn eine Genehmigung hängt.
+Die meisten Vorteile erhält man nicht schon dadurch, dass man eine ruandische Gesellschaft besitzt. Sie setzen ein Investitionszertifikat des Rwanda Development Board voraus. Für die Registrierung verlangt das RDB keinen Mindestbetrag, die Gebühr beträgt 500 US-Dollar; jeder Anreiz hat dann eigene Voraussetzungen. Das Zertifikat hat auch außersteuerliche Vorteile: Es erleichtert Aufenthaltstitel für Investoren und Schlüsselpersonal und öffnet den Zugang zum Investorenbetreuungsteam des RDB, das hilft, wenn eine Genehmigung hängt.
 
 Der Antrag umfasst einen Businessplan mit realistischem Investitionszeitplan, Finanzierungsnachweise, die Gründungsunterlagen der Gesellschaft und eine Planung der geschaffenen Arbeitsplätze. Für manche Branchen kommen technische oder Umweltgutachten hinzu.
 
@@ -184,7 +184,7 @@ Die genauen Schwellenwerte und Listen stehen im Investitionsgesetz und seinen Du
 
 ## Was ein Mittelständler realistisch nutzt
 
-Für Investitionen zwischen 250.000 US-Dollar und einigen Millionen sind der Nullsatz und die Steuerbefreiung eher Theorie. Die Vorteile, die tatsächlich etwas bewirken, sind bescheidener und verlässlicher.
+Für Investitionen deutlich unter den Schwellen von 10 und 50 Millionen US-Dollar sind der Nullsatz und die Steuerbefreiung eher Theorie. Die Vorteile, die tatsächlich etwas bewirken, sind bescheidener und verlässlicher.
 
 Ein Beispiel: Ein Hersteller von Solartechnik aus Nordrhein-Westfalen investiert 1,5 Millionen US-Dollar in eine Montage- und Serviceeinheit in Kigali. Als registrierter Investor in der Prioritätsbranche Energie kann er den Vorzugssatz von 15 Prozent statt 28 Prozent erhalten. Er kann die Hälfte der Anschaffungskosten seiner Anlagen im ersten Jahr absetzen, was die Liquidität in der Anlaufphase deutlich entlastet, und die Anlagen mit Zollerleichterungen einführen. Sein Zertifikat erleichtert zudem die Aufenthaltserlaubnis für den deutschen Werksleiter. Keiner dieser Vorteile ist für sich spektakulär, zusammen verkürzen sie die Amortisationszeit aber um Jahre.
 
@@ -205,7 +205,7 @@ Nennen Sie uns Branche und Investitionsvolumen: In einem [kostenlosen Erstgespr�
     faqs: [
       { q: "Wie hoch ist die Körperschaftsteuer in Ruanda?", a: "Der Regelsatz beträgt 28 % seit dem Einkommensteuergesetz von 2023. Für qualifizierte Investoren gibt es Vorzugssätze von 15 %, 3 % und 0 %." },
       { q: "Wie hoch ist die Mehrwertsteuer in Ruanda?", a: "Der reguläre Mehrwertsteuersatz in Ruanda beträgt 18 %." },
-      { q: "Ab welcher Investition gibt es Steuervorteile?", a: "Für die meisten Anreize ist ein Investitionszertifikat des RDB nötig, für das ausländische Investoren in der Regel mindestens 250.000 US-Dollar investieren müssen." },
+      { q: "Ab welcher Investition gibt es Steuervorteile?", a: "Für die meisten Anreize ist ein Investitionszertifikat des RDB nötig. Die Registrierung kostet 500 US-Dollar und setzt keinen Mindestbetrag voraus. Schwellen gelten für einzelne Anreize, etwa 10 Millionen US-Dollar für den Nullsatz und 50 Millionen US-Dollar für die siebenjährige Steuerbefreiung." },
     ],
   },
   {

@@ -25,7 +25,7 @@ This guide explains how that works in practice, from the first strategic decisio
 
 ## Why Rwanda gets on American shortlists
 
-Rwanda is a country of roughly fourteen million people that has spent the past two decades building institutions investors can rely on. In the World Bank's final Doing Business report, published in 2020, it ranked 38th in the world and second in Africa, behind only Mauritius. It is consistently rated among the least corrupt countries on the continent, and government fees are paid through official digital channels rather than in cash at a counter. For a US company with a compliance team and a Foreign Corrupt Practices Act policy, that last point matters a great deal.
+Rwanda is a country of roughly fourteen million people that has spent the past two decades building institutions investors can rely on. It is consistently rated among the least corrupt countries on the continent, and government fees are paid through official digital channels rather than in cash at a counter. For a US company with a compliance team and a Foreign Corrupt Practices Act policy, that last point matters a great deal.
 
 English is a working language of government, banking and business, alongside Kinyarwanda, French and Swahili, so contracts, filings and correspondence can all be handled in English. There is also a legal framework specific to American capital: the US–Rwanda Bilateral Investment Treaty, in force since 2012, which commits both governments to fair and equitable treatment of investors, free transfer of investment-related funds, and access to international arbitration if a dispute with the state arises.
 
@@ -49,7 +49,7 @@ The speed of incorporation surprises many Americans. What takes longer, and dese
 
 ## Do you qualify for an investment certificate?
 
-If you are investing at least USD 250,000 as a foreign investor, you can apply to RDB for an investment certificate. That certificate is the gateway to most of Rwanda's incentives. Depending on your sector and the size of the project, it can unlock a preferential corporate income tax rate of 15% in priority sectors instead of the standard 28%, accelerated depreciation in the first year, customs relief on certain equipment and smoother immigration for you and your key staff. Much larger projects can qualify for tax holidays or rates lower still.
+Once your company is registered, you can apply to RDB for an investment certificate. RDB sets no minimum investment for registration, and the fee is USD 500. That certificate is the gateway to most of Rwanda's incentives. Depending on your sector and the size of the project, it can unlock a preferential corporate income tax rate of 15% in priority sectors instead of the standard 28%, accelerated depreciation in the first year, customs relief on certain equipment and smoother immigration for you and your key staff. Much larger projects can qualify for tax holidays or rates lower still.
 
 The application needs a business plan with an investment schedule, evidence of funds and a projection of the jobs you will create. We usually prepare it in parallel with incorporation so that the certificate arrives shortly after the company exists. Our guide to [Rwanda's tax incentives for American investors](/us/rwanda-tax-incentives-for-american-investors) explains what each incentive requires.
 
@@ -89,7 +89,7 @@ Bonet Elite Services is a Kigali-based team that handles the whole sequence: inc
       { q: "Can an American own 100% of a company in Rwanda?", a: "Yes. Rwanda allows 100% foreign ownership in most sectors, and there is no requirement for a local partner or local shareholder." },
       { q: "Do I need to travel to Rwanda to register a company?", a: "No. Incorporation with the Rwanda Development Board can be completed remotely using scanned documents. Some later steps, such as opening a bank account, may require a visit or a power of attorney." },
       { q: "Is there a tax treaty between the United States and Rwanda?", a: "There is no income tax treaty between the US and Rwanda. US investors generally rely on US foreign tax credits. There is, however, a US–Rwanda Bilateral Investment Treaty, in force since 2012, which protects investments." },
-      { q: "What is the minimum investment to get incentives in Rwanda?", a: "Foreign investors generally need to invest at least USD 250,000 to qualify for an RDB investment certificate, which unlocks most incentives. Specific incentives have their own additional conditions." },
+      { q: "What is the minimum investment to get incentives in Rwanda?", a: "RDB does not set a minimum investment to register a project and obtain an investment certificate; the registration fee is USD 500. The thresholds apply to individual incentives, for example USD 10 million for the 0% headquarters rate and USD 50 million for the seven-year tax holiday." },
       { q: "How long does it take to start operating in Rwanda?", a: "Incorporation itself often takes a working day. With banking, licences, an investment certificate and first hires prepared in parallel, most investors are operating within two to three months." },
     ],
   },
@@ -147,7 +147,7 @@ Opening a corporate bank account is where most delays occur. Banks in Kigali app
 
 If your business is regulated, the sector licence comes next. Financial services, telecoms, energy, health products, transport and tourism all have their own regulators, and some licences take longer to obtain than the company itself. Starting operations before the licence is issued is the most common avoidable mistake we see.
 
-Finally, think about accounting from day one. Rwandan companies file monthly or quarterly tax declarations depending on their obligations, plus an annual corporate income tax return. If you are investing USD 250,000 or more, this is also the moment to apply for an investment certificate; our guide to [Rwanda's tax incentives for American investors](/us/rwanda-tax-incentives-for-american-investors) explains what it unlocks.
+Finally, think about accounting from day one. Rwandan companies file monthly or quarterly tax declarations depending on their obligations, plus an annual corporate income tax return. If your project may qualify for incentives, this is also the moment to apply for an investment certificate; our guide to [Rwanda's tax incentives for American investors](/us/rwanda-tax-incentives-for-american-investors) explains what it unlocks.
 
 ## Running a Rwandan company from the United States
 
@@ -196,7 +196,7 @@ Rwanda's standard corporate income tax rate is 28%. It was reduced from 30% by t
 
 ## The investment certificate is the key
 
-Most incentives are not available simply because you have a Rwandan company. They require an investment certificate issued by the Rwanda Development Board. For a foreign investor the threshold is generally an investment of at least USD 250,000. The certificate also carries non-tax benefits: it supports residence permits for the investor and key staff, and it gives you access to RDB's investor aftercare team, which can be useful when a permit or approval stalls.
+Most incentives are not available simply because you have a Rwandan company. They require an investment certificate issued by the Rwanda Development Board. RDB sets no minimum investment for registration and charges a fee of USD 500; each incentive then has its own conditions. The certificate also carries non-tax benefits: it supports residence permits for the investor and key staff, and it gives you access to RDB's investor aftercare team, which can be useful when a permit or approval stalls.
 
 The application is a serious document but not a burdensome one. RDB will want a business plan with a realistic investment schedule, evidence that the funds exist, the company's incorporation documents and a projection of the jobs the project will create. Some sectors also require technical or environmental assessments.
 
@@ -216,7 +216,7 @@ The exact thresholds and lists are set out in Rwanda's investment law and its im
 
 ## What a typical American investor actually uses
 
-Most of the American investors we work with are committing somewhere between USD 250,000 and a few million dollars. For them, the 0% and tax-holiday incentives are interesting reading but rarely relevant. The incentives that make a real difference are more modest and more reliable.
+Most investors commit far less than the USD 10 million and USD 50 million thresholds. For them, the 0% and tax-holiday incentives are interesting reading but rarely relevant. The incentives that make a real difference are more modest and more reliable.
 
 Take a mid-sized agro-processing company from the Midwest that invests USD 1.5 million in a fruit-processing line in Rwanda and exports most of its output. As a registered investor in a priority, export-oriented activity, it may qualify for the 15% rate instead of 28%. It can deduct half the cost of its processing equipment in the first year, which matters enormously for cash flow in a start-up period, and it may be able to import that equipment with customs relief. Its investment certificate also makes it easier to bring in an American plant manager. None of these benefits is dramatic on its own, but together they can change a project's payback period by years.
 
@@ -241,7 +241,7 @@ If you tell us your sector and the size of the investment you are considering, w
     faqs: [
       { q: "What is the corporate tax rate in Rwanda?", a: "The standard corporate income tax rate in Rwanda is 28%, following the reduction from 30% in the 2023 income tax law. Preferential rates of 15%, 3% and 0% are available to qualifying investors." },
       { q: "Who qualifies for a tax holiday in Rwanda?", a: "Tax holidays of up to seven years are reserved for large investments, typically around USD 50 million, in priority sectors such as manufacturing, energy, tourism, health and ICT, with additional conditions." },
-      { q: "Do I need an investment certificate to get incentives?", a: "For most incentives, yes. Foreign investors generally need to invest at least USD 250,000 to qualify for an RDB investment certificate." },
+      { q: "Do I need an investment certificate to get incentives?", a: "For most incentives, yes. RDB issues the certificate for a fee of USD 500 and sets no minimum investment for registration; each incentive then has its own conditions." },
       { q: "Will Rwandan tax incentives reduce my US taxes?", a: "Not automatically. Because there is no US–Rwanda tax treaty and US rules on controlled foreign corporations may apply, US investors should model the combined effect with a US tax adviser." },
     ],
   },

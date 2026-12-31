@@ -1,43 +1,21 @@
-import BusinessRegistrationClient from "./BusinessRegistrationClient";
+import ServicePage from "@/components/ServicePage";
 import RelatedGuides from "@/components/insights/RelatedGuides";
+import { JsonLd } from "@/components/ui/kit";
+import { BUSINESS_REGISTRATION } from "@/content/services/business-registration";
+import { pageMeta, serviceJsonLd } from "@/lib/seo";
 
-export const metadata = {
-  title: "Business Registration Rwanda | Company Setup",
+export const metadata = pageMeta({
+  title: "Company Registration in Rwanda: Cost and Timeline | Bonet Elite",
   description:
-    "Register your company in Rwanda with no government fee: RDB registration, TIN, RSSB, licences and bank account support for foreign investors.",
-  keywords:
-    "business registration Rwanda, company formation Rwanda, RDB registration, foreign company setup Rwanda, TIN registration Rwanda",
-  authors: [{ name: "Bonet Elite Services" }],
-  alternates: { canonical: "https://bonet.rw/business-registration" },
-  openGraph: {
-    type: "website",
-    url: "https://bonet.rw/business-registration",
-    title: "Business Registration Rwanda | Company Setup",
-    description:
-      "Register your company in Rwanda with 100% foreign ownership and no minimum capital required.",
-    images: [
-      {
-        url: "https://bonet.rw/assets/images/bonet-og.png",
-        width: 800,
-        height: 600,
-        alt: "Business Registration in Rwanda",
-      },
-    ],
-    siteName: "Bonet Elite Services",
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@BonetPJ",
-    title: "Business Registration Rwanda | Company Setup",
-    description: "Register your company in Rwanda with Bonet Elite Services.",
-    images: ["https://bonet.rw/assets/images/bonet-og.png"],
-  },
-};
+    "Register a company in Rwanda with RDB: no government fee, 100% foreign ownership, certificate in 1 to 2 working days. Tax, RSSB and bank account set-up included.",
+  path: "/business-registration",
+});
 
 export default function BusinessRegistrationPage() {
   return (
     <>
-      <BusinessRegistrationClient />
+      <JsonLd data={serviceJsonLd(BUSINESS_REGISTRATION, "Company registration")} />
+      <ServicePage content={BUSINESS_REGISTRATION} />
       <RelatedGuides service="/business-registration" />
     </>
   );

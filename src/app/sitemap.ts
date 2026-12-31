@@ -1,176 +1,89 @@
-import { MetadataRoute } from 'next'
-import { MARKETS } from '@/content/insights/markets'
-import { ALL_ARTICLES, articleUrl } from '@/content/insights'
+import type { MetadataRoute } from "next";
+import { MARKETS } from "@/content/insights/markets";
+import { ALL_ARTICLES, articleUrl } from "@/content/insights";
+import { BUILD_DATE, SITE_URL } from "@/lib/company";
+import { isPendingReview } from "@/lib/review";
+import { API_BASE } from "@/lib/api";
+import { slugify } from "@/slugify";
+
+// Rebuilt every hour so a new blog post appears without a redeploy
+export const revalidate = 3600;
+
+type Freq = "weekly" | "monthly" | "yearly";
+
+/** Every indexable page that is not a guide or a blog post */
+const PAGES: { path: string; priority: number; freq: Freq }[] = [
+  { path: "/", priority: 1.0, freq: "weekly" },
+  { path: "/services", priority: 0.9, freq: "monthly" },
+  { path: "/business-registration", priority: 0.9, freq: "monthly" },
+  { path: "/investment", priority: 0.9, freq: "monthly" },
+  { path: "/work-permits-rwanda", priority: 0.9, freq: "monthly" },
+  { path: "/employer-of-record-rwanda", priority: 0.9, freq: "monthly" },
+  { path: "/hr-recruitment", priority: 0.8, freq: "monthly" },
+  { path: "/consulting", priority: 0.8, freq: "monthly" },
+  { path: "/relocation-services", priority: 0.8, freq: "monthly" },
+  { path: "/executive-travel", priority: 0.7, freq: "monthly" },
+  { path: "/blogs", priority: 0.8, freq: "weekly" },
+  { path: "/faq", priority: 0.7, freq: "monthly" },
+  { path: "/about", priority: 0.7, freq: "monthly" },
+  { path: "/contact", priority: 0.7, freq: "yearly" },
+  { path: "/explore-rwanda", priority: 0.6, freq: "monthly" },
+  { path: "/Reservations", priority: 0.4, freq: "monthly" },
+  { path: "/gallery", priority: 0.3, freq: "yearly" },
+  { path: "/photo-credits", priority: 0.1, freq: "yearly" },
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://bonet.rw'
-  
-  // Core static pages with proper SEO metadata
-  const staticPages = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/blogs`,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/investment`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/business-registration`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/hr-recruitment`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/relocation-services`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/executive-travel`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/faq`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/explore-rwanda`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/gallery`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/consulting`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/Reservations`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    // Market hubs and the 30 market guides (static, server-rendered)
+  // The date the site was last built, not "today": a sitemap that says every
+  // page changed today, every day, is a signal search engines learn to ignore.
+  const built = new Date(BUILD_DATE);
+
+  const entries: MetadataRoute.Sitemap = [
+    ...PAGES.filter((p) => !isPendingReview(p.path)).map((p) => ({
+      url: `${SITE_URL}${p.path === "/" ? "" : p.path}`,
+      lastModified: built,
+      changeFrequency: p.freq,
+      priority: p.priority,
+    })),
     ...MARKETS.map((m) => ({
-      url: `${baseUrl}/${m.slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.85,
+      url: `${SITE_URL}/${m.slug}`,
+      lastModified: built,
+      changeFrequency: "weekly" as const,
+      priority: m.slug === "guides" ? 0.9 : 0.7,
     })),
     ...ALL_ARTICLES.map((a) => ({
-      url: `${baseUrl}${articleUrl(a)}`,
-      lastModified: new Date(a.date),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-      // Image sitemap entry so the guide photos can be indexed
-      images: [`${baseUrl}${a.image}`],
+      url: `${SITE_URL}${articleUrl(a)}`,
+      lastModified: new Date(a.updated ?? a.date),
+      changeFrequency: "monthly" as const,
+      priority: a.market === "guides" ? 0.9 : 0.7,
+      images: [`${SITE_URL}${a.image}`],
     })),
-    {
-      url: `${baseUrl}/photo-credits`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly' as const,
-      priority: 0.2,
-    },
-  ]
+  ];
 
   try {
-    // Fetch blogs at build time - use cache for static generation
-    const response = await fetch(
-      'https://api.bonet.rw/bonetBackend/backend/public/blogsitemap',
-      {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json',
-        },
-        next: { revalidate: 3600 }, // Revalidate every hour
-      }
-    )
-
-    if (!response.ok) {
-      return staticPages
-    }
-
-    const data = await response.json()
-    const blogs = data.data || data.blogs || data
-    
-    if (!Array.isArray(blogs) || blogs.length === 0) {
-      return staticPages
-    }
-
-    // Generate professional blog URLs with proper metadata
-    const blogUrls = blogs
-      .filter((blog: any) => blog.title)
-      .map((blog: any) => {
-        // Professional slug generation
-        const slug = blog.title
-          .toLowerCase()
-          .replace(/[^\w\s-]/g, '') // Remove special characters
-          .replace(/\s+/g, '-') // Replace spaces with hyphens
-          .replace(/-+/g, '-') // Remove multiple hyphens
-          .replace(/^-+|-+$/g, '') // Remove leading/trailing hyphens
-          .trim()
-
-        return {
-          url: `${baseUrl}/blog/${slug}`,
-          lastModified: blog.created_at ? new Date(blog.created_at) : new Date(),
-          changeFrequency: 'weekly' as const,
-          priority: 0.7,
+    const res = await fetch(`${API_BASE}/blogsitemap`, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const blogs = data?.data || data?.blogs || data;
+      if (Array.isArray(blogs)) {
+        for (const b of blogs) {
+          if (!b?.title) continue;
+          const changed = b.updated_at || b.created_at;
+          entries.push({
+            url: `${SITE_URL}/blog/${slugify(b.title)}`,
+            lastModified: changed ? new Date(String(changed).replace(" ", "T")) : built,
+            changeFrequency: "monthly",
+            priority: 0.7,
+          });
         }
-      })
-
-    return [...staticPages, ...blogUrls]
-    
-  } catch (error) {
-    console.error('❌ Sitemap generation failed:', error)
-    // Always return static pages as fallback
-    return staticPages
+      }
+    }
+  } catch {
+    // The blog API was unreachable: publish the rest of the sitemap anyway
   }
+
+  return entries;
 }

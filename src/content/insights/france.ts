@@ -25,7 +25,7 @@ Ce guide s’adresse aux dirigeants de PME, aux investisseurs et aux entrepreneu
 
 ## Ce qui attire les investisseurs français
 
-La première raison tient à la qualité de l’environnement des affaires. Dans le dernier classement Doing Business publié par la Banque mondiale, en 2020, le Rwanda se classait deuxième en Afrique, derrière l’île Maurice. Le pays figure régulièrement parmi les moins corrompus du continent, et la plupart des démarches administratives se font sur des portails en ligne, avec des frais publiés. Pour une entreprise française soumise à la loi Sapin II, cette transparence n’est pas un détail : elle conditionne la possibilité même d’investir.
+La première raison tient à la qualité de l’environnement des affaires. Le pays figure régulièrement parmi les moins corrompus du continent, et la plupart des démarches administratives se font sur des portails en ligne, avec des frais publiés. Pour une entreprise française soumise à la loi Sapin II, cette transparence n’est pas un détail : elle conditionne la possibilité même d’investir.
 
 La deuxième raison est linguistique et culturelle. Le français reste l’une des langues officielles du pays, aux côtés du kinyarwanda, de l’anglais et du swahili, et de nombreux interlocuteurs de plus de trente ans le parlent couramment. Le Rwanda est d’ailleurs membre de l’Organisation internationale de la Francophonie. Il faut toutefois être lucide : depuis 2008, l’enseignement se fait principalement en anglais, et l’anglais est aujourd’hui la langue dominante des affaires.
 
@@ -43,7 +43,7 @@ Viennent ensuite les étapes qui prennent réellement du temps : l’ouverture d
 
 ## La fiscalité, en quelques lignes
 
-Le taux normal de l’impôt sur les sociétés est de 28 % depuis la loi de 2023, qui l’a abaissé de 30 %. La TVA est de 18 %, et une retenue à la source de 15 % s’applique en règle générale aux dividendes. Les investisseurs étrangers qui investissent au moins 250 000 USD peuvent demander au RDB un certificat d’investissement. Selon le secteur et le montant, il ouvre droit à un taux préférentiel de 15 %, à un amortissement accéléré de 50 % la première année, à des allègements douaniers sur certains équipements et à des facilités pour les titres de séjour. Les sièges régionaux et certaines holdings peuvent bénéficier de taux encore plus bas, sous conditions strictes.
+Le taux normal de l’impôt sur les sociétés est de 28 % depuis la loi de 2023, qui l’a abaissé de 30 %. La TVA est de 18 %, et une retenue à la source de 15 % s’applique en règle générale aux dividendes. Une société immatriculée peut demander au RDB un certificat d’investissement. L’enregistrement coûte 500 USD et le RDB n’exige pas de montant minimum. Selon le secteur et le montant, il ouvre droit à un taux préférentiel de 15 %, à un amortissement accéléré de 50 % la première année, à des allègements douaniers sur certains équipements et à des facilités pour les titres de séjour. Les sièges régionaux et certaines holdings peuvent bénéficier de taux encore plus bas, sous conditions strictes.
 
 Côté français, le traitement des dividendes remontés par la filiale et les éventuelles conventions applicables doivent être examinés avec votre expert-comptable avant la création. Nous détaillons l’ensemble dans [fiscalité et incitations au Rwanda](/france/fiscalite-et-incitations-au-rwanda-pour-entreprises-francaises).
 
@@ -66,7 +66,7 @@ Bonet Elite Services est une équipe basée à Kigali, francophone et anglophone
     faqs: [
       { q: "Un Français peut-il détenir 100 % d’une société au Rwanda ?", a: "Oui. Le Rwanda autorise la détention à 100 % par des étrangers dans la plupart des secteurs, sans associé local obligatoire." },
       { q: "Parle-t-on français au Rwanda ?", a: "Le français est l’une des langues officielles du Rwanda, avec le kinyarwanda, l’anglais et le swahili. L’anglais est toutefois devenu la principale langue des affaires et de l’enseignement." },
-      { q: "Quel est le montant minimum pour bénéficier des incitations ?", a: "Les investisseurs étrangers doivent généralement investir au moins 250 000 USD pour obtenir un certificat d’investissement du RDB, qui donne accès à la plupart des incitations." },
+      { q: "Quel est le montant minimum pour bénéficier des incitations ?", a: "Le RDB n’exige pas de montant minimum pour enregistrer un projet et délivrer un certificat d’investissement ; les frais sont de 500 USD. Les seuils concernent certaines incitations : 10 millions USD pour le taux de 0 % des sièges et 50 millions USD pour l’exonération de sept ans." },
       { q: "Faut-il se déplacer au Rwanda pour créer sa société ?", a: "Non. L’immatriculation auprès du RDB peut se faire à distance. Certaines étapes ultérieures, comme l’ouverture d’un compte bancaire, peuvent nécessiter un déplacement ou une procuration." },
     ],
   },
@@ -123,7 +123,7 @@ L’ouverture du compte bancaire est l’étape qui prend le plus de temps. Les 
 
 Si votre activité est réglementée, la licence sectorielle vient ensuite. Services financiers, tourisme, santé, transport, télécommunications et énergie ont chacun leur régulateur, et certaines licences prennent plus de temps que la société elle-même. Commencer à exercer avant d’avoir la licence est l’erreur la plus fréquente que nous rencontrons.
 
-Pensez enfin à la comptabilité dès le premier jour : déclarations fiscales mensuelles ou trimestrielles selon votre situation, et déclaration annuelle d’impôt sur les sociétés. Si vous investissez au moins 250 000 USD, c’est aussi le bon moment pour demander un certificat d’investissement ; voir [fiscalité et incitations au Rwanda](/france/fiscalite-et-incitations-au-rwanda-pour-entreprises-francaises).
+Pensez enfin à la comptabilité dès le premier jour : déclarations fiscales mensuelles ou trimestrielles selon votre situation, et déclaration annuelle d’impôt sur les sociétés. Si votre projet peut prétendre aux incitations, c’est aussi le bon moment pour demander un certificat d’investissement ; voir [fiscalité et incitations au Rwanda](/france/fiscalite-et-incitations-au-rwanda-pour-entreprises-francaises).
 
 ## Piloter sa filiale depuis la France
 
@@ -172,7 +172,7 @@ Le taux normal de l’impôt sur les sociétés est de 28 %. Il a été abaissé
 
 ## Le certificat d’investissement, porte d’entrée des avantages
 
-La plupart des avantages fiscaux ne s’obtiennent pas du seul fait d’avoir une société au Rwanda. Ils exigent un certificat d’investissement délivré par le Rwanda Development Board. Pour un investisseur étranger, le seuil est en général de 250 000 USD. Le certificat ne sert pas qu’à l’impôt : il facilite aussi l’obtention de titres de séjour pour l’investisseur et ses cadres, et donne accès à l’équipe d’accompagnement des investisseurs du RDB, précieuse lorsqu’une autorisation tarde.
+La plupart des avantages fiscaux ne s’obtiennent pas du seul fait d’avoir une société au Rwanda. Ils exigent un certificat d’investissement délivré par le Rwanda Development Board. Le RDB n’exige pas de montant minimum pour l’enregistrement et perçoit 500 USD de frais ; chaque incitation a ensuite ses propres conditions. Le certificat ne sert pas qu’à l’impôt : il facilite aussi l’obtention de titres de séjour pour l’investisseur et ses cadres, et donne accès à l’équipe d’accompagnement des investisseurs du RDB, précieuse lorsqu’une autorisation tarde.
 
 Le dossier comprend un plan d’affaires avec un calendrier d’investissement réaliste, la preuve des fonds, les documents de la société et une projection des emplois créés. Certains secteurs exigent en plus des études techniques ou environnementales.
 
@@ -184,7 +184,7 @@ Les seuils et listes exacts figurent dans la loi sur l’investissement et ses t
 
 ## Ce qu’une PME française obtient en pratique
 
-Pour une entreprise qui investit entre 250 000 USD et quelques millions de dollars, le taux à 0 % et les exonérations totales relèvent surtout de la théorie. Les avantages qui comptent vraiment sont plus modestes et plus sûrs.
+Pour une entreprise qui investit bien moins que les seuils de 10 et 50 millions de dollars, le taux à 0 % et les exonérations totales relèvent surtout de la théorie. Les avantages qui comptent vraiment sont plus modestes et plus sûrs.
 
 Imaginons une PME bretonne de l’agroalimentaire qui investit 1,2 million de dollars dans une unité de transformation de fruits au Rwanda et exporte l’essentiel de sa production. En tant qu’investisseur enregistré dans une activité exportatrice prioritaire, elle peut prétendre au taux de 15 % au lieu de 28 %. Elle peut déduire la moitié du coût de ses équipements dès la première année, ce qui soulage fortement sa trésorerie au démarrage, et importer ces équipements avec des allègements douaniers. Son certificat facilite enfin la venue de son directeur d’usine français. Aucun de ces avantages n’est spectaculaire pris isolément, mais ensemble ils peuvent raccourcir de plusieurs années le délai de retour sur investissement.
 
@@ -207,7 +207,7 @@ Indiquez-nous votre secteur et le montant que vous envisagez : lors d’une [con
     faqs: [
       { q: "Quel est le taux de l’impôt sur les sociétés au Rwanda ?", a: "Le taux normal est de 28 % depuis la loi de 2023. Des taux préférentiels de 15 %, 3 % et 0 % existent pour les investisseurs éligibles." },
       { q: "Quel est le taux de TVA au Rwanda ?", a: "Le taux normal de TVA au Rwanda est de 18 %." },
-      { q: "Comment obtenir un certificat d’investissement ?", a: "Il faut déposer auprès du RDB un dossier comprenant notamment un plan d’affaires, la preuve des fonds et les documents de la société. Les investisseurs étrangers doivent en général investir au moins 250 000 USD." },
+      { q: "Comment obtenir un certificat d’investissement ?", a: "Il faut déposer auprès du RDB un dossier comprenant notamment un plan d’affaires, la preuve des fonds et les documents de la société. Les frais d’enregistrement sont de 500 USD et le RDB n’exige pas de montant minimum." },
     ],
   },
   {
@@ -328,7 +328,7 @@ Prenons une PME française qui édite un logiciel de gestion pour les hôpitaux 
 
 ## Les incitations pour les sièges régionaux
 
-Le droit rwandais prévoit des taux d’impôt sur les sociétés très réduits pour les sièges internationaux et certaines holdings, sous réserve d’investissements importants et d’une vraie substance locale. Pour une PME, le taux préférentiel de 15 % dans les secteurs prioritaires, accessible avec un certificat d’investissement à partir de 250 000 USD investis, est souvent plus réaliste. Voir [fiscalité et incitations au Rwanda](/france/fiscalite-et-incitations-au-rwanda-pour-entreprises-francaises).
+Le droit rwandais prévoit des taux d’impôt sur les sociétés très réduits pour les sièges internationaux et certaines holdings, sous réserve d’investissements importants et d’une vraie substance locale. Pour une PME, le taux préférentiel de 15 % dans les secteurs prioritaires, accessible avec un certificat d’investissement, est souvent plus réaliste. Voir [fiscalité et incitations au Rwanda](/france/fiscalite-et-incitations-au-rwanda-pour-entreprises-francaises).
 
 ## Par où commencer
 

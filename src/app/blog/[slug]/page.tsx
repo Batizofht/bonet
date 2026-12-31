@@ -1,318 +1,194 @@
-import { Metadata } from 'next'
-import BlogDetailClient from './BlogDetailClient'
-import { cleanText } from '@/lib/text'
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import ViewTracker from "./ViewTracker";
+import { Breadcrumbs, ButtonLink, WhatsAppButton, JsonLd } from "@/components/ui/kit";
+import { getBlogs, blogSlug, blogUrl, blogImage, blogIso, blogDate, blogBody, blogText, blogDescription, blogService } from "@/lib/blog";
+import { COMPANY, SITE_URL } from "@/lib/company";
+import { whatsappShareUrl } from "@/lib/whatsapp";
 
-interface Blog {
-  id: number;
-  title: string;
-  image?: string;
-  quote?: string;
-  description?: string;
-  created_at?: string;
-  author?: string;
-}
+export const revalidate = 3600;
 
-const slugifyTitle = (title: string) => {
-  return title
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .trim();
+type Props = { params: Promise<{ slug: string }> };
+
+const clean = (slug: string) => {
+  try {
+    return decodeURIComponent(slug).replace(/^-+|-+$/g, "").trim();
+  } catch {
+    return slug.replace(/^-+|-+$/g, "").trim();
+  }
 };
 
-// Pre-render all blog posts at build time for SEO
+async function findPost(slug: string) {
+  const posts = await getBlogs();
+  const target = clean(slug);
+  return { posts, post: posts.find((b) => blogSlug(b) === target) || null };
+}
+
 export async function generateStaticParams() {
-  try {
-    const response = await fetch(
-      "https://api.bonet.rw/bonetBackend/backend/public/blogs",
-      {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json',
-        },
-        cache: 'no-store',
-        signal: AbortSignal.timeout(15000),
-      }
-    );
-
-    if (!response.ok) {
-      return [];
-    }
-
-    const data = await response.json();
-    const blogsArray = data?.data || data?.blogs || data;
-    
-    if (!Array.isArray(blogsArray)) {
-      return [];
-    }
-
-    return blogsArray
-      .filter((blog: any) => blog.title)
-      .map((blog: any) => ({
-        slug: slugifyTitle(blog.title),
-      }));
-  } catch {
-    return [];
-  }
+  return (await getBlogs()).map((b) => ({ slug: blogSlug(b) }));
 }
 
-const normalizeSlug = (slug: string) => {
-  try {
-    return decodeURIComponent(slug).replace(/^-+|-+$/g, '').trim();
-  } catch {
-    return slug.replace(/^-+|-+$/g, '').trim();
-  }
-};
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const { post } = await findPost(slug);
+  if (!post) return { title: "Article not found", robots: { index: false, follow: true } };
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> | { slug: string } }): Promise<Metadata> {
-  try {
-    // Handle params as Promise or direct value
-    const resolvedParams = await Promise.resolve(params);
-    const targetSlug = normalizeSlug(resolvedParams?.slug || '');
-    console.log('[SEO] Target slug:', targetSlug);
-    
-    // Use fetch like sitemap.ts does
-    const response = await fetch(
-      "https://api.bonet.rw/bonetBackend/backend/public/blogs",
-      {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json',
-        },
-        cache: 'no-store',
-        signal: AbortSignal.timeout(10000),
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error(`API returned ${response.status}`);
-    }
-
-    const data = await response.json();
-    console.log('[SEO] Raw API response:', JSON.stringify(data)?.substring(0, 500));
-    
-    const blogsArray = data?.data || data?.blogs || data;
-    console.log('[SEO] Extracted blogsArray type:', typeof blogsArray, 'isArray:', Array.isArray(blogsArray), 'length:', blogsArray?.length);
-    
-    if (!Array.isArray(blogsArray)) {
-      console.log('[SEO] Not an array, data:', data);
-      return {
-        title: "Blog - Bonet Elite Services",
-        description: "Discover expert insights on travel, business, and investment in Rwanda.",
-      };
-    }
-
-    const foundBlog = blogsArray.find((item: any) => {
-      if (!item.title) {
-        console.log('[SEO] Blog without title:', item);
-        return false;
-      }
-      
-      const blogSlug = slugifyTitle(item.title);
-      const match = blogSlug === targetSlug;
-      if (match) {
-        console.log('[SEO] Found matching blog:', item.title);
-      }
-      return match;
-    });
-
-    if (!foundBlog) {
-      const safeSlug = targetSlug || resolvedParams?.slug || 'blog-post';
-      // Capitalize each word
-      const readableTitle = safeSlug
-        .replace(/-/g, ' ')
-        .replace(/\b\w/g, char => char.toUpperCase())
-        .trim();
-      return {
-        title: readableTitle,
-        description: "Discover expert insights on travel, business, and investment in Rwanda.",
-        alternates: { canonical: `https://bonet.rw/blog/${safeSlug}` },
-      };
-    }
-
-    console.log('[SEO] Found blog:', foundBlog);
-
-    const blogTitle = foundBlog.title || targetSlug.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase()).trim() || 'Blog Post';
-    const title = blogTitle;
-    const rawDesc = cleanText(foundBlog?.quote) || cleanText(foundBlog?.description).replace(/<[^>]*>/g, '').substring(0, 120) || "";
-    const description = rawDesc
-      ? `${rawDesc.substring(0, 130).trim().replace(/\.?$/, '')}. Learn more from Bonet Elite Services.`
-      : "Expert insights on travel, business, and investment in Rwanda. Get guidance from Bonet Elite Services.";
-    const imageUrl = foundBlog?.image ? `https://api.bonet.rw/bonetBackend/public/${foundBlog.image}` : "https://bonet.rw/assets/images/bonet-og.png";
-    const url = `https://bonet.rw/blog/${targetSlug}`;
-    const keywords = `${blogTitle}, Rwanda travel, business Rwanda, investment Rwanda, Bonet Services, Kigali, ${blogTitle.toLowerCase()}`;
-
-    return {
-      title,
+  const url = `${SITE_URL}${blogUrl(post)}`;
+  const description = blogDescription(post);
+  const image = blogImage(post) || `${SITE_URL}/assets/images/bonet-og.png`;
+  return {
+    title: { absolute: `${post.title} | Bonet Elite` },
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: post.title,
       description,
-      keywords,
-      authors: [{ name: foundBlog.author || "Bonet Elite Services" }],
-      alternates: { canonical: url },
-      
-      // Advanced Open Graph optimization
-      openGraph: {
-        type: "article",
-        url,
-        title,
-        description,
-        images: [
-          { 
-            url: imageUrl, 
-            width: 1200, 
-            height: 630, 
-            alt: foundBlog.title,
-            type: "image/jpeg"
-          }
-        ],
-        publishedTime: foundBlog.created_at,
-        modifiedTime: foundBlog.created_at,
-        authors: [foundBlog.author || "Bonet Elite Services"],
-        siteName: "Bonet Elite Services",
-        section: "Travel & Business",
-        tags: keywords.split(', ').map(tag => tag.trim()),
-        locale: "en_US",
-      },
-      
-      // Advanced Twitter Card optimization
-      twitter: {
-        card: "summary_large_image",
-        site: "@BonetPJ",
-        creator: "@BonetPJ",
-        title,
-        description,
-        images: [imageUrl],
-      },
-      
-      other: {
-        "article:author": foundBlog.author || "Bonet Elite Services",
-        "article:published_time": foundBlog.created_at,
-        "article:modified_time": foundBlog.created_at,
-        "article:section": "Travel & Business",
-        "article:tag": keywords.split(', ').map(tag => tag.trim()),
-      },
-    };
-  } catch (error) {
-    return {
-      title: "Blog - Bonet Elite Services",
-      description: "Discover expert insights on travel, business, and investment in Rwanda.",
-    };
-  }
+      siteName: COMPANY.name,
+      publishedTime: blogIso(post.created_at),
+      modifiedTime: blogIso(post.updated_at || post.created_at),
+      images: [{ url: image, alt: post.title }],
+    },
+    twitter: { card: "summary_large_image", site: "@BonetPJ", title: post.title, description, images: [image] },
+  };
 }
 
-async function getBlogData(slug: string): Promise<Blog | null> {
-  try {
-    const targetSlug = normalizeSlug(slug);
-    const response = await fetch(
-      "https://api.bonet.rw/bonetBackend/backend/public/blogs",
-      {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json',
-        },
-        cache: 'no-store',
-        signal: AbortSignal.timeout(10000),
-      }
-    );
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const { posts, post } = await findPost(slug);
+  if (!post) notFound();
 
-    if (!response.ok) return null;
+  const url = `${SITE_URL}${blogUrl(post)}`;
+  const image = blogImage(post);
+  const description = blogDescription(post);
+  const service = blogService(post);
+  const minutes = Math.max(2, Math.round(blogText(post).split(" ").length / 220));
+  const others = posts.filter((b) => b.id !== post.id).slice(0, 3);
+  const share = [
+    { label: "WhatsApp", href: whatsappShareUrl(`${post.title} ${url}`) },
+    { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
+    { label: "X", href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.title)}` },
+  ];
 
-    const data = await response.json();
-    const blogsArray = data?.data || data?.blogs || data;
-    
-    if (!Array.isArray(blogsArray)) return null;
-
-    return blogsArray.find((item: any) => {
-      if (!item.title) return false;
-      return slugifyTitle(item.title) === targetSlug;
-    }) || null;
-  } catch {
-    return null;
-  }
-}
-
-export default async function BlogDetailPage({ params }: { params: Promise<{ slug: string }> | { slug: string } }) {
-  const resolvedParams = await Promise.resolve(params);
-  const slug = resolvedParams?.slug || 'blog-post';
-  
-  const blog = await getBlogData(slug);
-  
-  const headline = blog?.title || slug.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase());
-  const rawDesc = cleanText(blog?.quote) || cleanText(blog?.description).replace(/<[^>]*>/g, '').substring(0, 155) || "Expert article on travel, business, or investment in Rwanda";
-  const description = rawDesc.substring(0, 150).trim().replace(/\.?$/, '.');
-  const imageUrl = blog?.image 
-    ? `https://api.bonet.rw/bonetBackend/public/${blog.image}` 
-    : "https://bonet.rw/assets/images/bonet-og.png";
-  const datePublished = blog?.created_at || new Date().toISOString();
-  const authorName = blog?.author || "Bonet Elite Services";
-  
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "Home",
-                  "item": "https://bonet.rw"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": "Blogs",
-                  "item": "https://bonet.rw/blogs"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": headline,
-                  "item": `https://bonet.rw/blog/${slug}`
-                }
-              ]
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "BlogPosting",
-              "headline": headline,
-              "description": description,
-              "image": imageUrl,
-              "url": `https://bonet.rw/blog/${slug}`,
-              "datePublished": datePublished,
-              "dateModified": datePublished,
-              "author": {
-                "@type": "Person",
-                "name": authorName
-              },
-              "publisher": {
-                "@type": "Organization",
-                "name": "Bonet Elite Services",
-                "url": "https://bonet.rw",
-                "logo": {
-                  "@type": "ImageObject",
-                  "url": "https://bonet.rw/assets/images/bonet-logo.png"
-                }
-              },
-              "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": `https://bonet.rw/blog/${slug}`
-              },
-              "keywords": `${headline}, Rwanda, business, investment, travel, Kigali, Bonet Elite Services`,
-              "inLanguage": "en-US"
-            }
-          ])
-        }}
+    <article className="bg-white">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: post.title,
+            description,
+            image: image ? [image] : undefined,
+            url,
+            datePublished: blogIso(post.created_at),
+            dateModified: blogIso(post.updated_at || post.created_at),
+            inLanguage: "en",
+            mainEntityOfPage: { "@type": "WebPage", "@id": url },
+            author: { "@type": "Organization", name: COMPANY.name, url: `${SITE_URL}/about` },
+            publisher: { "@id": `${SITE_URL}/#organization` },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blogs` },
+              { "@type": "ListItem", position: 3, name: post.title, item: url },
+            ],
+          },
+        ]}
       />
-      <BlogDetailClient key={slug} initialBlog={blog} />
-    </>
+      <ViewTracker blogId={post.id} />
+
+      <header className="container-x pb-10 pt-10 md:pt-14">
+        <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blogs" }, { name: "Article" }]} />
+        <div className="mt-8 max-w-[860px]">
+          <h1 className="h-display text-[1.9rem] sm:text-[2.3rem] md:text-[2.75rem]">{post.title}</h1>
+          <p className="mt-5 max-w-3xl text-[1.08rem] leading-relaxed text-ink-500">{description}</p>
+          <p className="mt-6 text-[13.5px] text-ink-500">
+            <span className="font-medium text-ink-700">{COMPANY.name}</span>
+            {post.created_at && (
+              <>
+                {" · "}
+                <time dateTime={blogIso(post.created_at)}>{blogDate(post.created_at)}</time>
+              </>
+            )}
+            {" · "}
+            {minutes} min read
+          </p>
+        </div>
+      </header>
+
+      {image && (
+        <div className="container-x">
+          <div className="relative aspect-[16/8] overflow-hidden rounded-[10px] bg-sand md:aspect-[16/7]">
+            <Image src={image} alt={post.title} fill priority sizes="(min-width: 1240px) 1160px, 100vw" className="object-cover" />
+          </div>
+        </div>
+      )}
+
+      <div className="container-x pb-16 pt-10 md:pb-20 md:pt-14">
+        <div className="mx-auto w-full max-w-[720px]">
+          <div className="prose-bonet break-words [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-[10px]" dangerouslySetInnerHTML={{ __html: blogBody(post) }} />
+
+          <p className="mt-10 border-y border-line py-5 text-[15.5px] text-ink-600">
+            Related service:{" "}
+            <Link href={service.href} className="font-semibold text-ink-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-700">
+              {service.label}
+            </Link>
+          </p>
+
+          <p className="mt-6 text-[14px] text-ink-500">
+            Share this article:{" "}
+            {share.map((s, i) => (
+              <span key={s.label}>
+                {i > 0 && ", "}
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="font-medium text-ink-800 underline decoration-line underline-offset-4 hover:text-gold-700">
+                  {s.label}
+                </a>
+              </span>
+            ))}
+          </p>
+
+          <div className="mt-12 rounded-[10px] bg-ink-900 p-8 text-white md:p-10">
+            <p className="font-display text-[1.4rem] font-semibold leading-snug">Talk to our Kigali office about your project</p>
+            <p className="mt-3 text-white/70">A free 30-minute call, then a written proposal within 48 hours.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <ButtonLink href="/contact?service=consultation">Book a 30-minute call</ButtonLink>
+              <WhatsAppButton variant="ghost-light">WhatsApp</WhatsAppButton>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {others.length > 0 && (
+        <section className="border-t border-line bg-white py-14 md:py-20">
+          <div className="container-x">
+            <div className="mb-8 flex items-end justify-between gap-6">
+              <h2 className="h-display text-[1.6rem] md:text-[2rem]">More from our blog</h2>
+              <Link href="/blogs" className="link-arrow hidden shrink-0 sm:inline-flex">
+                All articles
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <ul className="border-t border-line">
+              {others.map((b) => (
+                <li key={b.id} className="border-b border-line">
+                  <Link href={blogUrl(b)} className="group flex flex-col gap-1 py-5 md:flex-row md:items-baseline md:justify-between md:gap-8">
+                    <span className="font-display text-[1.05rem] font-semibold leading-snug text-ink-900 group-hover:text-gold-700">{b.title}</span>
+                    <span className="shrink-0 text-[13.5px] text-ink-500">{blogDate(b.created_at)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+    </article>
   );
 }

@@ -2,7 +2,7 @@
  * The six market hubs. Each hub holds five articles written for that
  * audience, in that audience's language. URL = /{slug}/{article-slug}.
  */
-export type MarketSlug = "us" | "uk" | "france" | "europe" | "deutschland" | "belgique";
+export type MarketSlug = "guides" | "us" | "uk" | "france" | "europe" | "deutschland" | "belgique";
 
 export type Market = {
   slug: MarketSlug;
@@ -34,6 +34,30 @@ export type Market = {
 
 export const MARKETS: Market[] = [
   {
+    slug: "guides",
+    name: "Rwanda guides",
+    localName: "Rwanda",
+    lang: "en",
+    ogLocale: "en_US",
+    image: "/assets/images/rdb2.jpg",
+    hub: {
+      title: "Doing business in Rwanda: practical guides",
+      metaTitle: "Rwanda Business Guides: Registration, Tax, Permits",
+      description:
+        "Plain guides to company registration costs and timelines, work permits, payroll rates for 2027, the investment certificate and tax deadlines in Rwanda.",
+      eyebrow: "Rwanda business guides",
+      intro:
+        "The questions investors ask us most, answered with the figures the Rwandan agencies publish: what registration costs, which permit applies, what an employee costs and when each tax is due.",
+      keywords: ["doing business in Rwanda", "company registration Rwanda cost", "Rwanda work permit", "Rwanda payroll PAYE RSSB", "Rwanda investment certificate"],
+      readLabel: "Read the guide",
+      allLabel: "All Rwanda guides",
+      ctaTitle: "Have a question these guides do not answer?",
+      ctaLead: "Book a 30-minute call. You receive a written proposal within 48 hours.",
+      ctaButton: "Book a 30-minute call",
+      home: "Home",
+    },
+  },
+  {
     slug: "us",
     name: "United States",
     localName: "United States",
@@ -53,7 +77,7 @@ export const MARKETS: Market[] = [
       allLabel: "All US guides",
       ctaTitle: "Planning a Rwanda investment from the US?",
       ctaLead: "Book a free 30-minute call. We work on US time zones and reply on WhatsApp the same day.",
-      ctaButton: "Book a free consultation",
+      ctaButton: "Book a 30-minute call",
       home: "Home",
     },
   },
@@ -77,7 +101,7 @@ export const MARKETS: Market[] = [
       allLabel: "All UK guides",
       ctaTitle: "Expanding from the UK to Rwanda?",
       ctaLead: "Talk to our Kigali team. A free 30-minute call gives you a clear setup plan, timeline and costs.",
-      ctaButton: "Book a free consultation",
+      ctaButton: "Book a 30-minute call",
       home: "Home",
     },
   },
@@ -125,7 +149,7 @@ export const MARKETS: Market[] = [
       allLabel: "All Europe guides",
       ctaTitle: "Evaluating Rwanda for your European company?",
       ctaLead: "We prepare a setup roadmap, cost estimate and incentive check in a free 30-minute call.",
-      ctaButton: "Book a free consultation",
+      ctaButton: "Book a 30-minute call",
       home: "Home",
     },
   },

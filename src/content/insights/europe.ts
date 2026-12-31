@@ -25,7 +25,7 @@ This article explains what is drawing European investors to Rwanda, where Europe
 
 ## Institutions that behave predictably
 
-The most common thing European executives tell us after their first visit is that things simply work. Rwanda ranked second in Africa in the World Bank's final Doing Business report and is consistently rated among the least corrupt countries on the continent. Company registration, tax filing and many permits run through digital portals with published fees. Officials answer emails. Appointments start on time.
+The most common thing European executives tell us after their first visit is that things simply work. Rwanda is consistently rated among the least corrupt countries on the continent. Company registration, tax filing and many permits run through digital portals with published fees. Officials answer emails. Appointments start on time.
 
 For a European company with a compliance department, a supplier code of conduct and growing obligations under EU due-diligence rules, this matters enormously. A market in which you can document every step of an approval, and pay every fee through an official channel, is a market you can defend to your board, your auditors and your customers.
 
@@ -59,7 +59,7 @@ The third is depth of skills. Rwanda's talent pool is strong and growing quickly
 
 ## How European companies usually begin
 
-The pattern we see most often starts with a scoping visit and a short market study. The company then registers a Rwandan subsidiary online, applies for an investment certificate if it is investing USD 250,000 or more, and builds a small core team, typically a local manager, a finance lead and operational staff. Once the Kigali base is working, expansion into the region follows. We cover the headquarters model in [Kigali as a regional headquarters for European companies](/europe/kigali-regional-headquarters-for-european-companies).
+The pattern we see most often starts with a scoping visit and a short market study. The company then registers a Rwandan subsidiary online, applies for an investment certificate if the project qualifies for incentives, and builds a small core team, typically a local manager, a finance lead and operational staff. Once the Kigali base is working, expansion into the region follows. We cover the headquarters model in [Kigali as a regional headquarters for European companies](/europe/kigali-regional-headquarters-for-european-companies).
 
 ## Talk to us
 

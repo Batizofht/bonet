@@ -93,10 +93,9 @@ const ContainerWithButtons = () => {
         <Image src="/assets/photos/kigali-skyline.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950/95 via-ink-950/80 to-ink-950/40" />
         <div className="container-x pb-28 pt-14 md:pb-32 md:pt-20">
-          <p className="eyebrow eyebrow-light">{L("Reservations","Réservations","预订")}</p>
-          <h1 className="h-display mt-3 !text-white text-[2.1rem] sm:text-[2.6rem] md:text-[3.1rem]">{L("Book Now","Réserver maintenant","立即预订")}</h1>
+          <h1 className="h-display !text-white text-[2.1rem] sm:text-[2.6rem] md:text-[3.1rem]">{L("Reservations","Réservations","预订")}</h1>
           <p className="mt-5 max-w-xl text-lg text-white/70">
-            {L("Hotels, apartments, transport and tours across Rwanda, confirmed by our Kigali team.","Hôtels, appartements, transport et circuits au Rwanda, confirmés par notre équipe à Kigali.","卢旺达各地的酒店、公寓、交通和旅游，由我们的基加利团队确认。")}
+            {L("Request a hotel, an apartment, a car or a tour in Rwanda. Our Kigali office confirms each request by email or WhatsApp.","Demandez un hôtel, un appartement, une voiture ou une excursion au Rwanda. Notre bureau de Kigali confirme chaque demande par e-mail ou WhatsApp.","提交卢旺达酒店、公寓、车辆或旅游需求，我们的基加利办公室将通过邮件或WhatsApp逐一确认。")}
           </p>
         </div>
       </section>

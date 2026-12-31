@@ -1,50 +1,30 @@
-
 import FirstContact from "../../contact/firstcontact";
 import ContactUs from "../../contact/contact";
-import { Suspense } from "react";
-import PageLoader from "../../components/PageLoader";
+import { JsonLd } from "@/components/ui/kit";
+import { SITE_URL } from "@/lib/company";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Contact Us",
+export const metadata = pageMeta({
+  title: "Contact Bonet Elite Services in Kigali: Book a 30-Minute Call",
   description:
-    "Contact Bonet Elite Services for bookings, business support and concierge services in Rwanda. Call +250 726 300 260 or visit us in Kigali.",
-  keywords:
-    "Bonet Elite Services contact, Rwanda concierge services, business support Rwanda, bookings Rwanda, travel assistance Rwanda",
-  authors: [{ name: "Bonet Elite Services" }],
-  alternates: { canonical: "https://bonet.rw/contact" },
-  openGraph: {
-    type: "website",
-    url: "https://bonet.rw/contact",
-    title: "Contact Us",
-    description:
-      "Contact Bonet Elite Services for bookings, business support and concierge services in Rwanda. Call +250 726 300 260 or visit us in Kigali.",
-    images: [
-      {
-        url: "https://bonet.rw/assets/images/bonet-og.png",
-        width: 800,
-        height: 600,
-        alt: "Contact Bonet Elite Services Rwanda",
-      },
-    ],
-    siteName: "Bonet Elite Services",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact Us",
-    description:
-      "Contact Bonet Elite Services for bookings, business support and concierge services in Rwanda. Call +250 726 300 260.",
-    images: ["https://bonet.rw/assets/images/bonet-og.png"],
-  },
+    "Book a free 30-minute call with Bonet Elite Services in Kigali. Phone and WhatsApp +250 726 300 260. Open Monday to Friday 09:00 to 17:00, Saturday 10:00 to 15:00.",
+  path: "/contact",
+});
+
+const contactJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  url: `${SITE_URL}/contact`,
+  name: "Contact Bonet Elite Services",
+  mainEntity: { "@id": `${SITE_URL}/#organization` },
 };
 
 export default function ContactPage() {
   return (
     <div className="min-h-screen">
+      <JsonLd data={contactJsonLd} />
       <FirstContact />
-      <Suspense fallback={<PageLoader compact />}>
-        <ContactUs />
-      </Suspense>
-  
+      <ContactUs />
     </div>
   );
 }

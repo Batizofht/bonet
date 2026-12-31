@@ -1,37 +1,12 @@
 import FAQClient from "./FAQClient";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "FAQ | Rwanda Business Setup & Investment",
+export const metadata = pageMeta({
+  title: "Rwanda FAQ: Visas, Company Registration, Tax, Living | Bonet Elite",
   description:
-    "Frequently asked questions about business registration, investment, work permits, and living in Rwanda. Expert answers for foreign investors and companies.",
-  keywords:
-    "Rwanda FAQ, business registration FAQ Rwanda, invest in Rwanda questions, Rwanda work permit FAQ",
-  authors: [{ name: "Bonet Elite Services" }],
-  alternates: { canonical: "https://bonet.rw/faq" },
-  openGraph: {
-    type: "website",
-    url: "https://bonet.rw/faq",
-    title: "FAQ | Rwanda Business Setup & Investment",
-    description:
-      "Expert answers to frequently asked questions about business registration, investment, and living in Rwanda.",
-    images: [
-      {
-        url: "https://bonet.rw/assets/images/bonet-og.png",
-        width: 800,
-        height: 600,
-        alt: "FAQ Rwanda Business Setup",
-      },
-    ],
-    siteName: "Bonet Elite Services",
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@BonetPJ",
-    title: "FAQ | Rwanda Business & Investment",
-    description: "Expert answers about business setup and investment in Rwanda.",
-    images: ["https://bonet.rw/assets/images/bonet-og.png"],
-  },
-};
+    "Answers to the questions foreign investors and families ask about Rwanda: visas and permits, company registration, banking, tax, employment, housing and schools.",
+  path: "/faq",
+});
 
 export default function FAQPage() {
   return <FAQClient />;

@@ -74,7 +74,7 @@ const TransportForm = () => {
       return;
     }
     if (!values.datetime) {
-      modernToast.error("❌ Please select date and time for your transport.");
+      modernToast.error("Please select a date and time for your transport.");
       return;
     }
     try {
@@ -99,7 +99,7 @@ const TransportForm = () => {
         payload
       );
 
-      modernToast.success("🎉 Transport request submitted successfully!");
+      modernToast.success("Transport request sent. We will reply within one working day.");
       setValues({
         name: "",
         email: "",
@@ -115,7 +115,7 @@ const TransportForm = () => {
       setErrors({});
     } catch (error) {
       console.error(error);
-      modernToast.error("❌ Failed to submit transport request.");
+      modernToast.error("Your request could not be sent. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -147,7 +147,7 @@ const TransportForm = () => {
         <div className="bg-white rounded-xl p-8 border border-gray-200">
           <div className="text-center mb-8">
             <h1 className="text-2xl font-bold text-gray-800 mb-2">
-              {L("Tour Transport Request","Demande de transport touristique","旅游交通请求")}
+              {L("Tour transport request","Demande de transport touristique","旅游交通请求")}
             </h1>
           </div>
 
@@ -155,10 +155,10 @@ const TransportForm = () => {
             {/* Personal Information */}
             <div className="mb-8">
               <SectionTitle icon={<User className="w-5 h-5" />}>
-                {L("Personal Information","Informations personnelles","个人信息")}
+                {L("Your details","Informations personnelles","个人信息")}
               </SectionTitle>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <Field label={L("Full Name","Nom complet","全名")} required error={errors.name}>
+                <Field label={L("Full name","Nom complet","全名")} required error={errors.name}>
                   <TextInput
                     icon={<User className="w-4 h-4" />}
                     placeholder={L("Enter your full name","Entrez votre nom complet","输入您的全名")}
@@ -167,7 +167,7 @@ const TransportForm = () => {
                     error={errors.name}
                   />
                 </Field>
-                <Field label={L("Email Address","Adresse e-mail","电子邮件地址")} required error={errors.email}>
+                <Field label={L("Email address","Adresse e-mail","电子邮件地址")} required error={errors.email}>
                   <TextInput
                     icon={<Mail className="w-4 h-4" />}
                     placeholder="your.email@example.com"
@@ -176,7 +176,7 @@ const TransportForm = () => {
                     error={errors.email}
                   />
                 </Field>
-                <Field label={L("Phone Number","Numéro de téléphone","电话号码")} required error={errors.phone}>
+                <Field label={L("Phone number","Numéro de téléphone","电话号码")} required error={errors.phone}>
                   <TextInput
                     icon={<Phone className="w-4 h-4" />}
                     placeholder="+250 78X XXX XXX"
@@ -191,10 +191,10 @@ const TransportForm = () => {
             {/* Transport Details */}
             <div className="mb-8">
               <SectionTitle icon={<Car className="w-5 h-5" />}>
-                {L("Transport Details","Détails du transport","交通详情")}
+                {L("Date and pickup","Détails du transport","交通详情")}
               </SectionTitle>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <Field label={L("Date & Time","Date et heure","日期与时间")} required error={errors.datetime}>
+                <Field label={L("Date and time","Date et heure","日期与时间")} required error={errors.datetime}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <DatePicker
                       value={datePart || undefined}
@@ -210,7 +210,7 @@ const TransportForm = () => {
                     />
                   </div>
                 </Field>
-                <Field label={L("Number of Passengers","Nombre de passagers","乘客人数")} required error={errors.passengers}>
+                <Field label={L("Number of passengers","Nombre de passagers","乘客人数")} required error={errors.passengers}>
                   <NumberInput
                     min={1}
                     max={50}
@@ -220,7 +220,7 @@ const TransportForm = () => {
                     error={errors.passengers}
                   />
                 </Field>
-                <Field label={L("Pickup Location","Lieu de prise en charge","上车地点")} required error={errors.pickup}>
+                <Field label={L("Pickup location","Lieu de prise en charge","上车地点")} required error={errors.pickup}>
                   <TextInput
                     icon={<MapPin className="w-4 h-4" />}
                     placeholder={L("Enter pickup address or location","Entrez l'adresse de prise en charge","输入上车地址或位置")}
@@ -244,10 +244,10 @@ const TransportForm = () => {
             {/* Vehicle & Services */}
             <div className="mb-8">
               <SectionTitle icon={<Lightbulb className="w-5 h-5" />}>
-                {L("Vehicle & Services","Véhicule et services","车辆与服务")}
+                {L("Vehicle and services","Véhicule et services","车辆与服务")}
               </SectionTitle>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <Field label={L("Vehicle Type","Type de véhicule","车辆类型")} required error={errors.vehicle}>
+                <Field label={L("Vehicle type","Type de véhicule","车辆类型")} required error={errors.vehicle}>
                   <Select
                     value={values.vehicle || undefined}
                     onChange={(v) => set("vehicle", v)}
@@ -256,7 +256,7 @@ const TransportForm = () => {
                     error={errors.vehicle}
                   />
                 </Field>
-                <Field label={L("Additional Services","Services supplémentaires","附加服务")}>
+                <Field label={L("Additional services","Services supplémentaires","附加服务")}>
                   <Select
                     multiple
                     value={values.addons}
@@ -271,10 +271,10 @@ const TransportForm = () => {
             {/* Additional Information */}
             <div className="mb-8">
               <SectionTitle icon={<MapPin className="w-5 h-5" />}>
-                {L("Additional Information","Informations complémentaires","附加信息")}
+                {L("Anything else","Informations complémentaires","附加信息")}
               </SectionTitle>
               <div className="grid grid-cols-1 gap-6">
-                <Field label={L("Special Instructions","Instructions spéciales","特殊说明")}>
+                <Field label={L("Special instructions","Instructions spéciales","特殊说明")}>
                   <TextArea
                     rows={4}
                     placeholder={L("Any special requirements, specific routes, waiting times, or additional information...","Exigences spéciales, itinéraires, temps d'attente ou informations supplémentaires...","任何特殊要求、特定路线、等待时间或附加信息...")}
@@ -288,7 +288,7 @@ const TransportForm = () => {
             {/* Submit Button */}
             <div className="mt-8">
               <SubmitButton loading={isLoading}>
-                {isLoading ? L('Submitting Your Request...','Envoi en cours...','提交中...') : L('Submit Transport Request','Soumettre la demande de transport','提交交通请求')}
+                {isLoading ? L('Sending your request','Envoi en cours','提交中') : L('Send transport request','Soumettre la demande de transport','提交交通请求')}
               </SubmitButton>
             </div>
           </form>

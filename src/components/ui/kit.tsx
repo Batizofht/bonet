@@ -77,7 +77,7 @@ export function SectionHeader({
         className
       )}
     >
-      <div className={cx(!center && action && "max-w-2xl")}>
+      <div className={cx(!center && !!action && "max-w-2xl")}>
         {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
         <As className={cx("h-display mt-3 text-[1.75rem] sm:text-[2rem] md:text-[2.35rem]", light && "!text-white")}>{title}</As>
         {lead && <p className={cx("lead mt-4", center && "mx-auto", light && "!text-white/70")}>{lead}</p>}
@@ -236,8 +236,8 @@ export function CtaBand({
   image?: string;
 }) {
   const reach = [
-    { icon: <Phone className="h-4 w-4" />, label: "Call or WhatsApp", value: "+250 726 300 260", href: "tel:+250726300260" },
-    { icon: <WhatsAppIcon className="h-4 w-4" />, label: "WhatsApp chat", value: "Message us now", href: whatsappWebUrl({ phone: BONET_WHATSAPP }) },
+    { icon: <Phone className="h-4 w-4" />, label: "Phone", value: "+250 726 300 260", href: "tel:+250726300260" },
+    { icon: <WhatsAppIcon className="h-4 w-4" />, label: "WhatsApp", value: "wa.me/250726300260", href: whatsappWebUrl({ phone: BONET_WHATSAPP }) },
     { icon: <Mail className="h-4 w-4" />, label: "Email", value: "info@bonet.rw", href: "mailto:info@bonet.rw" },
   ];
   return (
@@ -256,11 +256,11 @@ export function CtaBand({
                 <a
                   href={r.href}
                   {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group grid grid-cols-[40px_1fr_auto] items-center gap-4 border-b border-white/15 px-1 py-5 transition-colors hover:bg-white/[0.03]"
+                  className="group grid grid-cols-[20px_1fr_auto] items-center gap-4 border-b border-white/15 px-1 py-5 transition-colors hover:bg-white/[0.03]"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-500/15 text-gold-400">{r.icon}</span>
+                  <span className="text-gold-400">{r.icon}</span>
                   <span>
-                    <span className="block text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white/45">{r.label}</span>
+                    <span className="block text-[13px] text-white/50">{r.label}</span>
                     <span className="block font-display text-[1.05rem] font-semibold text-white">{r.value}</span>
                   </span>
                   <ArrowUpRight className="h-4 w-4 text-white/40 transition-colors group-hover:text-gold-400" />

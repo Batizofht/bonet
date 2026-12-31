@@ -8,6 +8,7 @@ import { ArrowRight, ChevronDown, ChevronRight, Mail, MapPin, Phone, X, Clock } 
 import i18n from "../../i18n";
 import { useScrollLock } from "@/lib/useScrollLock";
 import { MARKETS } from "@/content/insights/markets";
+import { isPendingReview } from "@/lib/review";
 
 type Lang = "en" | "fr" | "ch";
 const LANGS: { code: Lang; label: string; short: string }[] = [
@@ -95,47 +96,38 @@ export default function Navbar() {
     return () => clearTimeout(tm);
   }, [drawer]);
 
+  // One link per page: no two menu items lead to the same address
   const serviceGroups = [
     {
-      title: t("services.list.0.title"),
-      href: "/investment",
+      title: L("Company setup", "Création de société", "公司设立"),
+      href: "/business-registration",
       items: [
-        { href: "/business-registration", label: t("menu.companyRegistration"), description: t("menu.desc_companyReg") },
-        { href: "/investment", label: t("menu.investmentCertificate"), description: t("menu.desc_investCert") },
-        { href: "/investment", label: t("menu.businessPermits"), description: t("menu.desc_bizPermits") },
+        { href: "/business-registration", label: L("Company registration", "Immatriculation de société", "公司注册"), description: L("RDB certificate, TIN and RSSB employer number", "Certificat RDB, NIF et numéro employeur RSSB", "RDB证书、税号和RSSB雇主编号") },
+        { href: "/investment", label: L("Investment certificate and incentives", "Certificat d'investissement et incitations", "投资证书与优惠政策"), description: L("Registering your investment with RDB", "Enregistrer votre investissement auprès du RDB", "在RDB登记您的投资") },
+        { href: "/consulting", label: L("Business consulting", "Conseil aux entreprises", "商业咨询"), description: L("Business plans, feasibility studies, tax compliance", "Plans d'affaires, études de faisabilité, conformité fiscale", "商业计划、可行性研究、税务合规") },
       ],
     },
     {
-      title: t("menu.businessConsulting"),
-      href: "/consulting",
-      items: [
-        { href: "/consulting", label: t("menu.businessPlanning"), description: t("menu.desc_bizPlanning") },
-        { href: "/consulting", label: t("menu.financialAdvisory"), description: t("menu.desc_finAdvisory") },
-        { href: "/consulting", label: t("menu.projectAuditing"), description: t("menu.desc_projAudit") },
-      ],
-    },
-    {
-      title: t("menu.hrAndAdminSupport"),
+      title: L("People", "Personnel", "人员"),
       href: "/hr-recruitment",
       items: [
-        { href: "/hr-recruitment", label: t("menu.recruitment"), description: t("menu.desc_recruitment") },
-        { href: "/hr-recruitment#hr-admin-support", label: t("menu.hrPolicyDevelopment"), description: t("menu.desc_hrPolicy") },
-        { href: "/hr-recruitment#hr-admin-support", label: t("menu.administrativeSupport"), description: t("menu.desc_adminSupport") },
-      ],
+        { href: "/hr-recruitment", label: L("HR and recruitment", "RH et recrutement", "人力资源与招聘"), description: L("Hiring, contracts and HR administration", "Recrutement, contrats et administration RH", "招聘、合同与人事管理") },
+        { href: "/employer-of-record-rwanda", label: L("Employer of record and payroll", "Portage salarial et paie", "名义雇主与薪资"), description: L("Employ staff in Rwanda before you have a company", "Employer au Rwanda avant d'avoir une société", "在设立公司前于卢旺达雇用员工") },
+        { href: "/work-permits-rwanda", label: L("Work permits", "Permis de travail", "工作许可"), description: L("DGIE work and residence permits", "Permis de travail et de séjour (DGIE)", "DGIE工作与居留许可") },
+      ].filter((it) => !isPendingReview(it.href)),
     },
     {
-      title: t("menu.travelAndHospitality"),
-      href: "/executive-travel",
+      title: L("Arrival", "Installation", "落地安置"),
+      href: "/relocation-services",
       items: [
-        { href: "/relocation-services", label: t("menu.relocationConcierge"), description: t("menu.desc_relocation") },
-        { href: "/executive-travel", label: t("menu.executiveTravel"), description: t("menu.desc_execTravel") },
-        { href: "/executive-travel#travel-hospitality", label: t("menu.hotels"), description: t("menu.desc_hotels") },
+        { href: "/relocation-services", label: L("Relocation", "Relocalisation", "搬迁安置"), description: L("Housing, schools and banking in Kigali", "Logement, écoles et banque à Kigali", "基加利的住房、学校与银行") },
+        { href: "/executive-travel", label: L("Executive travel", "Voyages d'affaires", "高管出行"), description: L("Hotels, drivers and visit programmes", "Hôtels, chauffeurs et programmes de visite", "酒店、司机与行程安排") },
       ],
     },
   ];
 
   const isActive = (p: string) => (p === "/" ? pathname === "/" : pathname?.startsWith(p));
-  const servicesActive = ["/services", "/investment", "/business-registration", "/consulting", "/hr-recruitment", "/relocation-services", "/executive-travel"].some((p) => pathname?.startsWith(p));
+  const servicesActive = ["/services", "/investment", "/business-registration", "/consulting", "/hr-recruitment", "/relocation-services", "/executive-travel", "/work-permits-rwanda", "/employer-of-record-rwanda"].some((p) => pathname?.startsWith(p));
   const insightsActive = pathname?.startsWith("/blog") || MARKETS.some((m) => pathname?.startsWith(`/${m.slug}`));
 
   const linkCls = (active?: boolean) =>
@@ -182,7 +174,6 @@ export default function Navbar() {
               <ChevronDown className={`h-3.5 w-3.5 transition-transform ${menu === "insights" ? "rotate-180" : ""}`} />
             </button>
             <Link href="/faq" className={linkCls(isActive("/faq"))}>{t("menu.faq")}</Link>
-            <Link href="/Reservations" className={linkCls(isActive("/Reservations"))}>{t("menu.bookNow")}</Link>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -211,23 +202,22 @@ export default function Navbar() {
           <div className="container-x pt-3">
             <div className="grid grid-cols-[260px_minmax(0,1fr)_260px] overflow-hidden rounded-[10px] bg-ink-800 shadow-[0_30px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/[0.06]">
               <div className="flex flex-col gap-3 bg-ink-700/60 p-8">
-                <p className="eyebrow eyebrow-light">{t("menu.megaHeader")}</p>
                 <p className="font-display text-[1.2rem] font-semibold leading-snug text-white">{L("One team, from registration to daily operations", "Une seule équipe, de l’immatriculation aux opérations", "一个团队，从注册到日常运营")}</p>
-                <p className="text-[14px] leading-relaxed text-white/60">{t("menu.megaSubtitle")}</p>
+                <p className="text-[14px] leading-relaxed text-white/60">{L("Every service starts with a 30-minute call and a written proposal within 48 hours.", "Chaque service commence par un appel de 30 minutes et une proposition écrite sous 48 heures.", "每项服务都从30分钟通话开始，48小时内提供书面方案。")}</p>
                 <Link href="/services" className="mt-auto inline-flex items-center gap-2 pt-4 font-display text-[14px] font-semibold text-white hover:text-gold-400">
                   {t("menu.exploreAllServices")}<ArrowRight className="h-4 w-4 text-gold-500" />
                 </Link>
               </div>
-              <div className="grid grid-cols-2 gap-x-8 gap-y-6 p-8">
+              <div className="grid grid-cols-3 gap-x-8 gap-y-6 p-8">
                 {serviceGroups.map((g) => (
                   <div key={g.title}>
-                    <Link href={g.href} className="block border-b border-white/10 pb-2.5 font-display text-[13px] font-semibold text-white hover:text-gold-400">{g.title}</Link>
+                    <p className="border-b border-white/10 pb-2.5 font-display text-[13px] font-semibold text-white">{g.title}</p>
                     <ul className="mt-2">
                       {g.items.map((it) => (
                         <li key={it.label}>
                           <Link href={it.href} className="-mx-3 block rounded-md px-3 py-2 transition-colors hover:bg-white/[0.04]">
                             <span className="block text-[14px] font-medium text-white/90">{it.label}</span>
-                            <span className="mt-0.5 block text-[12.5px] leading-snug text-white/50 line-clamp-1">{it.description}</span>
+                            <span className="mt-0.5 block text-[12.5px] leading-snug text-white/50">{it.description}</span>
                           </Link>
                         </li>
                       ))}
@@ -309,7 +299,6 @@ export default function Navbar() {
                 {[
                   { href: "/explore-rwanda", label: t("menu.whyRwanda") },
                   { href: "/faq", label: t("menu.faq") },
-                  { href: "/Reservations", label: t("quickButtons.menu.bookNow") },
                 ].map((i) => (
                   <Link key={i.href} href={i.href} className={`border-b border-white/10 py-4 text-[16px] font-medium ${isActive(i.href) ? "text-gold-400" : "text-white"}`}>{i.label}</Link>
                 ))}

@@ -437,7 +437,7 @@ const ChatBot = () => {
                 <CheckCircle2 className="w-8 h-8 text-green-500" />
               </div>
               <h4 className="font-bold text-gray-900 text-base mb-2">
-                {L("WhatsApp Opened!", "WhatsApp ouvert !", "WhatsApp已打开！")}
+                {L("WhatsApp opened", "WhatsApp ouvert", "WhatsApp已打开")}
               </h4>
               <p className="text-sm text-gray-500 leading-relaxed mb-6">
                 {L(

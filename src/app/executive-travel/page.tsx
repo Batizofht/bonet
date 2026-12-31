@@ -1,43 +1,33 @@
-import ExecutiveTravelClient from "./ExecutiveTravelClient";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import ServicePage from "@/components/ServicePage";
 import RelatedGuides from "@/components/insights/RelatedGuides";
+import { JsonLd } from "@/components/ui/kit";
+import { EXECUTIVE_TRAVEL } from "@/content/services/executive-travel";
+import { pageMeta, serviceJsonLd } from "@/lib/seo";
 
-export const metadata = {
-  title: "Executive Travel & Hospitality in Rwanda",
+export const metadata = pageMeta({
+  title: "Business Travel in Rwanda: Hotels, Drivers, Permits | Bonet Elite",
   description:
-    "Hotel bookings, airport transfers, tour guides, VIP concierge and gorilla trekking in Rwanda, arranged by one team in Kigali for business travellers.",
-  keywords:
-    "executive travel Rwanda, VIP concierge Rwanda, hotel booking Kigali, airport transfers Rwanda, tour guides Rwanda, gorilla trekking Rwanda, private tours Rwanda",
-  authors: [{ name: "Bonet Elite Services" }],
-  alternates: { canonical: "https://bonet.rw/executive-travel" },
-  openGraph: {
-    type: "website",
-    url: "https://bonet.rw/executive-travel",
-    title: "Executive Travel & VIP Concierge Rwanda",
-    description:
-      "Luxury executive travel and VIP concierge services in Rwanda. Bespoke itineraries for discerning travelers.",
-    images: [
-      {
-        url: "https://bonet.rw/assets/images/bonet-og.png",
-        width: 800,
-        height: 600,
-        alt: "Executive Travel Rwanda",
-      },
-    ],
-    siteName: "Bonet Elite Services",
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@BonetPJ",
-    title: "Executive Travel Rwanda",
-    description: "Luxury executive travel and VIP concierge services in Rwanda.",
-    images: ["https://bonet.rw/assets/images/bonet-og.png"],
-  },
-};
+    "Hotels, drivers, meeting schedules and gorilla permits for business visitors to Rwanda. 30-day visa on arrival; gorilla permit USD 1,500 per person.",
+  path: "/executive-travel",
+});
 
 export default function ExecutiveTravelPage() {
   return (
     <>
-      <ExecutiveTravelClient />
+      <JsonLd data={serviceJsonLd(EXECUTIVE_TRAVEL, "Business travel")} />
+      <ServicePage content={EXECUTIVE_TRAVEL}>
+        <section id="travel-hospitality" className="border-t border-line bg-white py-10">
+          <div className="container-x flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[15.5px] text-ink-600">Need only a hotel, a car or a tour? Send the request online.</p>
+            <Link href="/Reservations" className="link-arrow shrink-0">
+              Reservations
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      </ServicePage>
       <RelatedGuides service="/executive-travel" />
     </>
   );

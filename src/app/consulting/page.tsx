@@ -1,52 +1,22 @@
-
-import FirstService from "../../services/firstservice";
-import BusinessConsulting from "../../services/consult";
+import ServicePage from "@/components/ServicePage";
 import RelatedGuides from "@/components/insights/RelatedGuides";
-export const metadata = {
-  title: "Business Consulting Services Rwanda",
+import { JsonLd } from "@/components/ui/kit";
+import { CONSULTING } from "@/content/services/consulting";
+import { pageMeta, serviceJsonLd } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: "Business Plans and Feasibility Studies in Rwanda | Bonet Elite",
   description:
-    "Expert business consulting in Rwanda. Business plans, project planning, financial audits and strategy by Bonet Elite Services in Kigali.",
-  keywords:
-    "Bonet Elite Services consulting, business consulting Rwanda, business plan Rwanda, project planning Rwanda, financial audits Rwanda",
-  authors: [{ name: "Bonet Elite Services" }],
-  alternates: { canonical: "https://bonet.rw/consulting" },
-  openGraph: {
-    type: "website",
-    url: "https://bonet.rw/consulting",
-    title: "Business Consulting Services Rwanda",
-    description:
-      "Expert business consulting in Rwanda. Business plans, project planning, financial audits and strategy by Bonet Elite Services in Kigali.",
-    images: [
-      {
-        url: "https://bonet.rw/assets/images/bonet-og.png",
-        width: 800,
-        height: 600,
-        alt: "Business Consulting Services in Rwanda",
-      },
-    ],
-    siteName: "Bonet Elite Services",
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@BonetPJ",
-    title: "Business Consulting Services Rwanda",
-    description:
-      "Expert business consulting in Rwanda. Business plans, project planning, financial audits and strategy by Bonet Elite Services.",
-    images: ["https://bonet.rw/assets/images/bonet-og.png"],
-  },
-};
+    "Business plans, feasibility studies, financial models and project reviews for companies investing in Rwanda, built on Rwandan tax rates and payroll costs.",
+  path: "/consulting",
+});
 
 export default function ConsultingPage() {
   return (
-    <div className="min-h-screen">
-      <FirstService
-        image="/assets/photos/kigali-cbd.jpg"
-        subtitleKey="pageHero.consulting.subtitle"
-        titleKey="pageHero.consulting.title"
-        descriptionKey="pageHero.consulting.desc"
-      />
-      <BusinessConsulting />
+    <>
+      <JsonLd data={serviceJsonLd(CONSULTING, "Business consulting")} />
+      <ServicePage content={CONSULTING} />
       <RelatedGuides service="/consulting" />
-    </div>
+    </>
   );
 }

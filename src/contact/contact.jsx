@@ -2,7 +2,6 @@
 import { openWhatsApp, BONET_WHATSAPP } from "@/lib/whatsapp";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "next/navigation";
 import { apiPost } from "@/lib/api";
 import { modernToast } from "@/components/ui/toast";
 import { User, Mail, Phone, MessageCircle, MapPin, Clock } from "lucide-react";
@@ -62,12 +61,15 @@ const ContactForm = ({ t, L, isLoading, onFinish, initialInquiry }) => {
   return (
     <div className="card w-full p-7 shadow-[0_12px_30px_rgba(7,16,29,0.1)] md:p-10">
       <div className="mb-8">
-        <p className="eyebrow">{t("contactInform.form.title")}</p>
-        <h2 className="h-display mt-3 text-[1.6rem] md:text-[1.9rem]">
-          {t("contactInformation.title.part1")} {t("contactInformation.title.part2")}
+        <h2 className="h-display text-[1.6rem] md:text-[1.9rem]">
+          {L("Tell us about your project", "Parlez-nous de votre projet", "请介绍您的项目")}
         </h2>
         <p className="mt-2 text-[15px] text-ink-500">
-          {L("We'll get back to you within 24 hours","Nous vous répondrons dans les 24 heures","我们将在24小时内回复您")}
+          {L(
+            "We reply within one working day to agree a time for the call.",
+            "Nous répondons sous un jour ouvrable pour convenir de l'heure de l'appel.",
+            "我们将在一个工作日内回复，与您约定通话时间。"
+          )}
         </p>
       </div>
 
@@ -152,11 +154,16 @@ const ContactForm = ({ t, L, isLoading, onFinish, initialInquiry }) => {
 
 const ContactInfo = ({ t, L }) => (
   <div className="w-full rounded-[10px] bg-ink-900 p-7 text-white md:p-9">
-    <p className="eyebrow eyebrow-light">{t("contactInformation.title.part1")} {t("contactInformation.title.part2")}</p>
-    <p className="mt-3 font-display text-[1.3rem] font-semibold leading-snug">
-      {L("Speak directly with our Kigali team", "Parlez directement à notre équipe de Kigali", "直接与我们的基加利团队沟通")}
+    <h2 className="font-display text-[1.3rem] font-semibold leading-snug text-white">
+      {L("Reach our Kigali office directly", "Joindre directement notre bureau de Kigali", "直接联系我们的基加利办公室")}
+    </h2>
+    <p className="mt-3 text-[15px] leading-relaxed text-white/65">
+      {L(
+        "WhatsApp is the quickest way to reach us. Messages sent outside office hours are answered the next working day.",
+        "WhatsApp est le moyen le plus rapide de nous joindre. Les messages reçus en dehors des horaires sont traités le jour ouvrable suivant.",
+        "WhatsApp是联系我们最快捷的方式。非办公时间收到的信息将于下一个工作日回复。"
+      )}
     </p>
-    <p className="mt-3 text-[15px] leading-relaxed text-white/65">{t("contactInformation.description")}</p>
 
     <button
       type="button"
@@ -169,15 +176,20 @@ const ContactInfo = ({ t, L }) => (
 
     <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
       {[
-        { icon: Phone, label: t("contactInformation.callWhatsApp"), value: "+250 726 300 260", href: "tel:+250726300260" },
-        { icon: Mail, label: t("contactInformation.email"), value: "info@bonet.rw", href: "mailto:info@bonet.rw" },
-        { icon: MapPin, label: L("Location","Adresse","地址"), value: t("contactInformation.location") },
-        { icon: Clock, label: t("contactInformation.hours"), value: t("contactInformation.officeHours") },
+        { icon: Phone, label: L("Phone", "Téléphone", "电话"), value: "+250 726 300 260", href: "tel:+250726300260" },
+        { icon: MessageCircle, label: "WhatsApp", value: "wa.me/250726300260", href: "https://wa.me/250726300260" },
+        { icon: Mail, label: L("Email", "E-mail", "电子邮箱"), value: "info@bonet.rw", href: "mailto:info@bonet.rw" },
+        { icon: MapPin, label: L("Office", "Bureau", "办公地址"), value: "Masaka, Dubai Port Road, Kigali, Rwanda" },
+        {
+          icon: Clock,
+          label: L("Opening hours (Kigali time)", "Horaires (heure de Kigali)", "营业时间（基加利时间）"),
+          value: L("Mon to Fri 09:00 to 17:00, Sat 10:00 to 15:00", "Lun au ven 09:00 à 17:00, sam 10:00 à 15:00", "周一至周五 09:00–17:00，周六 10:00–15:00"),
+        },
       ].map(({ icon: Icon, label, value, href }) => (
         <li key={label} className="flex items-start gap-4 py-4">
           <Icon className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
           <div>
-            <p className="text-[12px] uppercase tracking-[0.12em] text-white/45">{label}</p>
+            <p className="text-[13px] text-white/50">{label}</p>
             {href ? (
               <a href={href} className="text-[15px] font-semibold text-white hover:text-gold-300">{value}</a>
             ) : (
@@ -194,22 +206,18 @@ const ContactUs = () => {
   const { t, i18n } = useTranslation();
   const L = (en, fr, ch) =>
     i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en;
-  const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = React.useState(false);
   const [initialInquiry, setInitialInquiry] = React.useState("");
 
-  const address = t("contactInformation.location");
+  const address = "Masaka, Dubai Port Road, Kigali, Rwanda";
   const mapSrc =
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2364.922861232644!2d30.196885738722248!3d-1.9949343189114284!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19db57f46f8adc51%3A0xcfb8cdabf9203358!2sBonet%20Elite%20Services!5e1!3m2!1sen!2srw!4v1778120909980!5m2!1sen!2srw";
 
+  // Read ?service= in the browser only, so the page itself is rendered on the server
   React.useEffect(() => {
-    const service = searchParams?.get("service");
-    if (service && ALLOWED.includes(service)) {
-      setInitialInquiry(service);
-    } else {
-      setInitialInquiry("");
-    }
-  }, [searchParams]);
+    const service = new URLSearchParams(window.location.search).get("service");
+    if (service && ALLOWED.includes(service)) setInitialInquiry(service);
+  }, []);
 
   const handleSubmit = async (values, reset) => {
     setIsLoading(true);
@@ -219,7 +227,13 @@ const ContactUs = () => {
         values
       );
       if (data && data.id) {
-        modernToast.success(t("ContactMessage.success", { name: values.name }));
+        modernToast.success(
+          L(
+            `Thank you, ${values.name}. We have your message and will reply within one working day.`,
+            `Merci, ${values.name}. Nous avons bien reçu votre message et répondrons sous un jour ouvrable.`,
+            `谢谢您，${values.name}。我们已收到您的信息，将在一个工作日内回复。`
+          )
+        );
         reset();
       } else {
         modernToast.error(t("toast.error"));
@@ -242,7 +256,7 @@ const ContactUs = () => {
       <div className="container-x mt-12">
         <div className="card overflow-hidden">
           <div className="flex flex-col gap-1 border-b border-line px-7 py-6 md:flex-row md:items-center md:justify-between">
-            <h3 className="text-[1.15rem] font-semibold text-ink-900">{L("Find Us","Nous trouver","找到我们")}</h3>
+            <h2 className="text-[1.15rem] font-semibold text-ink-900">{L("Where to find us","Où nous trouver","办公地点")}</h2>
             <p className="text-[15px] text-ink-500">{address}</p>
           </div>
           <div className="w-full aspect-[16/10] sm:aspect-[16/7]">

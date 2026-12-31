@@ -1,26 +1,12 @@
 import ExploreRwandaClient from "./ExploreRwandaClient";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Explore Rwanda: Investment, Tourism & Living",
-  description: "Discover Rwanda: Africa's safest country for investment, tourism, and living. Key sectors, living costs, gallery, and business opportunities.",
-  keywords: "Explore Rwanda, Rwanda investment, Rwanda tourism, Rwanda living, Kigali business, Rwanda economy",
-  authors: [{ name: "Bonet Elite Services" }],
-  alternates: { canonical: "https://bonet.rw/explore-rwanda" },
-  openGraph: {
-    type: "website",
-    url: "https://bonet.rw/explore-rwanda",
-    title: "Explore Rwanda | Investment & Tourism Guide",
-    description: "Discover Rwanda: investment sectors, living guide, and tourism highlights.",
-    images: [{ url: "https://bonet.rw/assets/images/bonet-og.png", width: 1200, height: 630 }],
-    siteName: "Bonet Elite Services",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Explore Rwanda | Investment & Tourism Guide",
-    description: "Discover Rwanda: investment sectors, living guide, and tourism highlights.",
-    images: ["https://bonet.rw/assets/images/bonet-og.png"],
-  },
-};
+export const metadata = pageMeta({
+  title: "Why Invest in Rwanda: Facts, Markets and Sectors | Bonet Elite",
+  description:
+    "Rwanda for investors: 13.2 million people, online company registration with no government fee, 100% foreign ownership, and access to EAC, COMESA and EU markets.",
+  path: "/explore-rwanda",
+});
 
 export default function ExploreRwandaPage() {
   return <ExploreRwandaClient />;

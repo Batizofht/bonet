@@ -99,12 +99,12 @@ const AccommodationForm = () => {
         "https://api.bonet.rw/bonetBackend/backend/public/apartment-requests",
         payload
       );
-      modernToast.success("✅ Apartment request submitted!");
+      modernToast.success("Request sent. We will reply within one working day.");
       setValues(initialState);
       setErrors({});
     } catch (err) {
       console.error(err);
-      modernToast.error("❌ Failed to submit apartment request");
+      modernToast.error("Your request could not be sent. Please try again.");
     } finally {
       setIsLoading(false);
     }

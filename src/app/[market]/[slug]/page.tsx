@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Bonet Elite Services",
       locale: a.lang.replace("-", "_"),
       publishedTime: a.date,
-      modifiedTime: a.date,
+      modifiedTime: a.updated ?? a.date,
       section: a.category,
       tags: a.keywords,
       images: [{ url: image, alt: a.imageAlt }],
@@ -71,7 +71,7 @@ export default async function ArticlePage({ params }: Props) {
             description: a.description,
             image: [`https://bonet.rw${a.image}`],
             datePublished: a.date,
-            dateModified: a.date,
+            dateModified: a.updated ?? a.date,
             inLanguage: a.lang,
             wordCount: words,
             articleSection: a.category,
@@ -109,12 +109,11 @@ export default async function ArticlePage({ params }: Props) {
         <div className="container-x pb-10 pt-10 md:pb-12 md:pt-14">
           <Breadcrumbs items={[{ name: ui.home, href: "/" }, { name: m.hub.eyebrow, href: `/${m.slug}` }, { name: a.category }]} />
           <div className="mt-8 max-w-[860px]">
-            <p className="eyebrow">{a.category}</p>
-            <h1 className="h-display mt-3 text-[1.9rem] sm:text-[2.3rem] md:text-[2.75rem]">{a.title}</h1>
+            <h1 className="h-display text-[1.9rem] sm:text-[2.3rem] md:text-[2.75rem]">{a.title}</h1>
             <p className="mt-5 max-w-3xl text-[1.08rem] leading-relaxed text-ink-500">{a.description}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-ink-500">
               <span className="font-medium text-ink-700">{ui.by}</span>
-              <span className="flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5" />{ui.published} <time dateTime={a.date}>{formatDate(a.date, a.lang)}</time></span>
+              <span className="flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5" />{a.updated ? ui.updated : ui.published} <time dateTime={a.updated ?? a.date}>{formatDate(a.updated ?? a.date, a.lang)}</time></span>
               <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />{a.readMinutes} {ui.min}</span>
             </div>
           </div>
@@ -140,6 +139,14 @@ export default async function ArticlePage({ params }: Props) {
         <div className="mx-auto w-full max-w-[720px] lg:mx-0">
           <Markdown source={a.body} />
 
+          {/* Link to the matching service page, shown at every screen width */}
+          <p className="mt-10 border-y border-line py-5 text-[15.5px] text-ink-600">
+            {ui.service}:{" "}
+            <Link href={a.service.href} className="font-semibold text-ink-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-700">
+              {a.service.label}
+            </Link>
+          </p>
+
           <section className="mt-16">
             <h2 className="text-[1.6rem] font-semibold text-ink-900">{ui.faq}</h2>
             <FaqList className="mt-6" items={a.faqs} />
@@ -161,7 +168,7 @@ export default async function ArticlePage({ params }: Props) {
           <div className="sticky top-28 space-y-6">
             {toc.length > 0 && (
               <nav aria-label={ui.onPage} className="border-l-2 border-line pl-5">
-                <p className="eyebrow">{ui.onPage}</p>
+                <p className="font-display text-[14px] font-semibold text-ink-900">{ui.onPage}</p>
                 <ol className="mt-4 space-y-2.5">
                   {toc.map((h) => (
                     <li key={h.id}>
@@ -172,7 +179,7 @@ export default async function ArticlePage({ params }: Props) {
               </nav>
             )}
             <Link href={a.service.href} className="card card-hover group block p-6">
-              <p className="eyebrow">{ui.service}</p>
+              <p className="text-[13px] text-ink-500">{ui.service}</p>
               <p className="mt-2 text-[1.05rem] font-semibold leading-snug text-ink-900 group-hover:text-gold-700">{a.service.label}</p>
               <span className="mt-4 inline-flex items-center gap-1.5 font-display text-[13px] font-semibold text-ink-900">
                 {ui.ctaPrimary} <ArrowRight className="h-3.5 w-3.5 text-gold-600" />
@@ -197,7 +204,7 @@ export default async function ArticlePage({ params }: Props) {
                     <Image src={r.image} alt={r.imageAlt} fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />
                   </div>
                   <div className="p-6">
-                    <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-gold-700">{r.category}</p>
+                    <p className="text-[13px] font-medium text-gold-700">{r.category}</p>
                     <h3 className="mt-2 text-[1.05rem] font-semibold leading-snug text-ink-900 group-hover:text-gold-700">{r.title}</h3>
                   </div>
                 </Link>

@@ -1,9 +1,0 @@
-User-agent: *
-Allow: /
-
-# Do not block /_next/: Google needs the CSS, JS and /_next/image files
-# to render pages and index images.
-Disallow: /api/
-Disallow: /admin/
-
-Sitemap: https://bonet.rw/sitemap.xml

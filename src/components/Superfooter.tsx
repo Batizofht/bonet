@@ -3,6 +3,9 @@ import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { Facebook, Instagram, Twitter, Linkedin, Phone, Mail, MapPin, Clock } from "lucide-react";
 import { MARKETS } from "@/content/insights/markets";
+import { COMPANY } from "@/lib/company";
+import { isPendingReview } from "@/lib/review";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 const socials = [
   { Icon: Facebook, label: "Facebook", url: "https://www.facebook.com/profile.php?id=61579396603309&mibextid=ZbWKwL" },
@@ -12,42 +15,48 @@ const socials = [
 ];
 
 function ColTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="relative mb-5 pb-3 font-display text-[12.5px] font-semibold uppercase tracking-[0.12em] text-white after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-6 after:bg-gold-500">
-      {children}
-    </p>
-  );
+  return <p className="mb-5 font-display text-[13px] font-semibold text-white">{children}</p>;
 }
 
 export default function SuperFooter() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const L = (en: string, fr: string, ch: string) => (i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en);
 
   const services = [
-    { href: "/business-registration", label: L("Business Registration", "Enregistrement d'Entreprise", "企业注册") },
-    { href: "/investment", label: L("Investment", "Investissement", "投资") },
-    { href: "/consulting", label: L("Consulting", "Conseil", "咨询") },
-    { href: "/hr-recruitment", label: L("HR, Recruitment & Admin", "RH, recrutement et administration", "人力资源、招聘与行政") },
-    { href: "/relocation-services", label: L("Relocation Services", "Services de Relocalisation", "搬迁服务") },
-    { href: "/executive-travel", label: L("Executive Travel & Hospitality", "Voyages d'affaires et hôtellerie", "高管出行与酒店") },
-  ];
+    { href: "/business-registration", label: L("Company registration", "Immatriculation de société", "公司注册") },
+    { href: "/investment", label: L("Investment certificate", "Certificat d'investissement", "投资证书") },
+    { href: "/consulting", label: L("Business consulting", "Conseil aux entreprises", "商业咨询") },
+    { href: "/hr-recruitment", label: L("HR and recruitment", "RH et recrutement", "人力资源与招聘") },
+    { href: "/employer-of-record-rwanda", label: L("Employer of record and payroll", "Portage salarial et paie", "名义雇主与薪资") },
+    { href: "/work-permits-rwanda", label: L("Work permits", "Permis de travail", "工作许可") },
+    { href: "/relocation-services", label: L("Relocation", "Relocalisation", "搬迁安置") },
+    { href: "/executive-travel", label: L("Executive travel", "Voyages d'affaires", "高管出行") },
+  ].filter((s) => !isPendingReview(s.href));
 
   const company = [
-    { href: "/about", label: t("footer.about") },
-    { href: "/explore-rwanda", label: t("menu.whyRwanda") },
-    { href: "/blogs", label: t("blog.blogs") },
-    { href: "/gallery", label: L("Gallery", "Galerie", "图库") },
-    { href: "/faq", label: t("menu.faq") },
-    { href: "/Reservations", label: t("footer.bookNow") },
-    { href: "/contact", label: t("footer.contactUs") },
+    { href: "/about", label: L("About us", "À propos", "关于我们") },
+    { href: "/explore-rwanda", label: L("Why Rwanda", "Pourquoi le Rwanda", "为什么选择卢旺达") },
+    { href: "/blogs", label: L("Blog", "Blog", "博客") },
+    { href: "/faq", label: L("FAQ", "FAQ", "常见问题") },
+    { href: "/Reservations", label: L("Reservations", "Réservations", "预订") },
+    { href: "/gallery", label: L("Tourism gallery", "Galerie tourisme", "旅游图库") },
+    { href: "/contact", label: L("Contact", "Contact", "联系我们") },
   ];
+
+  const hasIds = Boolean(COMPANY.registrationNumber || COMPANY.tin);
 
   return (
     <footer className="bg-ink-950 text-[14.5px] text-white/65" role="contentinfo">
       <div className="container-x grid gap-12 pb-12 pt-16 md:grid-cols-2 md:pt-20 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1.25fr] lg:gap-10">
         <div>
           <img src="/assets/brand/bonet-logo.png" alt="Bonet Elite Services" width={327} height={128} loading="lazy" className="h-14 w-auto" />
-          <p className="mt-6 max-w-xs leading-relaxed">{t("footer.description")}</p>
+          <p className="mt-6 max-w-xs leading-relaxed">
+            {L(
+              "A Kigali firm that registers companies, files with RDB, RRA, RSSB and immigration, hires staff and settles foreign investors in Rwanda.",
+              "Un cabinet de Kigali qui immatricule des sociétés, effectue les démarches auprès du RDB, de la RRA, du RSSB et de l'immigration, recrute et installe les investisseurs étrangers au Rwanda.",
+              "一家位于基加利的公司，为外国投资者办理公司注册，向RDB、RRA、RSSB和移民局申报，并协助招聘与落地安置。"
+            )}
+          </p>
           <div className="mt-6 flex gap-2">
             {socials.map(({ Icon, label, url }) => (
               <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-9 w-9 items-center justify-center rounded-md border border-white/15 text-white/70 transition-colors hover:border-gold-500 hover:text-gold-400">
@@ -58,7 +67,7 @@ export default function SuperFooter() {
         </div>
 
         <div>
-          <ColTitle>{t("footer.services")}</ColTitle>
+          <ColTitle>{L("Services", "Services", "服务")}</ColTitle>
           <ul className="space-y-2.5">
             {services.map((s) => (
               <li key={s.href}><Link href={s.href} className="transition-colors hover:text-white">{s.label}</Link></li>
@@ -67,7 +76,7 @@ export default function SuperFooter() {
         </div>
 
         <div>
-          <ColTitle>{t("footer.company") || "Company"}</ColTitle>
+          <ColTitle>{L("Company", "Société", "公司")}</ColTitle>
           <ul className="space-y-2.5">
             {company.map((s) => (
               <li key={s.href}><Link href={s.href} className="transition-colors hover:text-white">{s.label}</Link></li>
@@ -76,7 +85,7 @@ export default function SuperFooter() {
         </div>
 
         <div>
-          <ColTitle>{L("Investor guides", "Guides investisseurs", "投资者指南")}</ColTitle>
+          <ColTitle>{L("Guides", "Guides", "指南")}</ColTitle>
           <ul className="space-y-2.5">
             {MARKETS.map((m) => (
               <li key={m.slug}><Link href={`/${m.slug}`} className="transition-colors hover:text-white">{m.hub.eyebrow}</Link></li>
@@ -85,26 +94,30 @@ export default function SuperFooter() {
         </div>
 
         <div>
-          <ColTitle>{t("footer.contactUs")}</ColTitle>
+          <ColTitle>{L("Contact", "Contact", "联系方式")}</ColTitle>
           <ul className="space-y-3.5">
             <li className="grid grid-cols-[20px_1fr] gap-2.5">
               <Phone className="mt-1 h-4 w-4 text-gold-500" />
-              <a href="tel:+250726300260" className="hover:text-white">+250 726 300 260<span className="block text-[12.5px] text-white/40">{t("footer.whatsappCall")}</span></a>
+              <span>
+                <a href={`tel:${COMPANY.phoneE164}`} className="hover:text-white">{COMPANY.phoneDisplay}</a>
+                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="block text-[12.5px] text-white/45 hover:text-white">
+                  {L("Call or WhatsApp", "Appel ou WhatsApp", "电话或WhatsApp")}
+                </a>
+              </span>
             </li>
             <li className="grid grid-cols-[20px_1fr] gap-2.5">
               <Mail className="mt-1 h-4 w-4 text-gold-500" />
-              <a href="mailto:info@bonet.rw" className="hover:text-white">info@bonet.rw</a>
+              <a href={`mailto:${COMPANY.email}`} className="hover:text-white">{COMPANY.email}</a>
             </li>
             <li className="grid grid-cols-[20px_1fr] gap-2.5">
               <MapPin className="mt-1 h-4 w-4 text-gold-500" />
-              <span>Masaka, Dubai Port Road<br />Kigali, Rwanda</span>
+              <span>{COMPANY.address.street}<br />{COMPANY.address.city}, {COMPANY.address.country}</span>
             </li>
             <li className="grid grid-cols-[20px_1fr] gap-2.5">
               <Clock className="mt-1 h-4 w-4 text-gold-500" />
               <span>
-                {L("Mon–Fri 09:00–17:00", "Lun–Ven 09:00–17:00", "周一至周五 09:00–17:00")}
-                <span className="block">{L("Sat 10:00–15:00", "Sam 10:00–15:00", "周六 10:00–15:00")}</span>
-                <span className="block text-[12.5px] text-white/40">{L("WhatsApp 24/7", "WhatsApp 24h/24", "WhatsApp 全天候")}</span>
+                {L("Monday to Friday 09:00 to 17:00", "Du lundi au vendredi, 09:00 à 17:00", "周一至周五 09:00–17:00")}
+                <span className="block">{L("Saturday 10:00 to 15:00", "Samedi, 10:00 à 15:00", "周六 10:00–15:00")}</span>
               </span>
             </li>
           </ul>
@@ -112,12 +125,17 @@ export default function SuperFooter() {
       </div>
 
       <div className="border-t border-white/[0.08]">
-        <div className="container-x flex flex-col gap-3 py-6 text-[13px] text-white/40 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} Bonet Elite Services Ltd. {t("footer.copyright")}</p>
+        <div className="container-x flex flex-col gap-3 py-6 text-[13px] text-white/45 md:flex-row md:items-center md:justify-between">
+          <p>
+            © {new Date().getFullYear()} {COMPANY.legalName}
+            {hasIds && (
+              <>
+                {COMPANY.registrationNumber && <> · {L("Company code", "Code société", "公司代码")} {COMPANY.registrationNumber}</>}
+                {COMPANY.tin && <> · TIN {COMPANY.tin}</>}
+              </>
+            )}
+          </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            <li><Link href="/about" className="hover:text-white">{t("footer.about")}</Link></li>
-            <li><Link href="/faq" className="hover:text-white">{t("menu.faq")}</Link></li>
-            <li><Link href="/contact" className="hover:text-white">{t("footer.contactUs")}</Link></li>
             <li><Link href="/photo-credits" className="hover:text-white">{L("Photo credits", "Crédits photo", "图片来源")}</Link></li>
             <li>
               <button

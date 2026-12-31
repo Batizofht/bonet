@@ -1,43 +1,21 @@
-import HRRecruitmentClient from "./HRRecruitmentClient";
+import ServicePage from "@/components/ServicePage";
 import RelatedGuides from "@/components/insights/RelatedGuides";
+import { JsonLd } from "@/components/ui/kit";
+import { HR } from "@/content/services/hr";
+import { pageMeta, serviceJsonLd } from "@/lib/seo";
 
-export const metadata = {
-  title: "HR, Recruitment & Admin Support in Rwanda",
+export const metadata = pageMeta({
+  title: "Recruitment, Contracts and HR Support in Rwanda | Bonet Elite",
   description:
-    "Recruitment, payroll, HR policies, staff training, work permits and administrative support for foreign companies hiring in Rwanda.",
-  keywords:
-    "HR services Rwanda, recruitment Rwanda, payroll management Rwanda, HR administrative support Rwanda, employee training Rwanda, HR compliance Rwanda, work permits Rwanda",
-  authors: [{ name: "Bonet Elite Services" }],
-  alternates: { canonical: "https://bonet.rw/hr-recruitment" },
-  openGraph: {
-    type: "website",
-    url: "https://bonet.rw/hr-recruitment",
-    title: "HR & Recruitment Services Rwanda",
-    description:
-      "Professional HR and recruitment services for companies in Rwanda. Talent sourcing, payroll, and compliance.",
-    images: [
-      {
-        url: "https://bonet.rw/assets/images/bonet-og.png",
-        width: 800,
-        height: 600,
-        alt: "HR and Recruitment Services Rwanda",
-      },
-    ],
-    siteName: "Bonet Elite Services",
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@BonetPJ",
-    title: "HR & Recruitment Rwanda",
-    description: "Professional HR and recruitment services for companies in Rwanda.",
-    images: ["https://bonet.rw/assets/images/bonet-og.png"],
-  },
-};
+    "Hiring in Rwanda: recruitment, employment contracts, HR policies, payroll and RSSB filings. 40-hour week, 18 days of annual leave, PAYE up to 30%.",
+  path: "/hr-recruitment",
+});
 
 export default function HRRecruitmentPage() {
   return (
     <>
-      <HRRecruitmentClient />
+      <JsonLd data={serviceJsonLd(HR, "Human resources and recruitment")} />
+      <ServicePage content={HR} />
       <RelatedGuides service="/hr-recruitment" />
     </>
   );

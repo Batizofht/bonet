@@ -56,11 +56,11 @@ const TransportForm = ({ onFinish }) => {
     setIsLoading(true);
     try {
       if (!values.datetime) {
-        modernToast.error("❌ Please select date and time for your transport.");
+        modernToast.error("Please select a date and time for your transport.");
         return;
       }
       await onFinish({ ...values, datetime: new Date(values.datetime).toISOString() });
-      modernToast.success("🎉 Transport request submitted successfully!");
+      modernToast.success("Transport request sent. We will reply within one working day.");
       setValues({
         name: "",
         datetime: "",
@@ -73,7 +73,7 @@ const TransportForm = ({ onFinish }) => {
       setErrors({});
     } catch (error) {
       console.error(error);
-      modernToast.error("❌ Failed to submit transport request.");
+      modernToast.error("Your request could not be sent. Please try again.");
     } finally {
       setIsLoading(false);
     }

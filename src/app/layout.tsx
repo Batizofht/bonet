@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Montserrat, Roboto } from "next/font/google";
 import "./globals.css";
 import LayoutWrapper from "./LayoutWrapper";
+import { COMPANY } from "@/lib/company";
 
 const heading = Montserrat({
   variable: "--font-heading",
@@ -21,14 +22,12 @@ const body = Roboto({
 export const metadata: Metadata = {
   metadataBase: new URL("https://bonet.rw"),
   title: {
-    default: "Invest in Rwanda With Confidence | Bonet Elite Services",
+    default: "Company Registration and Investor Services in Rwanda | Bonet Elite",
     // Short brand suffix keeps full titles under ~60 characters in Google
     template: "%s | Bonet Elite",
   },
   description:
-    "Helping foreign investors register companies, secure tax incentives, hire teams, relocate families, and travel through Rwanda. Fast, fully online business setup. Zero minimum capital.",
-  keywords:
-    "Bonet Elite Services Rwanda, travel Rwanda, business setup Rwanda, investment in Rwanda, VIP concierge Rwanda, luxury travel Kigali, HR services Rwanda, executive services Rwanda, tourism Rwanda",
+    "Kigali firm for foreign investors: company registration with RDB, investment certificates, work permits, payroll, recruitment and relocation in Rwanda.",
   authors: [{ name: "Bonet Elite Services", url: "https://bonet.rw" }],
   creator: "Bonet Elite Services",
   publisher: "Bonet Elite Services",
@@ -68,16 +67,30 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": "https://bonet.rw/#organization",
-  name: "Bonet Elite Services",
+  name: COMPANY.name,
+  legalName: COMPANY.legalName,
   alternateName: "Bonet Elite",
+  foundingDate: String(COMPANY.foundedYear),
+  ...(COMPANY.tin ? { taxID: COMPANY.tin } : {}),
+  ...(COMPANY.registrationNumber
+    ? { identifier: { "@type": "PropertyValue", name: "RDB company code", value: COMPANY.registrationNumber } }
+    : {}),
   url: "https://bonet.rw",
   // Search engines show logos on white, so schema keeps the dark-text version
   logo: "https://bonet.rw/assets/images/bonet-logo.png",
   image: "https://bonet.rw/assets/images/bonet-og.png",
   description:
-    "Business registration, investment advisory, HR, relocation and executive travel for foreign investors in Rwanda.",
+    "Kigali firm that registers companies with RDB, obtains investment certificates and work permits, runs payroll, recruits staff and relocates foreign investors in Rwanda.",
   email: "info@bonet.rw",
   telephone: "+250726300260",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: "+250726300260",
+    email: "info@bonet.rw",
+    url: "https://wa.me/250726300260",
+    availableLanguage: ["en", "fr", "zh"],
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: "Masaka, Dubai Port Road",

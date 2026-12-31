@@ -1,53 +1,32 @@
 /**
- * WhatsApp links that land in a chat straight away.
- *
- * `wa.me` and `api.whatsapp.com` links stop on WhatsApp's "Continue to Chat"
- * interstitial in a desktop browser, where the visitor still has to choose
- * between WhatsApp Web and the desktop app. These helpers skip that page:
- * desktop goes to web.whatsapp.com, phones hand off to the installed app via
- * the whatsapp:// scheme.
+ * WhatsApp links. Every link on the site goes to wa.me/250726300260:
+ * on a phone it opens the WhatsApp app, on a computer it offers WhatsApp
+ * Web or the desktop app.
  */
 
 export const BONET_WHATSAPP = "250726300260";
 
 type WhatsAppTarget = {
-  /** International format, digits only. Omit to let the user pick a contact. */
+  /** International format, digits only. Defaults to the Bonet number. */
   phone?: string;
   /** Pre-filled message body. */
   text?: string;
 };
 
-const buildQuery = ({ phone, text }: WhatsAppTarget): string => {
-  const params: string[] = [];
-  const digits = (phone ?? "").replace(/\D/g, "");
-  if (digits) params.push(`phone=${digits}`);
-  if (text) params.push(`text=${encodeURIComponent(text)}`);
-  return params.length ? `?${params.join("&")}` : "";
+/** https://wa.me/<number>, with an optional pre-filled message */
+export const whatsappUrl = ({ phone, text }: WhatsAppTarget = {}): string => {
+  const digits = (phone ?? BONET_WHATSAPP).replace(/\D/g, "") || BONET_WHATSAPP;
+  return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 };
 
-const isMobileBrowser = (): boolean => {
-  if (typeof navigator === "undefined") return false;
-  return /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
-};
+/** Share a text with a contact the visitor picks (no fixed number) */
+export const whatsappShareUrl = (text: string): string => `https://wa.me/?text=${encodeURIComponent(text)}`;
 
-/** WhatsApp Web URL — opens the chat in the browser, no interstitial. */
-export const whatsappWebUrl = (target: WhatsAppTarget = {}): string =>
-  `https://web.whatsapp.com/send${buildQuery(target)}`;
+/** Kept under its old name so existing imports keep working */
+export const whatsappWebUrl = whatsappUrl;
 
-/** Native app URL — opens the installed WhatsApp app, no interstitial. */
-export const whatsappAppUrl = (target: WhatsAppTarget = {}): string =>
-  `whatsapp://send${buildQuery(target)}`;
-
-/**
- * Open a WhatsApp chat directly: the app on phones, WhatsApp Web everywhere
- * else. Never shows the "Continue to Chat" landing page.
- */
+/** Open the chat in a new tab */
 export function openWhatsApp(target: WhatsAppTarget = {}): void {
   if (typeof window === "undefined") return;
-
-  if (isMobileBrowser()) {
-    window.location.href = whatsappAppUrl(target);
-    return;
-  }
-  window.open(whatsappWebUrl(target), "_blank", "noopener,noreferrer");
+  window.open(whatsappUrl(target), "_blank", "noopener,noreferrer");
 }

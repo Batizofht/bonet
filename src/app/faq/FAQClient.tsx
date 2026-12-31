@@ -24,14 +24,14 @@ export default function FAQClient() {
     return [
       {
         id: "visas",
-        title: L2("Visas, Permits and Immigration","Visas, Permis et Immigration","签证、许可证和移民"),
+        title: L2("Visas, permits and immigration","Visas, permis et immigration","签证、许可证和移民"),
         items: [
           {
             question: L2("Do I need a visa to enter Rwanda?","Ai-je besoin d'un visa pour entrer au Rwanda ?","进入卢旺达需要签证吗？"),
             answer: L2(
-              "It depends on your nationality. Many travelers get a 30-day visa on arrival (some free, some paid). If you must apply before travel, use Irembo: https://irembo.gov.rw. Always confirm current rules with DGIE: https://www.migration.gov.rw.",
-              "Cela dépend de votre nationalité. De nombreux voyageurs obtiennent un visa d'arrivée de 30 jours (certains gratuits, d'autres payants). Si vous devez faire une demande avant le voyage, utilisez Irembo : https://irembo.gov.rw. Confirmez toujours les règles actuelles avec la DGIE : https://www.migration.gov.rw.",
-              "这取决于您的国籍。许多旅行者可获得30天落地签（部分免费，部分收费）。如需提前申请，请使用Irembo：https://irembo.gov.rw。请务必向DGIE确认最新规定：https://www.migration.gov.rw。"
+              "Citizens of every country receive a 30-day visa on arrival, without applying in advance. The fee is USD 50, and it is waived for citizens of African Union, Commonwealth and Francophonie member states. You can also apply before travel on Irembo: https://irembo.gov.rw. Confirm the rule for your passport with DGIE: https://www.migration.gov.rw.",
+              "Les ressortissants de tous les pays obtiennent un visa de 30 jours à l'arrivée, sans demande préalable. Il coûte 50 USD et il est gratuit pour les ressortissants des États membres de l'Union africaine, du Commonwealth et de la Francophonie. Vous pouvez aussi faire la demande avant le départ sur Irembo : https://irembo.gov.rw. Confirmez la règle applicable à votre passeport auprès de la DGIE : https://www.migration.gov.rw.",
+              "所有国家公民无需提前申请，均可获得30天落地签证。费用为50美元，非洲联盟、英联邦和法语国家组织成员国公民免费。也可在出发前通过Irembo申请：https://irembo.gov.rw。请向DGIE确认您所持护照适用的规定：https://www.migration.gov.rw。"
             )
           },
           {
@@ -53,9 +53,9 @@ export default function FAQClient() {
           {
             question: L2("How do I get a work permit?","Comment obtenir un permis de travail ?","如何获得工作许可证？"),
             answer: L2(
-              "Your employer applies through Irembo: https://irembo.gov.rw. Common requirements include an employment contract, qualifications, a criminal record certificate, valid passport, and a photo. Processing often takes around 5-15 working days depending on the case.",
-              "Votre employeur fait la demande via Irembo : https://irembo.gov.rw. Les exigences courantes comprennent un contrat de travail, des qualifications, un casier judiciaire, un passeport valide et une photo. Le traitement prend généralement environ 5 à 15 jours ouvrables selon le dossier.",
-              "您的雇主通过Irembo申请：https://irembo.gov.rw。常见要求包括劳动合同、资质证明、无犯罪记录证明、有效护照和照片。根据具体情况，办理时间通常约需5-15个工作日。"
+              "The application is made on Irembo: https://irembo.gov.rw, within 15 days of your arrival. DGIE asks for the employment contract, certified academic certificates, a police clearance certificate issued in the last six months, a letter from the employer, a CV and a valid passport. The fee for the skilled worker classes H1 and H2 is RWF 150,000. DGIE does not publish a fixed processing time.",
+              "La demande se fait sur Irembo : https://irembo.gov.rw, dans les 15 jours suivant votre arrivée. La DGIE demande le contrat de travail, les diplômes certifiés, un extrait de casier judiciaire de moins de six mois, une lettre de l'employeur, un CV et un passeport valide. Les frais des classes H1 et H2 (travailleurs qualifiés) sont de 150 000 RWF. La DGIE ne publie pas de délai de traitement fixe.",
+              "申请须在抵达后15天内通过Irembo提交：https://irembo.gov.rw。DGIE要求提供劳动合同、经认证的学历证书、近六个月内出具的无犯罪记录证明、雇主函件、简历和有效护照。技术工人H1和H2类别的费用为150,000卢旺达法郎。DGIE未公布固定的办理时限。"
             )
           },
           {
@@ -77,9 +77,9 @@ export default function FAQClient() {
           {
             question: L2("How long does it take to renew a permit?","Combien de temps faut-il pour renouveler un permis ?","续签许可证需要多长时间？"),
             answer: L2(
-              "Apply early (at least 30 days before expiry). Renewals via Irembo often take around 5-10 working days, but timelines vary. Avoid expiry because it can trigger fines and impact future applications. Portal: https://irembo.gov.rw.",
-              "Faites la demande tôt (au moins 30 jours avant l'expiration). Les renouvellements via Irembo prennent souvent environ 5 à 10 jours ouvrables, mais les délais varient. Évitez l'expiration car elle peut entraîner des amendes et affecter les demandes futures. Portail : https://irembo.gov.rw.",
-              "请提前申请（至少在到期前30天）。通过Irembo续签通常需要约5-10个工作日，但时间会有所不同。避免过期，因为这可能导致罚款并影响未来申请。门户：https://irembo.gov.rw。"
+              "DGIE does not publish a fixed time, so apply at least 30 days before the permit expires. Renewals are filed on Irembo: https://irembo.gov.rw. Do not let the permit lapse: a late application can lead to a fine and can affect later applications.",
+              "La DGIE ne publie pas de délai fixe : faites la demande au moins 30 jours avant l'expiration. Les renouvellements se déposent sur Irembo : https://irembo.gov.rw. Ne laissez pas le permis expirer : une demande tardive peut entraîner une amende et peser sur les demandes suivantes.",
+              "DGIE未公布固定时限，请至少在许可到期前30天申请。续签通过Irembo提交：https://irembo.gov.rw。切勿让许可过期：逾期申请可能被罚款，并影响日后申请。"
             )
           },
           {
@@ -94,7 +94,7 @@ export default function FAQClient() {
       },
       {
         id: "business",
-        title: L2("Business Registration and Investment","Enregistrement d'entreprise et investissement","企业注册与投资"),
+        title: L2("Business registration and investment","Enregistrement d'entreprise et investissement","企业注册与投资"),
         items: [
           {
             question: L2("How long does it take to register a company in Rwanda?","Combien de temps faut-il pour enregistrer une entreprise au Rwanda ?","在卢旺达注册公司需要多长时间？"),
@@ -148,7 +148,7 @@ export default function FAQClient() {
       },
       {
         id: "banking",
-        title: L2("Banking and Finance","Banque et Finance","银行与金融"),
+        title: L2("Banking and finance","Banque et finance","银行与金融"),
         items: [
           {
             question: L2("Can a foreigner open a bank account in Rwanda?","Un étranger peut-il ouvrir un compte bancaire au Rwanda ?","外国人可以在卢旺达开设银行账户吗？"),
@@ -194,7 +194,7 @@ export default function FAQClient() {
       },
       {
         id: "tax",
-        title: L2("Tax and Compliance","Fiscalité et Conformité","税务与合规"),
+        title: L2("Tax and compliance","Fiscalité et conformité","税务与合规"),
         items: [
           {
             question: L2("What taxes will my Rwandan company pay?","Quels impôts ma société rwandaise devra-t-elle payer ?","我的卢旺达公司需要缴纳哪些税款？"),
@@ -240,14 +240,14 @@ export default function FAQClient() {
       },
       {
         id: "employment",
-        title: L2("Employment and Human Resources","Emploi et Ressources Humaines","就业与人力资源"),
+        title: L2("Employment and human resources","Emploi et ressources humaines","就业与人力资源"),
         items: [
           {
             question: L2("What are the basic labour rules I need to know?","Quelles sont les règles de base du droit du travail à connaître ?","我需要了解哪些基本劳动法规？"),
             answer: L2(
-              "Key rules cover working hours, annual leave, termination notice, and due process for dismissal. Compliance matters because disputes can lead to damages for procedural errors. For official guidance, consult MINALOC/Labour or a qualified advisor.",
-              "Les règles clés portent sur les heures de travail, les congés annuels, le préavis de licenciement et le processus régulier de licenciement. La conformité est importante car les litiges peuvent entraîner des dommages et intérêts pour des erreurs de procédure. Pour des conseils officiels, consultez le MINALOC/Travail ou un conseiller qualifié.",
-              "关键规定涵盖工作时间、年假、解雇通知和解雇正当程序。合规很重要，因为纠纷可能因程序错误导致赔偿。如需官方指导，请咨询MINALOC/劳工部门或合格顾问。"
+              "The working week is 40 hours at most. Employees have 18 working days of annual leave, rising to 21 with length of service, and maternity leave is 14 weeks. Dismissal must follow the notice and procedure set in the labour law; a procedural error can lead to damages. The ministry in charge is MIFOTRA: https://www.mifotra.gov.rw.",
+              "La semaine de travail est de 40 heures au maximum. Les salariés ont droit à 18 jours ouvrables de congé annuel, jusqu'à 21 selon l'ancienneté, et le congé de maternité est de 14 semaines. Le licenciement doit respecter le préavis et la procédure prévus par la loi ; une erreur de procédure peut donner lieu à des dommages et intérêts. Le ministère compétent est le MIFOTRA : https://www.mifotra.gov.rw.",
+              "每周工作时间最长40小时。员工享有18个工作日年假，随工龄增至最多21天；产假为14周。解雇须遵守劳动法规定的通知期和程序，程序瑕疵可能导致赔偿。主管部门为MIFOTRA：https://www.mifotra.gov.rw。"
             )
           },
           {
@@ -278,7 +278,7 @@ export default function FAQClient() {
       },
       {
         id: "housing",
-        title: L2("Housing, Real Estate and Land","Logement, Immobilier et Foncier","住房、房地产和土地"),
+        title: L2("Housing, real estate and land","Logement, immobilier et foncier","住房、房地产和土地"),
         items: [
           {
             question: L2("Can foreigners buy property in Rwanda?","Les étrangers peuvent-ils acheter des biens immobiliers au Rwanda ?","外国人可以在卢旺达购买房产吗？"),
@@ -316,7 +316,7 @@ export default function FAQClient() {
       },
       {
         id: "healthcare",
-        title: L2("Healthcare and Insurance","Santé et Assurance","医疗保健与保险"),
+        title: L2("Healthcare and insurance","Santé et assurance","医疗保健与保险"),
         items: [
           {
             question: L2("Is the healthcare system foreigner-friendly?","Le système de santé est-il adapté aux étrangers ?","医疗系统对外国人友好吗？"),
@@ -346,7 +346,7 @@ export default function FAQClient() {
       },
       {
         id: "education",
-        title: L2("Education and Schools","Éducation et Écoles","教育与学校"),
+        title: L2("Education and schools","Éducation et écoles","教育与学校"),
         items: [
           {
             question: L2("What international schools operate in Kigali?","Quelles écoles internationales opèrent à Kigali ?","基加利有哪些国际学校？"),
@@ -368,7 +368,7 @@ export default function FAQClient() {
       },
       {
         id: "transport",
-        title: L2("Transportation and Driving","Transport et Conduite","交通与驾驶"),
+        title: L2("Transport and driving","Transport et conduite","交通与驾驶"),
         items: [
           {
             question: L2("Can I drive with my foreign licence?","Puis-je conduire avec mon permis de conduire étranger ?","我可以使用外国驾照驾车吗？"),
@@ -406,7 +406,7 @@ export default function FAQClient() {
       },
       {
         id: "utilities",
-        title: L2("Utilities, Internet and Mobile","Services publics, Internet et Mobile","公用事业、互联网和移动通信"),
+        title: L2("Utilities, internet and mobile","Eau, électricité, internet et mobile","公用事业、互联网和移动通信"),
         items: [
           {
             question: L2("How do I get a SIM card?","Comment obtenir une carte SIM ?","如何获取SIM卡？"),
@@ -436,7 +436,7 @@ export default function FAQClient() {
       },
       {
         id: "customs",
-        title: L2("Customs, Imports and Relocation","Douanes, Importations et Relocalisation","海关、进口和搬迁"),
+        title: L2("Customs, imports and relocation","Douanes, importations et relocalisation","海关、进口和搬迁"),
         items: [
           {
             question: L2("Can I import my household goods duty-free?","Puis-je importer mes biens ménagers en franchise de droits de douane ?","我可以免税进口家庭物品吗？"),
@@ -466,7 +466,7 @@ export default function FAQClient() {
       },
       {
         id: "culture",
-        title: L2("Culture, Language and Daily Life","Culture, Langue et Vie Quotidienne","文化、语言和日常生活"),
+        title: L2("Culture, language and daily life","Culture, langue et vie quotidienne","文化、语言和日常生活"),
         items: [
           {
             question: L2("What languages do people speak?","Quelles langues les gens parlent-ils ?","当地人说什么语言？"),
@@ -512,7 +512,7 @@ export default function FAQClient() {
       },
       {
         id: "safety",
-        title: L2("Safety, Emergencies and Legal Matters","Sécurité, Urgences et Questions Juridiques","安全、紧急情况和法律事务"),
+        title: L2("Safety, emergencies and legal matters","Sécurité, urgences et questions juridiques","安全、紧急情况和法律事务"),
         items: [
           {
             question: L2("What are the emergency numbers?","Quels sont les numéros d'urgence ?","紧急电话号码是什么？"),
@@ -548,9 +548,9 @@ export default function FAQClient() {
       i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en;
     return {
       description: L2(
-        "Bonet Elite Services Ltd is Kigali-based and helps foreigners make Rwanda work-end-to-end, in English, French and Chinese.",
-        "Bonet Elite Services Ltd est basée à Kigali et aide les étrangers à s'établir au Rwanda, de bout en bout, en anglais, en français et en chinois.",
-        "Bonet精英服务有限公司总部位于基加利，提供全方位服务，帮助外国人在卢旺达工作和生活，服务语言涵盖英语、法语和中文。"
+        "Bonet Elite Services Ltd is based in Kigali. We handle these steps for foreign investors, companies and families, in English, French and Chinese.",
+        "Bonet Elite Services Ltd est basée à Kigali. Nous prenons en charge ces démarches pour les investisseurs, sociétés et familles étrangers, en anglais, en français et en chinois.",
+        "Bonet Elite Services Ltd位于基加利，为外国投资者、企业和家庭办理上述事项，服务语言为英语、法语和中文。"
       ),
       services: [
         L2("Visa, work permit and residence permit applications and renewals","Demandes et renouvellements de visas, permis de travail et de résidence","签证、工作许可证和居留许可的申请及续签"),
@@ -626,8 +626,9 @@ export default function FAQClient() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950/95 via-ink-950/80 to-ink-950/45" />
         <div className="container-x pb-28 pt-16 md:pb-32 md:pt-24">
           <Breadcrumbs light items={[{ name: L("Home", "Accueil", "首页"), href: "/" }, { name: "FAQ" }]} />
-          <p className="eyebrow eyebrow-light mt-7">{t("faqPage.subtitle")}</p>
-          <h1 className="h-display mt-3 max-w-3xl !text-white text-[2.1rem] sm:text-[2.6rem] md:text-[3.1rem]">{t("faqPage.title")}</h1>
+          <h1 className="h-display mt-7 max-w-3xl !text-white text-[2.1rem] sm:text-[2.6rem] md:text-[3.1rem]">
+            {L("Questions about doing business and living in Rwanda", "Questions sur les affaires et la vie au Rwanda", "在卢旺达经商与生活的常见问题")}
+          </h1>
         </div>
       </section>
 
@@ -647,7 +648,7 @@ export default function FAQClient() {
 
       <div className="container-x grid gap-12 py-14 md:py-20 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-gold-700">{t("faqPage.browse_label")}</p>
+          <p className="font-display text-[14px] font-semibold text-ink-900">{L("Topics", "Thèmes", "主题")}</p>
           <nav className="mt-4 flex flex-wrap gap-2 lg:flex-col lg:gap-0">
             {categories.map((cat) => (
               <a
@@ -671,7 +672,7 @@ export default function FAQClient() {
                   className="flex w-full items-center justify-between p-6 text-left"
                 >
                   <div className="pr-4">
-                    <div className="mb-1 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-gold-700">{faq.categoryTitle}</div>
+                    <div className="mb-1 text-[13px] text-ink-500">{faq.categoryTitle}</div>
                     <div className="text-[1.02rem] font-semibold text-ink-900">{faq.question}</div>
                   </div>
                   <ChevronDown className={`h-5 w-5 shrink-0 text-gold-600 transition-transform duration-300 ${openIndex === index ? "rotate-180" : ""}`} />
@@ -737,7 +738,7 @@ export default function FAQClient() {
 
         <div className="mt-16 grid gap-5 md:grid-cols-2">
           <div className="card p-7 md:p-8">
-            <h2 className="text-[1.2rem] font-semibold leading-snug text-ink-900">{t("faqPage.how_bonet_title")}</h2>
+            <h2 className="text-[1.2rem] font-semibold leading-snug text-ink-900">{L("What Bonet does for you", "Ce que Bonet fait pour vous", "Bonet为您办理的事项")}</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{bonetHelp.description}</p>
             <ul className="mt-5 space-y-2.5">
               {bonetHelp.services.map((service, i) => (
@@ -749,8 +750,14 @@ export default function FAQClient() {
             </ul>
           </div>
           <div className="card p-7 md:p-8">
-            <h2 className="text-[1.2rem] font-semibold leading-snug text-ink-900">{t("faqPage.official_links_title")}</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{t("faqPage.official_links_desc")}</p>
+            <h2 className="text-[1.2rem] font-semibold leading-snug text-ink-900">{L("Official sources", "Sources officielles", "官方信息来源")}</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-600">
+              {L(
+                "Fees and requirements change. Confirm them with the agency before you apply.",
+                "Les frais et les conditions évoluent. Confirmez-les auprès de l'administration avant toute demande.",
+                "费用和要求会有调整，申请前请向主管机构确认。"
+              )}
+            </p>
             <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
               {officialLinks.map((link) => (
                 <li key={link.href}>
@@ -767,14 +774,17 @@ export default function FAQClient() {
 
       <CtaBand
         image="/image/3.jpg"
-        eyebrow={t("faqPage.support_label")}
-        title={t("faqPage.support_title")}
-        lead={t("faqPage.support_desc")}
+        title={L("Did not find your question?", "Vous n'avez pas trouvé votre question ?", "没有找到您的问题？")}
+        lead={L(
+          "Ask us on a free 30-minute call. You receive a written proposal within 48 hours.",
+          "Posez-la lors d'un appel gratuit de 30 minutes. Vous recevez une proposition écrite sous 48 heures.",
+          "欢迎通过30分钟免费通话咨询，48小时内您将收到书面方案。"
+        )}
         actions={
           <>
-            <a href="/contact" className="btn btn-gold btn-lg">
-              <MessageCircle className="h-4 w-4" />
-              {t("faqPage.contact_us")}
+            <a href="/contact?service=consultation" className="btn btn-gold btn-lg">
+              {L("Book a 30-minute call", "Réserver un appel de 30 minutes", "预约30分钟通话")}
+              <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href={whatsappWebUrl({ phone: BONET_WHATSAPP })}

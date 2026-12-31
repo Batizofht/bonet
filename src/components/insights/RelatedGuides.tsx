@@ -18,8 +18,7 @@ export default function RelatedGuides({ service, limit = 6 }: { service: string;
       <div className="container-x">
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="eyebrow">Investor guides</p>
-            <h2 className="h-display mt-3 text-[1.6rem] md:text-[2rem]">Guides on this topic, written for your market</h2>
+            <h2 className="h-display text-[1.6rem] md:text-[2rem]">Guides on this topic</h2>
           </div>
           <Link href="/blogs" className="link-arrow shrink-0">All guides<ArrowRight className="h-4 w-4" /></Link>
         </div>
@@ -30,7 +29,7 @@ export default function RelatedGuides({ service, limit = 6 }: { service: string;
                 <Image src={a.image} alt={a.imageAlt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-gold-700">{getMarket(a.market)?.hub.eyebrow}</p>
+                <p className="text-[13px] font-medium text-gold-700">{getMarket(a.market)?.hub.eyebrow}</p>
                 <h3 className="mt-2 text-[1.02rem] font-semibold leading-snug text-ink-900 group-hover:text-gold-700">{a.title}</h3>
                 <p className="mt-auto pt-4 text-[13px] text-ink-500">{a.readMinutes} min</p>
               </div>

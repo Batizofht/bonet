@@ -58,7 +58,7 @@ export function TextInput({
       )}
       <input
         {...props}
-        className={cn(inputBase, icon && "pl-11", error && "border-red-400 focus:border-red-500 focus:ring-red-100", className)}
+        className={cn(inputBase, !!icon && "pl-11", error && "border-red-400 focus:border-red-500 focus:ring-red-100", className)}
       />
     </div>
   );

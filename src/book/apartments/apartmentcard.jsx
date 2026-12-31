@@ -108,7 +108,7 @@ const ApartmentCard = ({ bookApartment }) => {
     }
 
     if (!values.date_range || values.date_range.length !== 2 || !values.date_range[0] || !values.date_range[1]) {
-      modernToast.error("❌ Please select both check-in and check-out dates.");
+      modernToast.error("Please select both check-in and check-out dates.");
       return;
     }
 
@@ -137,14 +137,14 @@ const ApartmentCard = ({ bookApartment }) => {
         payload
       );
 
-      modernToast.success("🎉 Apartment request submitted successfully!");
+      modernToast.success("Apartment request sent. We will reply within one working day.");
       setValues(initialValues);
       setErrors({});
       setBudgetType(null);
       setLocationType(null);
     } catch (error) {
       console.error(error);
-      modernToast.error("❌ Failed to submit apartment request.");
+      modernToast.error("Your request could not be sent. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -159,10 +159,10 @@ const ApartmentCard = ({ bookApartment }) => {
             {/* Personal Information */}
             <div className="mb-8">
               <SectionTitle icon={<User className="text-[#C9A84C]" size={22} />}>
-                {L("Personal Information","Informations personnelles","个人信息")}
+                {L("Your details","Informations personnelles","个人信息")}
               </SectionTitle>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Field label={L("Full Name","Nom complet","全名")} required error={errors.full_name}>
+                <Field label={L("Full name","Nom complet","全名")} required error={errors.full_name}>
                   <TextInput
                     icon={<User size={16} />}
                     placeholder={L("Enter your full name","Entrez votre nom complet","输入您的全名")}
@@ -171,7 +171,7 @@ const ApartmentCard = ({ bookApartment }) => {
                     error={errors.full_name}
                   />
                 </Field>
-                <Field label={L("Email Address","Adresse e-mail","电子邮件地址")} required error={errors.email}>
+                <Field label={L("Email address","Adresse e-mail","电子邮件地址")} required error={errors.email}>
                   <TextInput
                     icon={<Mail size={16} />}
                     placeholder="your.email@example.com"
@@ -181,7 +181,7 @@ const ApartmentCard = ({ bookApartment }) => {
                     error={errors.email}
                   />
                 </Field>
-                <Field label={L("Phone Number","Numéro de téléphone","电话号码")} required error={errors.phone}>
+                <Field label={L("Phone number","Numéro de téléphone","电话号码")} required error={errors.phone}>
                   <TextInput
                     icon={<Phone size={16} />}
                     placeholder="+250 78X XXX XXX"
@@ -190,7 +190,7 @@ const ApartmentCard = ({ bookApartment }) => {
                     error={errors.phone}
                   />
                 </Field>
-                <Field label={L("Number of Guests","Nombre d'invités","宾客人数")} required error={errors.guests}>
+                <Field label={L("Number of guests","Nombre d'invités","宾客人数")} required error={errors.guests}>
                   <NumberInput
                     min={1}
                     max={20}
@@ -206,10 +206,10 @@ const ApartmentCard = ({ bookApartment }) => {
             {/* Stay Details */}
             <div className="mb-8">
               <SectionTitle icon={<Home size={20} />}>
-                {L("Stay Details","Détails du séjour","住宿详情")}
+                {L("Your stay","Détails du séjour","住宿详情")}
               </SectionTitle>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Field label={L("Purpose of Stay","Motif du séjour","入住目的")} required error={errors.purpose_of_stay}>
+                <Field label={L("Purpose of stay","Motif du séjour","入住目的")} required error={errors.purpose_of_stay}>
                   <Select
                     placeholder={L("Select purpose of stay","Sélectionnez le motif","选择入住目的")}
                     value={values.purpose_of_stay}
@@ -226,7 +226,7 @@ const ApartmentCard = ({ bookApartment }) => {
                   />
                 </Field>
                 <div>
-                  <Field label={L("Preferred Location","Emplacement préféré","首选位置")} required error={errors.preferred_location}>
+                  <Field label={L("Preferred location","Emplacement préféré","首选位置")} required error={errors.preferred_location}>
                     <Select
                       placeholder={L("Choose preferred location","Choisissez l'emplacement","选择首选位置")}
                       value={values.preferred_location}
@@ -256,7 +256,7 @@ const ApartmentCard = ({ bookApartment }) => {
                     </div>
                   )}
                 </div>
-                <Field label={L("Location Details","Détails de l'emplacement","位置详情")} required error={errors.location}>
+                <Field label={L("Location details","Détails de l'emplacement","位置详情")} required error={errors.location}>
                   <TextInput
                     icon={<MapPin size={16} />}
                     placeholder={L("e.g., Kigali, Gasabo District","ex. : Kigali, District de Gasabo","如：基加利，加萨博区")}
@@ -266,7 +266,7 @@ const ApartmentCard = ({ bookApartment }) => {
                   />
                 </Field>
                 <Field
-                  label={L("Check-in & Check-out Dates","Dates d'arrivée et de départ","入住与退房日期")}
+                  label={L("Check-in and check-out dates","Dates d'arrivée et de départ","入住与退房日期")}
                   required
                   error={errors.date_range}
                 >
@@ -284,10 +284,10 @@ const ApartmentCard = ({ bookApartment }) => {
             {/* Apartment Preferences */}
             <div className="mb-8">
               <SectionTitle icon={<Star size={20} />}>
-                {L("Apartment Preferences","Préférences d'appartement","公寓偏好")}
+                {L("Apartment and transport","Préférences d'appartement","公寓偏好")}
               </SectionTitle>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Field label={L("Room Type","Type de chambre","房型")} required error={errors.room_type}>
+                <Field label={L("Apartment type","Type de chambre","房型")} required error={errors.room_type}>
                   <Select
                     placeholder={L("Select room type","Sélectionnez le type de chambre","选择房型")}
                     value={values.room_type}
@@ -305,7 +305,7 @@ const ApartmentCard = ({ bookApartment }) => {
                     ]}
                   />
                 </Field>
-                <Field label={L("Transportation Service","Service de transport","交通服务")}>
+                <Field label={L("Transport","Service de transport","交通服务")}>
                   <Select
                     placeholder={L("Select transportation (optional)","Sélectionnez le transport (optionnel)","选择交通方式（可选）")}
                     value={values.transport}
@@ -321,7 +321,7 @@ const ApartmentCard = ({ bookApartment }) => {
                   />
                 </Field>
                 <div>
-                  <Field label={L("Budget Range","Fourchette budgétaire","预算范围")} required error={errors.budget_range}>
+                  <Field label={L("Budget per night","Fourchette budgétaire","预算范围")} required error={errors.budget_range}>
                     <Select
                       placeholder={L("Select your budget range","Sélectionnez votre fourchette budgétaire","选择您的预算范围")}
                       value={values.budget_range}
@@ -356,10 +356,10 @@ const ApartmentCard = ({ bookApartment }) => {
             {/* Additional Information */}
             <div className="mb-8">
               <SectionTitle icon={<Lightbulb size={20} />}>
-                {L("Additional Information","Informations complémentaires","附加信息")}
+                {L("Anything else","Informations complémentaires","附加信息")}
               </SectionTitle>
               <div className="grid grid-cols-1 gap-6">
-                <Field label={L("Special Requests","Demandes spéciales","特殊要求")}>
+                <Field label={L("Special requests","Demandes spéciales","特殊要求")}>
                   <TextArea
                     rows={4}
                     placeholder={L(
@@ -378,8 +378,8 @@ const ApartmentCard = ({ bookApartment }) => {
             <div className="mt-8">
               <SubmitButton loading={isLoading}>
                 {isLoading
-                  ? L('Submitting Your Request...','Envoi en cours...','提交中...')
-                  : L('Submit Apartment Request','Soumettre la demande d\'appartement','提交公寓请求')}
+                  ? L('Sending your request','Envoi en cours','提交中')
+                  : L('Send apartment request','Soumettre la demande d\'appartement','提交公寓请求')}
               </SubmitButton>
             </div>
           </form>

@@ -2,7 +2,6 @@
 import { openWhatsApp, BONET_WHATSAPP } from "@/lib/whatsapp";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "next/navigation";
 import { apiPost } from "@/lib/api";
 import { modernToast } from "@/components/ui/toast";
 import { User, Mail, Phone, MessageCircle, MapPin } from "lucide-react";
@@ -67,14 +66,11 @@ const WelcomeForm = ({ onFinish, t, isLoading, L, initialInquiry }) => {
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-8 w-full max-w-xl">
       <div className="mb-8">
-        <p className="text-[#C9A84C] text-xs font-bold uppercase tracking-wider">
-          {t("contactInform.form.title")}
-        </p>
-        <h1 className="h-display mt-2 mb-2 text-[1.75rem] sm:text-[2.1rem]">
-          {L("Welcome to Bonet Elite","Bienvenue chez Bonet Elite","欢迎来到 Bonet Elite")}
+        <h1 className="h-display mb-2 text-[1.75rem] sm:text-[2.1rem]">
+          {L("Tell us about your project","Parlez-nous de votre projet","请介绍您的项目")}
         </h1>
         <p className="text-gray-500 text-sm">
-          {L("We'll get back to you within 24 hours","Nous vous répondrons dans les 24 heures","我们将在24小时内回复您")}
+          {L("We reply within one working day.","Nous répondons sous un jour ouvrable.","我们将在一个工作日内回复。")}
         </p>
       </div>
 
@@ -127,7 +123,7 @@ const WelcomeForm = ({ onFinish, t, isLoading, L, initialInquiry }) => {
               {L("Add WhatsApp number","Ajouter un numéro WhatsApp","添加 WhatsApp 号码")}
             </p>
             <p className="text-xs text-gray-500 mt-0.5">
-              {L("Optional — toggle on to provide WhatsApp","Optionnel — activez pour fournir WhatsApp","可选 — 打开以提供 WhatsApp")}
+              {L("Optional. Switch on to add one.","Facultatif. Activez pour en ajouter un.","可选。打开后可填写。")}
             </p>
           </div>
           <Switch
@@ -179,11 +175,8 @@ const WelcomeForm = ({ onFinish, t, isLoading, L, initialInquiry }) => {
 const WelcomeInfo = ({ t, L }) => (
   <div className="bg-white rounded-xl border border-gray-200 p-8 w-full max-w-xl">
     <div className="mb-8">
-      <p className="text-[#C9A84C] text-xs font-bold uppercase tracking-wider">
-        {t("contactInformation.title.part1")}
-      </p>
-      <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-2 mb-3">
-        {t("contactInformation.title.part2")}
+      <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+        {L("Contact our office", "Contacter notre bureau", "联系我们的办公室")}
       </h2>
       <p className="text-gray-500 text-sm leading-relaxed">
         {t("contactInformation.description")}
@@ -242,18 +235,14 @@ const WelcomeUs = () => {
   const { t, i18n } = useTranslation();
   const L = (en, fr, ch) =>
     i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en;
-  const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = React.useState(false);
   const [initialInquiry, setInitialInquiry] = React.useState("");
 
+  // Read ?service= in the browser only, so the page itself is rendered on the server
   React.useEffect(() => {
-    const service = searchParams?.get("service");
-    if (service && ALLOWED.includes(service)) {
-      setInitialInquiry(service);
-    } else {
-      setInitialInquiry("");
-    }
-  }, [searchParams]);
+    const service = new URLSearchParams(window.location.search).get("service");
+    if (service && ALLOWED.includes(service)) setInitialInquiry(service);
+  }, []);
 
   const handleSubmit = async (values, reset) => {
     setIsLoading(true);
@@ -299,7 +288,7 @@ const WelcomeUs = () => {
       <div className="max-w-5xl mx-auto px-4 pb-20">
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           <div className="px-6 py-5 border-b border-gray-100">
-            <h3 className="text-lg font-bold text-gray-900">{L("Find Us", "Nous trouver", "找到我们")}</h3>
+            <h3 className="text-lg font-bold text-gray-900">{L("Where to find us", "Où nous trouver", "办公地址")}</h3>
             <p className="text-sm text-gray-600 mt-1">{t("contactInformation.location")}</p>
           </div>
           <div className="w-full aspect-[16/10] sm:aspect-[16/7]">

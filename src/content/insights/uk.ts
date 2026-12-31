@@ -27,7 +27,7 @@ This guide sets out why UK investors are paying attention, how a set-up from Lon
 
 The first thing most UK boards notice is familiarity. Rwanda has been a member of the Commonwealth since 2009, and English is part of everyday business life. Contracts, banking documents and government portals are available in English. Meetings run on time, emails get answered, and the business culture, while more relationship-driven than London's, will not feel foreign to anyone who has worked internationally.
 
-The second is the quality of administration. Rwanda ranked second in Africa in the World Bank's final Doing Business report and is consistently rated among the least corrupt countries on the continent. Company registration, tax filing and many permits are handled online with published fees. For a UK company bound by the Bribery Act, that transparency is not a nice-to-have; it is what makes a market investable.
+The second is the quality of administration. Rwanda is consistently rated among the least corrupt countries on the continent. Company registration, tax filing and many permits are handled online with published fees. For a UK company bound by the Bribery Act, that transparency is not a nice-to-have; it is what makes a market investable.
 
 The third is reach. Rwanda belongs to the East African Community, which now has eight members and more than 300 million people, and to the African Continental Free Trade Area. A Kigali base can serve customers in Kenya, Uganda, Tanzania and beyond while the business itself sits in one of the region's most stable environments. Many British readers know the country from football as well: Arsenal's "Visit Rwanda" sleeve partnership made the name familiar to millions of fans.
 
@@ -45,7 +45,7 @@ The certificate of incorporation can arrive within a working day of a complete f
 
 ## What incentives can a UK investor expect?
 
-Foreign investors committing at least USD 250,000 can apply to the Rwanda Development Board for an investment certificate. Depending on the sector and the size of the project, it can unlock a preferential corporate tax rate of 15% instead of the standard 28%, a 50% first-year deduction on qualifying assets, customs relief on certain equipment and easier immigration for key staff. Regional headquarters and certain holding structures can access lower rates still, subject to strict substance requirements.
+A registered company can apply to the Rwanda Development Board for an investment certificate. RDB sets no minimum investment for registration, and the fee is USD 500. Depending on the sector and the size of the project, it can unlock a preferential corporate tax rate of 15% instead of the standard 28%, a 50% first-year deduction on qualifying assets, customs relief on certain equipment and easier immigration for key staff. Regional headquarters and certain holding structures can access lower rates still, subject to strict substance requirements.
 
 UK groups should also think about the home side early. The treatment of dividends from a foreign subsidiary, or of branch profits under the UK's branch exemption election, depends on the group's circumstances, and large groups need to consider the global minimum tax. Your UK adviser should be part of the conversation from the outset; we work alongside them regularly.
 
@@ -227,7 +227,7 @@ Our [consulting team](/consulting) carries out market research, supplier identif
     readMinutes: 7,
     image: "/assets/images/grand.jpg",
     imageAlt: "Business hotel in Kigali at sunset",
-    service: { href: "/executive-travel", label: "Executive travel & VIP concierge" },
+    service: { href: "/executive-travel", label: "Business travel and visit programmes" },
     body: `
 Most first visits to Kigali are scoping trips. You meet the Rwanda Development Board, see a couple of offices, talk to a bank, perhaps interview a country manager, and fly home with enough to decide whether to commit. Done well, three or four days is enough. Done badly, the same trip can leave you with jet-lagged meetings, long waits for taxis and very little to show your board.
 

@@ -14,8 +14,10 @@ export type Article = {
   keywords: string[];
   /** Short label shown above the title */
   category: string;
-  /** ISO date */
+  /** ISO date first published */
   date: string;
+  /** ISO date of the last factual review, when later than `date` */
+  updated?: string;
   readMinutes: number;
   image: string;
   imageAlt: string;

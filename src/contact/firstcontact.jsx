@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Breadcrumbs } from "@/components/ui/kit";
 
 const FirstContact = () => {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const L = (en, fr, ch) => (i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en);
 
   return (
@@ -12,13 +12,16 @@ const FirstContact = () => {
       <Image src="/assets/images/kiga1.jpeg" alt="Kigali skyline at dusk" fill priority sizes="100vw" className="-z-20 object-cover" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950/95 via-ink-950/80 to-ink-950/40" />
       <div className="container-x pb-36 pt-16 md:pb-44 md:pt-24">
-        <Breadcrumbs light items={[{ name: L("Home", "Accueil", "首页"), href: "/" }, { name: t("footer.contactUs") }]} />
-        <p className="eyebrow eyebrow-light mt-7">{t("footer.contactUs")}</p>
-        <h1 className="h-display mt-3 max-w-3xl !text-white text-[2.1rem] sm:text-[2.6rem] md:text-[3.1rem]">
-          {L("Contact Bonet Elite Team", "Contacter l'équipe Bonet Elite", "联系Bonet Elite团队")}
+        <Breadcrumbs light items={[{ name: L("Home", "Accueil", "首页"), href: "/" }, { name: L("Contact", "Contact", "联系我们") }]} />
+        <h1 className="h-display mt-7 max-w-3xl !text-white text-[2.1rem] sm:text-[2.6rem] md:text-[3.1rem]">
+          {L("Book a 30-minute call", "Réserver un appel de 30 minutes", "预约30分钟通话")}
         </h1>
         <p className="mt-5 max-w-xl text-lg text-white/70">
-          {L("A free 30-minute consultation, in English, French or Chinese.", "Une consultation gratuite de 30 minutes, en anglais, français ou chinois.", "免费30分钟咨询，支持英语、法语或中文。")}
+          {L(
+            "Free, in English, French or Chinese. You receive a written proposal within 48 hours of the call.",
+            "Gratuit, en anglais, en français ou en chinois. Vous recevez une proposition écrite dans les 48 heures suivant l'appel.",
+            "免费，可用英语、法语或中文。通话后48小时内，您将收到书面方案。"
+          )}
         </p>
       </div>
     </section>

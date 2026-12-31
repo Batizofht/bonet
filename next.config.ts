@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
     ]
   },
 
+  // Written into the build so the sitemap can state when the site last changed
+  env: { BONET_BUILD_DATE: new Date().toISOString() },
+
   staticPageGenerationTimeout: 500,
 
   typescript: {

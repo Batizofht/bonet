@@ -97,7 +97,7 @@ const TransportCard = ({ bookTransport }) => {
       return;
     }
     if (!values.pickup || !values.dropoff_time) {
-      modernToast.error("❌ Please select both pickup date and time.");
+      modernToast.error("Please select both pickup date and time.");
       return;
     }
     try {
@@ -125,7 +125,7 @@ const TransportCard = ({ bookTransport }) => {
         payload
       );
 
-      modernToast.success("🎉 Transport request submitted successfully!");
+      modernToast.success("Transport request sent. We will reply within one working day.");
       setValues({
         full_name: "",
         email: "",
@@ -146,7 +146,7 @@ const TransportCard = ({ bookTransport }) => {
       setErrors({});
     } catch (error) {
       console.error(error);
-      modernToast.error("❌ Failed to submit transport request.");
+      modernToast.error("Your request could not be sent. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -199,10 +199,10 @@ const TransportCard = ({ bookTransport }) => {
             {/* Personal Information */}
             <div className="mb-8">
               <SectionTitle icon={<User className="w-5 h-5" />}>
-                {L("Personal Information","Informations personnelles","个人信息")}
+                {L("Your details","Informations personnelles","个人信息")}
               </SectionTitle>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Field label={L("Full Name","Nom complet","全名")} required error={errors.full_name}>
+                <Field label={L("Full name","Nom complet","全名")} required error={errors.full_name}>
                   <TextInput
                     icon={<User className="w-4 h-4" />}
                     placeholder={L("Enter your full name","Entrez votre nom complet","输入您的全名")}
@@ -212,7 +212,7 @@ const TransportCard = ({ bookTransport }) => {
                   />
                 </Field>
 
-                <Field label={L("Email Address","Adresse e-mail","电子邮件地址")} required error={errors.email}>
+                <Field label={L("Email address","Adresse e-mail","电子邮件地址")} required error={errors.email}>
                   <TextInput
                     icon={<Mail className="w-4 h-4" />}
                     placeholder="your.email@example.com"
@@ -222,7 +222,7 @@ const TransportCard = ({ bookTransport }) => {
                   />
                 </Field>
 
-                <Field label={L("Phone Number","Numéro de téléphone","电话号码")} required error={errors.phone}>
+                <Field label={L("Phone number","Numéro de téléphone","电话号码")} required error={errors.phone}>
                   <TextInput
                     icon={<Phone className="w-4 h-4" />}
                     placeholder="+250 78X XXX XXX"
@@ -237,10 +237,10 @@ const TransportCard = ({ bookTransport }) => {
             {/* Transport Service */}
             <div className="mb-8">
               <SectionTitle icon={<Car className="w-5 h-5" />}>
-                {L("Transport Service","Service de transport","交通服务")}
+                {L("Transport needed","Service de transport","交通服务")}
               </SectionTitle>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Field label={L("Service Type","Type de service","服务类型")} required error={errors.transport_service}>
+                <Field label={L("Service type","Type de service","服务类型")} required error={errors.transport_service}>
                   <Select
                     value={values.transport_service || undefined}
                     onChange={handleTransportServiceChange}
@@ -250,7 +250,7 @@ const TransportCard = ({ bookTransport }) => {
                   />
                 </Field>
 
-                <Field label={L("Transport Type","Type de transport","交通类型")} required error={errors.transport_type}>
+                <Field label={L("Transport type","Type de transport","交通类型")} required error={errors.transport_type}>
                   <Select
                     value={values.transport_type || undefined}
                     onChange={(v) => set("transport_type", v)}
@@ -260,7 +260,7 @@ const TransportCard = ({ bookTransport }) => {
                   />
                 </Field>
 
-                <Field label={L("Vehicle Type","Type de véhicule","车辆类型")} required error={errors.car_type}>
+                <Field label={L("Vehicle type","Type de véhicule","车辆类型")} required error={errors.car_type}>
                   <Select
                     value={values.car_type || undefined}
                     onChange={(v) => set("car_type", v)}
@@ -270,7 +270,7 @@ const TransportCard = ({ bookTransport }) => {
                   />
                 </Field>
 
-                <Field label={L("Number of Passengers","Nombre de passagers","乘客人数")} required error={errors.seats}>
+                <Field label={L("Number of passengers","Nombre de passagers","乘客人数")} required error={errors.seats}>
                   <NumberInput
                     min={1}
                     max={50}
@@ -286,10 +286,10 @@ const TransportCard = ({ bookTransport }) => {
             {/* Rental Details */}
             <div className="mb-8">
               <SectionTitle icon={<Clock className="w-5 h-5" />}>
-                {L("Rental Details","Détails de la location","租车详情")}
+                {L("Dates and pickup","Détails de la location","租车详情")}
               </SectionTitle>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Field label={L("Rental Duration","Durée de location","租用时长")} required error={errors.rent_time}>
+                <Field label={L("Rental duration","Durée de location","租用时长")} required error={errors.rent_time}>
                   <Select
                     value={values.rent_time || undefined}
                     onChange={(v) => set("rent_time", v)}
@@ -300,7 +300,7 @@ const TransportCard = ({ bookTransport }) => {
                 </Field>
 
                 {values.rent_time === "multiple_days" && (
-                  <Field label={L("Number of Days","Nombre de jours","天数")} required error={errors.number_of_days}>
+                  <Field label={L("Number of days","Nombre de jours","天数")} required error={errors.number_of_days}>
                     <NumberInput
                       min={1}
                       max={30}
@@ -312,7 +312,7 @@ const TransportCard = ({ bookTransport }) => {
                   </Field>
                 )}
 
-                <Field label={L("Pickup Date","Date de prise en charge","上车日期")} required error={errors.pickup}>
+                <Field label={L("Pickup date","Date de prise en charge","上车日期")} required error={errors.pickup}>
                   <DatePicker
                     value={values.pickup || undefined}
                     onChange={(iso) => set("pickup", iso)}
@@ -321,7 +321,7 @@ const TransportCard = ({ bookTransport }) => {
                   />
                 </Field>
 
-                <Field label={L("Pickup Time","Heure de prise en charge","上车时间")} required error={errors.dropoff_time}>
+                <Field label={L("Pickup time","Heure de prise en charge","上车时间")} required error={errors.dropoff_time}>
                   <TimePicker
                     value={values.dropoff_time || undefined}
                     onChange={(v) => set("dropoff_time", v)}
@@ -338,7 +338,7 @@ const TransportCard = ({ bookTransport }) => {
                 {L("Locations","Emplacements","地点")}
               </SectionTitle>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Field label={L("Pickup Location","Lieu de prise en charge","上车地点")} required error={errors.pickup_location}>
+                <Field label={L("Pickup location","Lieu de prise en charge","上车地点")} required error={errors.pickup_location}>
                   <TextInput
                     icon={<MapPin className="w-4 h-4" />}
                     placeholder="Enter pickup location"
@@ -370,10 +370,10 @@ const TransportCard = ({ bookTransport }) => {
             {/* Additional Services */}
             <div className="mb-8">
               <SectionTitle icon={<Lightbulb className="w-5 h-5" />}>
-                {L("Additional Services","Services supplémentaires","附加服务")}
+                {L("Additional services","Services supplémentaires","附加服务")}
               </SectionTitle>
               <div className="grid grid-cols-1 gap-6">
-                <Field label={L("Additional Services","Services supplémentaires","附加服务")}>
+                <Field label={L("Additional services","Services supplémentaires","附加服务")}>
                   <Select
                     multiple
                     value={values.addons}
@@ -383,7 +383,7 @@ const TransportCard = ({ bookTransport }) => {
                   />
                 </Field>
 
-                <Field label={L("Special Requests","Demandes spéciales","特殊要求")}>
+                <Field label={L("Special requests","Demandes spéciales","特殊要求")}>
                   <TextArea
                     rows={4}
                     placeholder={L("Any special requirements, specific routes, or additional information...","Exigences spéciales, itinéraires ou informations supplémentaires...","任何特殊要求、特定路线或附加信息...")}
@@ -397,7 +397,7 @@ const TransportCard = ({ bookTransport }) => {
             {/* Submit Button */}
             <div className="mt-8">
               <SubmitButton loading={isLoading}>
-                {isLoading ? L('Submitting Your Request...','Envoi en cours...','提交中...') : L('Submit Transport Request','Soumettre la demande de transport','提交交通请求')}
+                {isLoading ? L('Sending your request','Envoi en cours','提交中') : L('Send transport request','Soumettre la demande de transport','提交交通请求')}
               </SubmitButton>
             </div>
           </form>

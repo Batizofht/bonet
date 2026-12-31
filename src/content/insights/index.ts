@@ -1,4 +1,5 @@
 import type { Article } from "./types";
+import { RWANDA_ARTICLES } from "./rwanda";
 import { US_ARTICLES } from "./us";
 import { UK_ARTICLES } from "./uk";
 import { FRANCE_ARTICLES } from "./france";
@@ -7,6 +8,7 @@ import { DE_ARTICLES } from "./deutschland";
 import { BE_ARTICLES } from "./belgique";
 
 export const ALL_ARTICLES: Article[] = [
+  ...RWANDA_ARTICLES,
   ...US_ARTICLES,
   ...UK_ARTICLES,
   ...FRANCE_ARTICLES,
@@ -28,6 +30,7 @@ export const UI: Record<string, Record<string, string>> = {
     home: "Home",
     insights: "Insights",
     published: "Published",
+    updated: "Updated",
     min: "min read",
     onPage: "On this page",
     faq: "Frequently asked questions",
@@ -35,7 +38,7 @@ export const UI: Record<string, Record<string, string>> = {
     by: "By the Bonet Elite Services team, Kigali",
     ctaTitle: "Turn this guide into a plan",
     ctaLead: "Book a free 30-minute consultation. We reply on WhatsApp the same day.",
-    ctaPrimary: "Book a free consultation",
+    ctaPrimary: "Book a 30-minute call",
     service: "Related service",
     disclaimer: "This guide is general information, not legal or tax advice. Rules change; we confirm current requirements with RDB, RRA and DGIE for every client.",
   },
@@ -43,6 +46,7 @@ export const UI: Record<string, Record<string, string>> = {
     home: "Accueil",
     insights: "Guides",
     published: "Publié le",
+    updated: "Mis à jour le",
     min: "min de lecture",
     onPage: "Sommaire",
     faq: "Questions fréquentes",
@@ -58,6 +62,7 @@ export const UI: Record<string, Record<string, string>> = {
     home: "Startseite",
     insights: "Leitfäden",
     published: "Veröffentlicht am",
+    updated: "Aktualisiert am",
     min: "Min. Lesezeit",
     onPage: "Inhalt",
     faq: "Häufige Fragen",
@@ -73,6 +78,7 @@ export const UI: Record<string, Record<string, string>> = {
     home: "Home",
     insights: "Gidsen",
     published: "Gepubliceerd op",
+    updated: "Bijgewerkt op",
     min: "min leestijd",
     onPage: "Inhoud",
     faq: "Veelgestelde vragen",

@@ -16,6 +16,7 @@ const ChatBot = dynamic(() => import("@/components/bot"), { ssr: false });
 // Server-rendered so crawlers see the footer's internal links
 import SuperFooterLazy from "@/components/Superfooter";
 import CookieBanner from "@/components/CookieBanner";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 function i18nReady() {
   if (!i18n.isInitialized) return false;
@@ -266,6 +267,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
           </a>
           <Navbar />
           <ChatBot />
+          <WhatsAppFloat />
           <main id="main">{children}</main>
           <SuperFooterLazy />
           <CookieBanner />

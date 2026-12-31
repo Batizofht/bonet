@@ -1,40 +1,12 @@
-import React from "react";
 import ContainerWithButtons from "../../book/container";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Book Hotels & Services Rwanda",
+export const metadata = pageMeta({
+  title: "Reservations in Rwanda: Hotels, Apartments, Cars, Tours | Bonet Elite",
   description:
-    "Book hotels, apartments, transport and concierge services in Rwanda. Fast and secure reservations by Bonet Elite Services in Kigali.",
-  keywords:
-    "book hotels Rwanda, Rwanda concierge services, apartment booking Kigali, Rwanda transport booking, Bonet Elite Services",
-  authors: [{ name: "Bonet Elite Services" }],
-  alternates: { canonical: "https://bonet.rw/Reservations" },
-  openGraph: {
-    type: "website",
-    url: "https://bonet.rw/Reservations",
-    title: "Book Hotels & Services Rwanda",
-    description:
-      "Book hotels, apartments, transport and concierge services in Rwanda. Fast and secure reservations by Bonet Elite Services in Kigali.",
-    images: [
-      {
-        url: "https://bonet.rw/assets/images/bonet-og.png",
-        width: 800,
-        height: 600,
-        alt: "Book Hotels and Services in Rwanda",
-      },
-    ],
-    siteName: "Bonet Elite Services",
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@BonetPJ",
-    title: "Book Hotels & Services Rwanda",
-    description:
-      "Book hotels, apartments, transport and concierge services in Rwanda. Fast and secure reservations by Bonet Elite Services.",
-    images: ["https://bonet.rw/assets/images/bonet-og.png"],
-  },
-  metadataBase: new URL("https://bonet.rw"),
-};
+    "Request a hotel, an apartment, a car with driver or a guided tour in Rwanda. Bonet Elite Services in Kigali confirms each request by email or WhatsApp.",
+  path: "/Reservations",
+});
 
 export default function BookPage() {
   return (
