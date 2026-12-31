@@ -7,9 +7,8 @@
  *
  * To publish a page: delete its line and deploy.
  */
-export const PENDING_REVIEW: string[] = [
-  "/work-permits-rwanda",
-  "/employer-of-record-rwanda",
-];
+// Empty: the work permits and employer of record pages were published on
+// 31 December 2026.
+export const PENDING_REVIEW: string[] = [];
 
 export const isPendingReview = (path: string) => PENDING_REVIEW.includes(path);
