@@ -6,6 +6,11 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
+# After a deploy is live, send the list of pages to Bing, Yandex and the other
+# IndexNow engines (scripts/ping-search-engines.js).
+[[plugins]]
+  package = "./netlify/plugins/ping-search-engines"
+
 [[redirects]]
   from = "/*"
   to = "https://bonet.rw/:splat"

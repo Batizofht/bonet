@@ -39,8 +39,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${SITE_URL}${blogUrl(post)}`;
   const description = blogDescription(post);
   const image = blogImage(post) || `${SITE_URL}/assets/images/bonet-og.png`;
+  // The brand goes on the end only where it fits. Google cuts a title at about
+  // 60 characters, and the post titles from the admin panel are often longer
+  // than that on their own, so the suffix only pushed their last words out.
+  const branded = `${post.title} | Bonet Elite`;
   return {
-    title: { absolute: `${post.title} | Bonet Elite` },
+    title: { absolute: branded.length <= 60 ? branded : post.title },
     description,
     alternates: { canonical: url },
     openGraph: {
