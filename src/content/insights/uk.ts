@@ -7,7 +7,7 @@ export const UK_ARTICLES: Article[] = [
     market: "uk",
     slug: "investing-in-rwanda-from-london",
     lang: "en-GB",
-    title: "Investing in Rwanda from London: What UK Businesses Need to Know",
+    title: "Investing in Rwanda from London: what UK businesses need to know",
     metaTitle: "Investing in Rwanda from London: UK Guide",
     description:
       "Why London-based investors and companies are looking at Rwanda, how to set up from the UK, and the practical differences to plan for.",
@@ -80,7 +80,7 @@ Bonet Elite Services is based in Kigali and handles incorporation, incentives, r
     market: "uk",
     slug: "uk-company-subsidiary-or-branch-in-rwanda",
     lang: "en-GB",
-    title: "UK Company in Rwanda: Should You Open a Subsidiary or a Branch?",
+    title: "UK company in Rwanda: should you open a subsidiary or a branch?",
     metaTitle: "UK Company in Rwanda: Subsidiary or Branch?",
     description:
       "The legal, tax and practical differences between a Rwandan subsidiary and a branch of a UK company, and which one suits your business.",
@@ -153,7 +153,7 @@ If you are serious about Rwanda, open a subsidiary from day one. If you are genu
     market: "uk",
     slug: "rwanda-uk-trade-dcts-guide",
     lang: "en-GB",
-    title: "Trading Between Rwanda and the UK: A Practical Guide to DCTS",
+    title: "Trading between Rwanda and the UK: a practical guide to DCTS",
     metaTitle: "Rwanda–UK Trade: Duty-Free Access Under DCTS",
     description:
       "How Rwandan exports reach the UK duty-free under the Developing Countries Trading Scheme, which products benefit, and how UK businesses can use it.",
@@ -217,7 +217,7 @@ Our [consulting team](/consulting) carries out market research, supplier identif
     market: "uk",
     slug: "kigali-business-travel-guide-from-london",
     lang: "en-GB",
-    title: "Kigali Business Travel from London: The Executive's Guide",
+    title: "Kigali business travel from London: the executive's guide",
     metaTitle: "Kigali Business Travel from London: Executive Guide",
     description:
       "Flights, visas, hotels, transfers, meetings and downtime: everything a London executive needs for an efficient business trip to Kigali.",
@@ -287,7 +287,7 @@ Our [executive travel team](/executive-travel) builds itineraries, books hotels 
     market: "uk",
     slug: "hiring-in-rwanda-guide-for-uk-employers",
     lang: "en-GB",
-    title: "Hiring in Rwanda: A Guide for UK Employers",
+    title: "Hiring in Rwanda: a guide for UK employers",
     metaTitle: "Hiring in Rwanda: A Guide for UK Employers",
     description:
       "How UK companies recruit, employ and pay staff in Rwanda: contracts, social security, payroll, work permits for UK staff and building a strong local team.",

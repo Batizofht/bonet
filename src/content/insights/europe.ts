@@ -7,7 +7,7 @@ export const EUROPE_ARTICLES: Article[] = [
     market: "europe",
     slug: "why-european-investors-are-looking-at-rwanda",
     lang: "en",
-    title: "Why European Investors Are Looking at Rwanda",
+    title: "Why European investors are looking at Rwanda",
     metaTitle: "Why European Investors Are Looking at Rwanda",
     description:
       "Governance, stability, EU trade access and a growing regional role: the reasons European companies are choosing Rwanda, and the limits to keep in mind.",
@@ -75,7 +75,7 @@ Bonet Elite Services is a Kigali-based team that handles incorporation, incentiv
     market: "europe",
     slug: "eu-rwanda-trade-everything-but-arms-guide",
     lang: "en",
-    title: "EU–Rwanda Trade: A Practical Guide to Everything But Arms",
+    title: "EU–Rwanda trade: a practical guide to Everything But Arms",
     metaTitle: "EU–Rwanda Trade: Everything But Arms Explained",
     description:
       "How Rwandan exports enter the EU duty-free, which rules of origin apply, what Rwanda sells to Europe, and how European buyers and producers can benefit.",
@@ -137,7 +137,7 @@ If you want to source from Rwanda, the first step is identifying reliable suppli
     market: "europe",
     slug: "kigali-regional-headquarters-for-european-companies",
     lang: "en",
-    title: "Kigali as a Regional Headquarters for European Companies",
+    title: "Kigali as a regional headquarters for European companies",
     metaTitle: "Kigali as a Regional HQ for European Companies",
     description:
       "How European firms use Kigali as an East African hub: the HQ and shared-services models, incentives for headquarters, costs and what to set up first.",
@@ -199,7 +199,7 @@ Book a [free consultation](/contact) to compare the headquarters models for your
     market: "europe",
     slug: "green-investment-in-rwanda-energy-and-agriculture",
     lang: "en",
-    title: "Green Investment in Rwanda: Energy, Agriculture and Climate Opportunities",
+    title: "Green investment in Rwanda: energy, agriculture and climate opportunities",
     metaTitle: "Green Investment in Rwanda: Energy & Agriculture",
     description:
       "Opportunities in Rwanda for European climate and impact investors: off-grid solar, clean cooking, climate-smart farming and green buildings.",
@@ -259,7 +259,7 @@ Our [consulting team](/consulting) prepares feasibility studies, business plans 
     market: "europe",
     slug: "european-company-rwanda-compliance-checklist",
     lang: "en",
-    title: "Setting Up in Rwanda: A Compliance Guide for European Companies",
+    title: "Setting up in Rwanda: a compliance guide for European companies",
     metaTitle: "Rwanda Compliance Guide for European Companies",
     description:
       "The registrations, filings, employment, data and reporting obligations a European company must meet in Rwanda, from day one to the first annual return.",

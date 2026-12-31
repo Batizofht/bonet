@@ -7,7 +7,7 @@ export const US_ARTICLES: Article[] = [
     market: "us",
     slug: "how-to-invest-in-rwanda-from-the-usa",
     lang: "en-US",
-    title: "How to Invest in Rwanda from the USA: A 2026 Guide for American Investors",
+    title: "How to invest in Rwanda from the USA: a 2026 guide for American investors",
     metaTitle: "How to Invest in Rwanda from the USA (2026 Guide)",
     description:
       "A practical guide for American investors: why Rwanda, how to set up a company remotely, which incentives apply, and the US tax issues to plan for.",
@@ -97,7 +97,7 @@ Bonet Elite Services is a Kigali-based team that handles the whole sequence: inc
     market: "us",
     slug: "register-a-company-in-rwanda-as-a-us-citizen",
     lang: "en-US",
-    title: "How a US Citizen Registers a Company in Rwanda, Step by Step",
+    title: "How a US citizen registers a company in Rwanda, step by step",
     metaTitle: "Register a Company in Rwanda as a US Citizen",
     description:
       "Company types, documents, timelines and costs for Americans registering a business in Rwanda, plus the post-registration steps most guides skip.",
@@ -174,7 +174,7 @@ Our [business registration service](/business-registration) covers the name rese
     market: "us",
     slug: "rwanda-tax-incentives-for-american-investors",
     lang: "en-US",
-    title: "Rwanda Tax Incentives for American Investors: What You Can Actually Claim",
+    title: "Rwanda tax incentives for American investors: what you can actually claim",
     metaTitle: "Rwanda Tax Incentives for US Investors, Explained",
     description:
       "Preferential tax rates, tax holidays, depreciation and customs relief in Rwanda, who qualifies, and how they interact with US tax rules.",
@@ -249,7 +249,7 @@ If you tell us your sector and the size of the investment you are considering, w
     market: "us",
     slug: "best-sectors-to-invest-in-rwanda",
     lang: "en-US",
-    title: "The Best Sectors to Invest in Rwanda for US Investors",
+    title: "The best sectors to invest in Rwanda for US investors",
     metaTitle: "Best Sectors to Invest in Rwanda (US Investor View)",
     description:
       "Rwanda's opportunities in ICT, agribusiness, tourism, energy, real estate, manufacturing and health, and what US investors should know about each.",
@@ -321,7 +321,7 @@ Our [consulting team](/consulting) carries out exactly that kind of market resea
     market: "us",
     slug: "relocating-to-kigali-from-the-us",
     lang: "en-US",
-    title: "Relocating to Kigali from the US: Visas, Housing, Schools and Daily Life",
+    title: "Relocating to Kigali from the US: visas, housing, schools and daily life",
     metaTitle: "Relocating to Kigali from the US: A Practical Guide",
     description:
       "What American executives and families should know before moving to Kigali: permits, neighborhoods and rent, schools, healthcare and banking.",
