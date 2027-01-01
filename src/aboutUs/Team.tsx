@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Linkedin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { TEAM } from "@/content/team";
+import { Tx } from "@/components/T";
 
 export default function Team() {
   const { i18n } = useTranslation();
@@ -31,8 +32,8 @@ export default function Team() {
                 {m.name}
                 {m.credentials && <span className="font-normal text-ink-500">, {m.credentials}</span>}
               </h3>
-              <p className="mt-1 text-[14px] font-medium text-gold-700">{m.role}</p>
-              <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-ink-600">{m.bio}</p>
+              <p className="mt-1 text-[14px] font-medium text-gold-700"><Tx t={m.role} /></p>
+              <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-ink-600"><Tx t={m.bio} /></p>
               <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-ink-500 transition-colors hover:text-gold-700">
                 <Linkedin className="h-4 w-4" />
                 LinkedIn

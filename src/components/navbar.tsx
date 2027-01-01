@@ -9,6 +9,7 @@ import i18n from "../../i18n";
 import { useScrollLock } from "@/lib/useScrollLock";
 import { MARKETS } from "@/content/insights/markets";
 import { isPendingReview } from "@/lib/review";
+import { Tx } from "@/components/T";
 
 type Lang = "en" | "fr" | "ch";
 const LANGS: { code: Lang; label: string; short: string }[] = [
@@ -35,7 +36,7 @@ function useLang(): [Lang, (l: Lang) => void] {
 function LanguageSwitch() {
   const [lang, change] = useLang();
   return (
-    <div className="flex items-center" role="group" aria-label="Language">
+    <div className="flex items-center" role="group" aria-label={lang === "fr" ? "Langue" : lang === "ch" ? "语言" : "Language"}>
       {LANGS.map((l, i) => (
         <span key={l.code} className="flex items-center">
           {i > 0 && <span className="mx-2 text-white/20">|</span>}
@@ -141,7 +142,7 @@ export default function Navbar() {
       <div className="hidden border-b border-white/[0.07] bg-ink-950 text-[13px] text-white/60 lg:block">
         <div className="container-x flex h-10 items-center justify-between">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-gold-500" />Kigali, Rwanda</span>
+            <span className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-gold-500" />{L("Kigali, Rwanda", "Kigali, Rwanda", "卢旺达基加利")}</span>
             <span className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 text-gold-500" />{L("Mon–Fri 09:00–17:00 · Sat 10:00–15:00 · WhatsApp 24/7", "Lun–Ven 09:00–17:00 · Sam 10:00–15:00 · WhatsApp 24/7", "周一至周五 09:00–17:00 · 周六 10:00–15:00 · WhatsApp 全天候")}</span>
           </div>
           <div className="flex items-center gap-6">
@@ -158,11 +159,11 @@ export default function Navbar() {
         className={`sticky top-0 z-50 border-b border-white/[0.07] bg-ink-900 transition-shadow duration-300 ${scrolled ? "shadow-[0_8px_24px_rgba(0,0,0,0.25)]" : ""}`}
       >
         <div className="container-x flex h-[78px] items-center justify-between gap-6">
-          <Link href="/" aria-label="Bonet Elite Services — home" className="shrink-0">
+          <Link href="/" aria-label={L("Bonet Elite Services, home", "Bonet Elite Services, accueil", "Bonet Elite Services 首页")} className="shrink-0">
             <img src={LOGO} alt="Bonet Elite Services" width={327} height={128} fetchPriority="high" className="h-11 w-auto md:h-12" />
           </Link>
 
-          <nav aria-label="Main" className="hidden h-full items-center lg:flex">
+          <nav aria-label={L("Main menu", "Menu principal", "主菜单")} className="hidden h-full items-center lg:flex">
             <Link href="/about" className={linkCls(isActive("/about"))}>{t("menu.aboutUs")}</Link>
             <button type="button" aria-expanded={menu === "services"} onClick={() => setMenu(menu === "services" ? null : "services")} className={linkCls(servicesActive || menu === "services")}>
               {t("menu.services")}
@@ -188,7 +189,7 @@ export default function Navbar() {
               aria-label={t("quickButtons.ariaLabels.openMenu")}
               aria-expanded={drawer}
             >
-              <span className="hidden min-[350px]:inline">Menu</span>
+              <span className="hidden min-[350px]:inline">{L("Menu", "Menu", "菜单")}</span>
               <span className="flex w-6 flex-col items-end gap-[6px]" aria-hidden="true">
                 <span className="h-[2px] w-6 rounded-full bg-white" />
                 <span className="h-[2px] w-4 rounded-full bg-gold-500 transition-[width] duration-200 group-hover:w-6" />
@@ -226,7 +227,7 @@ export default function Navbar() {
                 ))}
               </div>
               <Link href="/business-registration" className="group relative isolate flex flex-col justify-end p-6 text-white">
-                <Image src="/assets/images/rdb2.jpg" alt="Rwanda Development Board, Kigali" fill sizes="260px" className="-z-20 object-cover" />
+                <Image src="/assets/images/rdb2.jpg" alt={L("Rwanda Development Board, Kigali", "Rwanda Development Board, Kigali", "基加利的卢旺达发展局")} fill sizes="260px" className="-z-20 object-cover" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950/95 via-ink-950/55 to-ink-950/10" />
                 <span className="eyebrow eyebrow-light">RDB</span>
                 <span className="mt-2 font-display text-[1.1rem] font-semibold leading-snug">{L("Register your company in Rwanda", "Enregistrez votre société au Rwanda", "在卢旺达注册公司")}</span>
@@ -251,8 +252,8 @@ export default function Navbar() {
                 {MARKETS.map((m) => (
                   <li key={m.slug}>
                     <Link href={`/${m.slug}`} className="-mx-3 block rounded-md px-3 py-3 transition-colors hover:bg-white/[0.04]">
-                      <span className="block text-[11.5px] font-semibold uppercase tracking-[0.12em] text-gold-500">{m.localName}</span>
-                      <span className="mt-1 block text-[14px] font-medium text-white/90">{m.hub.eyebrow}</span>
+                      <span className="block text-[11.5px] font-semibold uppercase tracking-[0.12em] text-gold-500"><Tx t={m.place} /></span>
+                      <span className="mt-1 block text-[14px] font-medium text-white/90"><Tx t={m.label} /></span>
                     </Link>
                   </li>
                 ))}
@@ -273,8 +274,8 @@ export default function Navbar() {
         >
           <div className="flex h-[78px] items-center justify-between border-b border-white/10 px-5">
             <img src={LOGO} alt="Bonet Elite" width={327} height={128} className="h-10 w-auto" />
-            <button type="button" onClick={() => setDrawer(false)} className="flex h-10 items-center gap-2 font-display text-[12.5px] font-semibold uppercase tracking-[0.14em] text-white/80 hover:text-white" aria-label="Close menu">
-              Close
+            <button type="button" onClick={() => setDrawer(false)} className="flex h-10 items-center gap-2 font-display text-[12.5px] font-semibold uppercase tracking-[0.14em] text-white/80 hover:text-white" aria-label={L("Close menu", "Fermer le menu", "关闭菜单")}>
+              {L("Close", "Fermer", "关闭")}
               <X className="h-5 w-5 text-gold-500" />
             </button>
           </div>
@@ -328,8 +329,8 @@ export default function Navbar() {
                 <Link href="/blogs" className="mb-4 block font-display text-lg font-semibold">{L("All articles", "Tous les articles", "全部文章")}</Link>
                 {MARKETS.map((m) => (
                   <Link key={m.slug} href={`/${m.slug}`} className="block border-b border-white/10 py-3.5">
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-500">{m.localName}</span>
-                    <span className="block text-[15px] text-white/85">{m.hub.eyebrow}</span>
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-500"><Tx t={m.place} /></span>
+                    <span className="block text-[15px] text-white/85"><Tx t={m.label} /></span>
                   </Link>
                 ))}
               </div>

@@ -3,10 +3,16 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, Phone, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import { whatsappWebUrl, BONET_WHATSAPP } from "@/lib/whatsapp";
+import T, { ImageTx } from "@/components/T";
+import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
+import type { Txt } from "@/lib/txt";
+
+export { Breadcrumbs, type Crumb };
 
 /* ============================================================
-   Shared building blocks. No hooks, so every piece works in
+   Shared building blocks. No hooks here, so every piece works in
    server components (SEO pages) and client components alike.
+   Text that depends on the language goes through T / ImageTx.
    ============================================================ */
 
 export function cx(...c: Array<string | false | null | undefined>) {
@@ -151,29 +157,6 @@ export function WhatsAppButton({
   );
 }
 
-export type Crumb = { name: string; href?: string };
-
-export function Breadcrumbs({ items, light }: { items: Crumb[]; light?: boolean }) {
-  return (
-    <nav aria-label="Breadcrumb" className={cx("text-[13.5px]", light ? "text-white/55" : "text-ink-500")}>
-      <ol className="flex flex-wrap items-center gap-2">
-        {items.map((c, i) => (
-          <li key={i} className="flex items-center gap-2">
-            {i > 0 && <span aria-hidden="true">/</span>}
-            {c.href ? (
-              <Link href={c.href} className={cx("transition-colors", light ? "text-white/75 hover:text-white" : "hover:text-ink-900")}>
-                {c.name}
-              </Link>
-            ) : (
-              <span className={light ? "text-white" : "text-ink-800"} aria-current="page">{c.name}</span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
-
 /** Inner-page hero: photo with a navy gradient, copy bottom-left */
 export function PageHero({
   image,
@@ -188,7 +171,7 @@ export function PageHero({
   position = "center",
 }: {
   image: string;
-  imageAlt?: string;
+  imageAlt?: Txt;
   eyebrow?: ReactNode;
   title: ReactNode;
   lead?: ReactNode;
@@ -200,7 +183,7 @@ export function PageHero({
 }) {
   return (
     <section className={cx("relative isolate flex items-end overflow-hidden bg-ink-950 text-white", size === "lg" ? "min-h-[620px]" : "min-h-[460px] md:min-h-[520px]")}>
-      <Image src={image} alt={imageAlt} fill priority sizes="100vw" quality={72} className="-z-20 object-cover" style={{ objectPosition: position }} />
+      <ImageTx src={image} alt={imageAlt} fill priority sizes="100vw" quality={72} className="-z-20 object-cover" style={{ objectPosition: position }} />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(7,16,29,0.95)_0%,rgba(7,16,29,0.85)_38%,rgba(7,16,29,0.45)_72%,rgba(7,16,29,0.3)_100%),linear-gradient(0deg,rgba(7,16,29,0.9)_0%,rgba(7,16,29,0)_45%)]" />
       <Container className="pb-14 pt-24 md:pb-20">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
@@ -236,9 +219,9 @@ export function CtaBand({
   image?: string;
 }) {
   const reach = [
-    { icon: <Phone className="h-4 w-4" />, label: "Phone", value: "+250 726 300 260", href: "tel:+250726300260" },
-    { icon: <WhatsAppIcon className="h-4 w-4" />, label: "WhatsApp", value: "wa.me/250726300260", href: whatsappWebUrl({ phone: BONET_WHATSAPP }) },
-    { icon: <Mail className="h-4 w-4" />, label: "Email", value: "info@bonet.rw", href: "mailto:info@bonet.rw" },
+    { icon: <Phone className="h-4 w-4" />, key: "phone", label: <T en="Phone" fr="Téléphone" ch="电话" />, value: "+250 726 300 260", href: "tel:+250726300260" },
+    { icon: <WhatsAppIcon className="h-4 w-4" />, key: "whatsapp", label: "WhatsApp", value: "wa.me/250726300260", href: whatsappWebUrl({ phone: BONET_WHATSAPP }) },
+    { icon: <Mail className="h-4 w-4" />, key: "email", label: <T en="Email" fr="E-mail" ch="邮箱" />, value: "info@bonet.rw", href: "mailto:info@bonet.rw" },
   ];
   return (
     <section className="border-t border-white/5 bg-ink-800 py-16 text-white md:py-24">
@@ -252,7 +235,7 @@ export function CtaBand({
           </div>
           <ul className="border-t border-white/15">
             {reach.map((r) => (
-              <li key={r.label}>
+              <li key={r.key}>
                 <a
                   href={r.href}
                   {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}

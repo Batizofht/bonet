@@ -261,7 +261,7 @@ const ContactUs = () => {
           </div>
           <div className="w-full aspect-[16/10] sm:aspect-[16/7]">
             <iframe
-              title="Bonet Elite Services Location"
+              title={L("Map: Bonet Elite Services office", "Plan : bureau de Bonet Elite Services", "地图：Bonet Elite Services办公室")}
               src={mapSrc}
               className="w-full h-full"
               allowFullScreen

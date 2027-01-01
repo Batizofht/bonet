@@ -7,7 +7,7 @@ const RRA = { name: "RRA", url: "https://www.rra.gov.rw" };
 export const BUSINESS_REGISTRATION: ServiceContent = {
   path: "/business-registration",
   image: "/assets/photos/kigali-cbd-3.jpg",
-  imageAlt: "Kigali central business district",
+  imageAlt: { en: "Kigali central business district", fr: "Quartier d'affaires du centre de Kigali", ch: "基加利中央商务区" },
   crumb: { en: "Company registration", fr: "Immatriculation de société", ch: "公司注册" },
   title: { en: "Company registration in Rwanda", fr: "Immatriculation de société au Rwanda", ch: "卢旺达公司注册" },
   lead: {

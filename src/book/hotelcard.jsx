@@ -96,12 +96,12 @@ const HotelCard = ({ bookHotel }) => {
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length > 0) {
-      modernToast.error("📝 Please fill in all required fields correctly.");
+      modernToast.error(L("Please fill in all required fields correctly.", "Veuillez remplir correctement tous les champs obligatoires.", "请正确填写所有必填项。"));
       return;
     }
 
     if (!values.date_range || values.date_range.length !== 2 || !values.date_range[0] || !values.date_range[1]) {
-      modernToast.error("Please select both check-in and check-out dates.");
+      modernToast.error(L("Please select both check-in and check-out dates.", "Veuillez choisir les dates d'arrivée et de départ.", "请选择入住和退房日期。"));
       return;
     }
 
@@ -130,14 +130,14 @@ const HotelCard = ({ bookHotel }) => {
         payload
       );
 
-      modernToast.success("Hotel request sent. We will reply within one working day.");
+      modernToast.success(L("Hotel request sent. We will reply within one working day.", "Demande d'hôtel envoyée. Nous répondrons sous un jour ouvré.", "酒店需求已提交，我们将在一个工作日内回复。"));
       setValues(initialValues);
       setErrors({});
       setBudgetType(null);
       setLocationType(null);
     } catch (error) {
       console.error(error);
-      modernToast.error("Your request could not be sent. Please try again.");
+      modernToast.error(L("Your request could not be sent. Please try again.", "Votre demande n'a pas pu être envoyée. Veuillez réessayer.", "您的需求未能提交，请重试。"));
     } finally {
       setIsLoading(false);
     }
@@ -187,7 +187,7 @@ const HotelCard = ({ bookHotel }) => {
                   <NumberInput
                     min={1}
                     max={20}
-                    placeholder="E.g 4"
+                    placeholder={L("e.g. 4", "ex. 4", "例如：4")}
                     value={values.guests}
                     onChange={(e) => set("guests", e.target.value === "" ? "" : Number(e.target.value))}
                     error={errors.guests}

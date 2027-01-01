@@ -70,11 +70,11 @@ const TransportForm = () => {
   const handleSubmit = async (ev) => {
     ev.preventDefault();
     if (!validate()) {
-      modernToast.error("📝 Please fill in all required fields correctly.");
+      modernToast.error(L("Please fill in all required fields correctly.", "Veuillez remplir correctement tous les champs obligatoires.", "请正确填写所有必填项。"));
       return;
     }
     if (!values.datetime) {
-      modernToast.error("Please select a date and time for your transport.");
+      modernToast.error(L("Please select a date and time for your transport.", "Veuillez choisir la date et l'heure de votre transport.", "请选择用车日期和时间。"));
       return;
     }
     try {
@@ -99,7 +99,7 @@ const TransportForm = () => {
         payload
       );
 
-      modernToast.success("Transport request sent. We will reply within one working day.");
+      modernToast.success(L("Transport request sent. We will reply within one working day.", "Demande de transport envoyée. Nous répondrons sous un jour ouvré.", "用车需求已提交，我们将在一个工作日内回复。"));
       setValues({
         name: "",
         email: "",
@@ -115,7 +115,7 @@ const TransportForm = () => {
       setErrors({});
     } catch (error) {
       console.error(error);
-      modernToast.error("Your request could not be sent. Please try again.");
+      modernToast.error(L("Your request could not be sent. Please try again.", "Votre demande n'a pas pu être envoyée. Veuillez réessayer.", "您的需求未能提交，请重试。"));
     } finally {
       setIsLoading(false);
     }

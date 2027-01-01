@@ -30,7 +30,7 @@ const Gallery = () => {
             <li key={img.src}>
               <figure>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-sand">
-                  <Image src={img.src} alt={img.en} fill sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" className="object-cover" />
+                  <Image src={img.src} alt={img[lang]} fill sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" className="object-cover" />
                 </div>
                 <figcaption className="mt-2 text-[14px] text-ink-600">{img[lang]}</figcaption>
               </figure>

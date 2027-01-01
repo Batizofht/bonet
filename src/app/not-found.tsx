@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { Home, MessageCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import T from "@/components/T";
 
 export default function NotFound() {
   const { t } = useTranslation();
   return (
     <section className="bg-ink-pattern text-white">
       <div className="container-x flex min-h-[72vh] flex-col justify-center py-24">
-        <p className="eyebrow eyebrow-light">Error 404</p>
+        <p className="eyebrow eyebrow-light"><T en="Error 404" fr="Erreur 404" ch="错误 404" /></p>
         <p className="mt-6 font-display text-[7rem] font-semibold leading-none text-gold-400 md:text-[10rem]">404</p>
         <h1 className="h-display mt-4 max-w-2xl !text-white text-[2.2rem] md:text-[3rem]">{t("notFound.title")}</h1>
         <p className="mt-5 max-w-xl text-lg text-white/70">{t("notFound.message")}</p>

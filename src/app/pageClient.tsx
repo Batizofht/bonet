@@ -4,12 +4,15 @@ import WhyChooseBonet from "../services/whychoose";
 import TrustIndicators from "../components/TrustIndicators";
 import FeaturedResources from "../components/resources";
 import FAQ from "../components/footer";
+import type { Txt } from "@/lib/txt";
 
 export type HomeBlog = {
   image: string;
-  title: string;
+  slug: string;
+  title: Txt;
   created_at?: string;
-  summary?: string;
+  date: Txt;
+  summary?: Txt;
 };
 
 export default function HomePageClient({ blogs }: { blogs: HomeBlog[] }) {

@@ -194,7 +194,7 @@ const ChatBot = () => {
         <button
           onClick={() => setShowChat(true)}
           className="fixed bottom-5 right-5 z-40 flex h-12 items-center gap-2.5 rounded-full bg-ink-900 pl-4 pr-5 font-display text-[13.5px] font-semibold text-white shadow-[0_10px_30px_rgba(7,16,29,0.35)] ring-1 ring-white/10 transition-colors hover:bg-ink-700"
-          aria-label="Open chat"
+          aria-label={L("Open chat", "Ouvrir la discussion", "打开聊天")}
         >
           <MessageCircle className="h-5 w-5 text-gold-500" />
           {L("Chat with us", "Discuter", "在线咨询")}
@@ -222,7 +222,7 @@ const ChatBot = () => {
             <button
               onClick={() => setShowChat(false)}
               className="flex h-8 w-8 items-center justify-center rounded-md text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-              aria-label="Close"
+              aria-label={L("Close", "Fermer", "关闭")}
             >
               <X className="h-4 w-4" />
             </button>
@@ -315,7 +315,7 @@ const ChatBot = () => {
                   <button
                     onClick={() => sendMessage()}
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-gold-500 text-ink-950 transition-colors hover:bg-gold-400"
-                    aria-label="Send"
+                    aria-label={L("Send", "Envoyer", "发送")}
                   >
                     <Send className="h-4 w-4" />
                   </button>

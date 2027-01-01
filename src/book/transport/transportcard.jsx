@@ -93,11 +93,11 @@ const TransportCard = ({ bookTransport }) => {
   const handleSubmit = async (ev) => {
     ev.preventDefault();
     if (!validate()) {
-      modernToast.error("📝 Please fill in all required fields correctly.");
+      modernToast.error(L("Please fill in all required fields correctly.", "Veuillez remplir correctement tous les champs obligatoires.", "请正确填写所有必填项。"));
       return;
     }
     if (!values.pickup || !values.dropoff_time) {
-      modernToast.error("Please select both pickup date and time.");
+      modernToast.error(L("Please select both pickup date and time.", "Veuillez choisir la date et l'heure de prise en charge.", "请选择接车日期和时间。"));
       return;
     }
     try {
@@ -125,7 +125,7 @@ const TransportCard = ({ bookTransport }) => {
         payload
       );
 
-      modernToast.success("Transport request sent. We will reply within one working day.");
+      modernToast.success(L("Transport request sent. We will reply within one working day.", "Demande de transport envoyée. Nous répondrons sous un jour ouvré.", "用车需求已提交，我们将在一个工作日内回复。"));
       setValues({
         full_name: "",
         email: "",
@@ -146,7 +146,7 @@ const TransportCard = ({ bookTransport }) => {
       setErrors({});
     } catch (error) {
       console.error(error);
-      modernToast.error("Your request could not be sent. Please try again.");
+      modernToast.error(L("Your request could not be sent. Please try again.", "Votre demande n'a pas pu être envoyée. Veuillez réessayer.", "您的需求未能提交，请重试。"));
     } finally {
       setIsLoading(false);
     }
@@ -341,7 +341,7 @@ const TransportCard = ({ bookTransport }) => {
                 <Field label={L("Pickup location","Lieu de prise en charge","上车地点")} required error={errors.pickup_location}>
                   <TextInput
                     icon={<MapPin className="w-4 h-4" />}
-                    placeholder="Enter pickup location"
+                    placeholder={L("Enter pickup location", "Lieu de prise en charge", "请输入接车地点")}
                     value={values.pickup_location}
                     onChange={(e) => set("pickup_location", e.target.value)}
                     error={errors.pickup_location}
@@ -357,7 +357,7 @@ const TransportCard = ({ bookTransport }) => {
                   ) : (
                     <TextInput
                       icon={<MapPin className="w-4 h-4" />}
-                      placeholder="Enter drop-off location"
+                      placeholder={L("Enter drop-off location", "Lieu de dépose", "请输入下车地点")}
                       value={values.dropoff_location}
                       onChange={(e) => set("dropoff_location", e.target.value)}
                       error={errors.dropoff_location}

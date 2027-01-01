@@ -18,7 +18,7 @@ export default function BookingCards() {
         "RDB公司注册、税号、RSSB雇主编号、许可证及投资证书。"
       ),
       image: "/assets/images/rdb2.jpg",
-      alt: "Rwanda Development Board building in Kigali",
+      alt: L("Rwanda Development Board building in Kigali", "Siège du Rwanda Development Board à Kigali", "基加利的卢旺达发展局大楼"),
       route: "/business-registration",
     },
     {
@@ -29,7 +29,7 @@ export default function BookingCards() {
         "商业计划、可行性研究、税务合规与项目审计。"
       ),
       image: "/assets/images/s1.jpeg",
-      alt: "Consulting meeting with a client team",
+      alt: L("Consulting meeting with a client team", "Réunion de conseil avec l'équipe d'un client", "与客户团队的咨询会议"),
       route: "/consulting",
     },
     {
@@ -40,7 +40,7 @@ export default function BookingCards() {
         "招聘、劳动合同、月度薪资及DGIE工作许可。"
       ),
       image: "/assets/images/s3.jpeg",
-      alt: "Team training session",
+      alt: L("Team training session", "Séance de formation d'une équipe", "团队培训"),
       route: "/hr-recruitment",
     },
     {
@@ -51,7 +51,7 @@ export default function BookingCards() {
         "为家人安排住房、学校和银行，为来访安排酒店和司机。"
       ),
       image: "/assets/images/hot.jpg",
-      alt: "Hotel in Kigali at dusk",
+      alt: L("Hotel in Kigali at dusk", "Hôtel à Kigali au crépuscule", "黄昏时分的基加利酒店"),
       route: "/relocation-services",
     },
   ];

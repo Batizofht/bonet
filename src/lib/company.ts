@@ -42,25 +42,25 @@ export const AGENCIES = [
   {
     short: "RDB",
     name: "Rwanda Development Board",
-    role: "Company registration and investment certificates",
+    role: { en: "Company registration and investment certificates", fr: "Immatriculation des sociétés et certificats d'investissement", ch: "公司注册与投资证书" },
     url: "https://rdb.rw",
   },
   {
     short: "RRA",
     name: "Rwanda Revenue Authority",
-    role: "TIN, VAT registration and tax declarations",
+    role: { en: "TIN, VAT registration and tax declarations", fr: "NIF, enregistrement à la TVA et déclarations fiscales", ch: "税号、增值税登记与纳税申报" },
     url: "https://www.rra.gov.rw",
   },
   {
     short: "RSSB",
     name: "Rwanda Social Security Board",
-    role: "Employer registration and monthly contributions",
+    role: { en: "Employer registration and monthly contributions", fr: "Immatriculation de l'employeur et cotisations mensuelles", ch: "雇主登记与每月缴费" },
     url: "https://www.rssb.rw",
   },
   {
     short: "DGIE",
     name: "Directorate General of Immigration and Emigration",
-    role: "Work and residence permits",
+    role: { en: "Work and residence permits", fr: "Permis de travail et de séjour", ch: "工作与居留许可" },
     url: "https://migration.gov.rw",
   },
 ] as const;

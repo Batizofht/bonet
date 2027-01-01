@@ -23,7 +23,7 @@ export default function FirstHome() {
       <section className="relative isolate flex min-h-[560px] items-center overflow-hidden bg-ink-950 text-white md:min-h-[620px]">
         <Image
           src="/assets/photos/kcc-aerial.jpg"
-          alt="Kigali Convention Centre and the Kigali skyline, Rwanda"
+          alt={L("Kigali Convention Centre and the Kigali skyline, Rwanda", "Le Kigali Convention Centre et la ville de Kigali, Rwanda", "卢旺达基加利会议中心与城市天际线")}
           fill
           priority
           fetchPriority="high"

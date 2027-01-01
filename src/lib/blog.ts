@@ -2,6 +2,8 @@ import { cache } from "react";
 import { API_BASE } from "@/lib/api";
 import { cleanText } from "@/lib/text";
 import { slugify } from "@/slugify";
+import type { Txt } from "@/lib/txt";
+import { blogTranslations } from "@/content/blog";
 
 export type BlogPost = {
   id: number;
@@ -49,6 +51,8 @@ export function blogDate(d?: string, locale = "en-GB") {
   const date = new Date(d.replace(" ", "T") + "Z");
   return isNaN(date.getTime()) ? "" : date.toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "Africa/Kigali" });
 }
+
+export const blogDateTxt = (d?: string): Txt => ({ en: blogDate(d), fr: blogDate(d, "fr-FR"), ch: blogDate(d, "zh-CN") });
 
 const decode = (s: string) =>
   s
@@ -102,13 +106,23 @@ export function blogDescription(b: BlogPost) {
   return stop > 90 ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(" ")) + "…";
 }
 
+/** French and Chinese text of a post, or null when there is none for its current wording */
+export const blogTr = (b: BlogPost) => blogTranslations(b.id, `${b.title}\n${blogText(b)}`);
+
+/** Title or summary in the three site languages. English only for a post that has no translation. */
+export function blogTxt(b: BlogPost, field: "title" | "description"): Txt {
+  const en = field === "title" ? b.title : blogDescription(b);
+  const tr = blogTr(b);
+  return tr ? { en, fr: tr.fr[field], ch: tr.ch[field] } : en;
+}
+
 /** The service page a post belongs to, chosen from its title */
-export function blogService(b: Pick<BlogPost, "title">): { href: string; label: string } {
+export function blogService(b: Pick<BlogPost, "title">): { href: string; label: Txt } {
   const t = b.title.toLowerCase();
-  if (/hir|employ|recruit|payroll|staff|hr\b/.test(t)) return { href: "/hr-recruitment", label: "Recruitment, contracts and HR support in Rwanda" };
-  if (/tax|compliance|incentive|investment certificate/.test(t)) return { href: "/investment", label: "Investment certificate and tax incentives in Rwanda" };
-  if (/relocat|living|school|housing|moving/.test(t)) return { href: "/relocation-services", label: "Relocation to Kigali for executives and families" };
-  if (/travel|gorilla|hotel|tour|safari|visit/.test(t)) return { href: "/executive-travel", label: "Business travel and visit programmes in Rwanda" };
-  if (/business plan|feasibility|sustainable business/.test(t)) return { href: "/consulting", label: "Business plans, feasibility studies and financial advice in Rwanda" };
-  return { href: "/business-registration", label: "Company registration in Rwanda" };
+  if (/hir|employ|recruit|payroll|staff|hr\b/.test(t)) return { href: "/hr-recruitment", label: { en: "Recruitment, contracts and HR support in Rwanda", fr: "Recrutement, contrats et appui RH au Rwanda", ch: "卢旺达招聘、合同与人力资源支持" } };
+  if (/tax|compliance|incentive|investment certificate/.test(t)) return { href: "/investment", label: { en: "Investment certificate and tax incentives in Rwanda", fr: "Certificat d'investissement et incitations fiscales au Rwanda", ch: "卢旺达投资证书与税收优惠" } };
+  if (/relocat|living|school|housing|moving/.test(t)) return { href: "/relocation-services", label: { en: "Relocation to Kigali for executives and families", fr: "Installation à Kigali pour cadres et familles", ch: "高管及家庭迁居基加利" } };
+  if (/travel|gorilla|hotel|tour|safari|visit/.test(t)) return { href: "/executive-travel", label: { en: "Business travel and visit programmes in Rwanda", fr: "Voyages d'affaires et programmes de visite au Rwanda", ch: "卢旺达商务旅行与考察行程" } };
+  if (/business plan|feasibility|sustainable business/.test(t)) return { href: "/consulting", label: { en: "Business plans, feasibility studies and financial advice in Rwanda", fr: "Plans d'affaires, études de faisabilité et conseil financier au Rwanda", ch: "卢旺达商业计划、可行性研究与财务咨询" } };
+  return { href: "/business-registration", label: { en: "Company registration in Rwanda", fr: "Immatriculation de société au Rwanda", ch: "卢旺达公司注册" } };
 }

@@ -1,3 +1,5 @@
+import type { Txt } from "@/lib/txt";
+
 /**
  * The six market hubs. Each hub holds five articles written for that
  * audience, in that audience's language. URL = /{slug}/{article-slug}.
@@ -8,8 +10,9 @@ export type Market = {
   slug: MarketSlug;
   /** Name shown in English UI (nav, footer) */
   name: string;
-  /** Name in the market's own language */
-  localName: string;
+  /** Menu, footer and list labels. Country guides stay in the language of their readers, and the label says which. */
+  place: Txt;
+  label: Txt;
   /** Primary BCP-47 language of the hub page */
   lang: string;
   /** OpenGraph locale */
@@ -36,7 +39,8 @@ export const MARKETS: Market[] = [
   {
     slug: "guides",
     name: "Rwanda guides",
-    localName: "Rwanda",
+    place: { en: "Rwanda", fr: "Rwanda", ch: "卢旺达" },
+    label: { en: "Rwanda business guides", fr: "Guides pratiques sur le Rwanda", ch: "卢旺达商务指南" },
     lang: "en",
     ogLocale: "en_US",
     image: "/assets/images/rdb2.jpg",
@@ -60,7 +64,8 @@ export const MARKETS: Market[] = [
   {
     slug: "us",
     name: "United States",
-    localName: "United States",
+    place: { en: "United States", fr: "États-Unis", ch: "美国" },
+    label: { en: "Guides for US investors", fr: "Guides pour les États-Unis (en anglais)", ch: "美国投资者指南（英文）" },
     lang: "en-US",
     ogLocale: "en_US",
     image: "/assets/photos/kcc-aerial.jpg",
@@ -84,7 +89,8 @@ export const MARKETS: Market[] = [
   {
     slug: "uk",
     name: "United Kingdom",
-    localName: "United Kingdom",
+    place: { en: "United Kingdom", fr: "Royaume-Uni", ch: "英国" },
+    label: { en: "Guides for UK businesses", fr: "Guides pour le Royaume-Uni (en anglais)", ch: "英国企业指南（英文）" },
     lang: "en-GB",
     ogLocale: "en_GB",
     image: "/assets/images/kiga1.jpeg",
@@ -108,7 +114,8 @@ export const MARKETS: Market[] = [
   {
     slug: "france",
     name: "France",
-    localName: "France",
+    place: { en: "France", fr: "France", ch: "法国" },
+    label: { en: "Guides for France (in French)", fr: "Guides pour la France", ch: "法国投资者指南（法文）" },
     lang: "fr-FR",
     ogLocale: "fr_FR",
     image: "/assets/photos/car-free-zone.jpg",
@@ -132,7 +139,8 @@ export const MARKETS: Market[] = [
   {
     slug: "europe",
     name: "Europe",
-    localName: "Europe",
+    place: { en: "Europe", fr: "Europe", ch: "欧洲" },
+    label: { en: "Guides for Europe", fr: "Guides pour l'Europe (en anglais)", ch: "欧洲投资者指南（英文）" },
     lang: "en",
     ogLocale: "en_IE",
     image: "/assets/images/cert.jpg",
@@ -156,7 +164,8 @@ export const MARKETS: Market[] = [
   {
     slug: "deutschland",
     name: "Germany",
-    localName: "Deutschland",
+    place: { en: "Germany", fr: "Allemagne", ch: "德国" },
+    label: { en: "Guides for Germany (in German)", fr: "Guides pour l'Allemagne (en allemand)", ch: "德国投资者指南（德文）" },
     lang: "de-DE",
     ogLocale: "de_DE",
     image: "/assets/images/manu.jpg",
@@ -180,7 +189,8 @@ export const MARKETS: Market[] = [
   {
     slug: "belgique",
     name: "Belgium",
-    localName: "Belgique / België",
+    place: { en: "Belgium", fr: "Belgique", ch: "比利时" },
+    label: { en: "Guides for Belgium (French and Dutch)", fr: "Guides pour la Belgique (français et néerlandais)", ch: "比利时投资者指南（法文、荷兰文）" },
     lang: "fr-BE",
     ogLocale: "fr_BE",
     image: "/assets/images/rra1.jpg",

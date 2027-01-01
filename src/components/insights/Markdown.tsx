@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { frSpaces } from "@/lib/txt";
 
 /**
  * A deliberately small markdown renderer for the insight articles.
@@ -8,6 +9,8 @@ import type { ReactNode } from "react";
  */
 
 export function slugifyHeading(s: string) {
+  // Chinese headings keep their characters; the rule below would leave nothing
+  if (/[\u4e00-\u9fff]/.test(s)) return s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
   return s
     .toLowerCase()
     .normalize("NFD")
@@ -53,7 +56,7 @@ function inline(text: string, key = 0): ReactNode[] {
 }
 
 export default function Markdown({ source }: { source: string }) {
-  const lines = source.trim().split("\n");
+  const lines = frSpaces(source).trim().split("\n");
   const blocks: ReactNode[] = [];
   let i = 0;
   let k = 0;

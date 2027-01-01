@@ -1,4 +1,5 @@
 "use client";
+import { pick } from "@/lib/txt";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
@@ -14,7 +15,7 @@ function H2({ children }: { children: ReactNode }) {
 export default function ServicePage({ content: c, children }: { content: ServiceContent; children?: ReactNode }) {
   const { i18n } = useTranslation();
   const lang = i18n.language === "fr" ? "fr" : i18n.language === "ch" ? "ch" : "en";
-  const tr = (t: Txt) => (typeof t === "string" ? t : t[lang]);
+  const tr = (t: Txt) => pick(t, lang);
   const L = (e: string, f: string, z: string) => (lang === "fr" ? f : lang === "ch" ? z : e);
 
   return (
@@ -137,7 +138,7 @@ export default function ServicePage({ content: c, children }: { content: Service
               {c.gallery.items.map((g, i) => (
                 <li key={i}>
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-sand">
-                    <Image src={g.image} alt={g.alt} fill sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                    <Image src={g.image} alt={tr(g.alt)} fill sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                   </div>
                   <h3 className="mt-4 text-[1.05rem] font-semibold text-ink-900">{tr(g.title)}</h3>
                   <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-500">{tr(g.text)}</p>

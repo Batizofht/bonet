@@ -7,7 +7,7 @@ const RRA = { name: "RRA", url: "https://www.rra.gov.rw" };
 export const INVESTMENT: ServiceContent = {
   path: "/investment",
   image: "/assets/images/kiga1.jpeg",
-  imageAlt: "Kigali city centre at dusk",
+  imageAlt: { en: "Kigali city centre at dusk", fr: "Centre de Kigali au crépuscule", ch: "黄昏时分的基加利市中心" },
   crumb: { en: "Investment certificate", fr: "Certificat d'investissement", ch: "投资证书" },
   title: { en: "Investment certificate and tax incentives in Rwanda", fr: "Certificat d'investissement et incitations fiscales au Rwanda", ch: "卢旺达投资证书与税收优惠" },
   lead: {

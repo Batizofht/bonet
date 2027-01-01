@@ -7,7 +7,7 @@ const VISIT = { name: "Visit Rwanda", url: "https://visitrwanda.com" };
 export const EXECUTIVE_TRAVEL: ServiceContent = {
   path: "/executive-travel",
   image: "/assets/photos/kivu-hill.jpg",
-  imageAlt: "Lake Kivu seen from the hills in western Rwanda",
+  imageAlt: { en: "Lake Kivu seen from the hills in western Rwanda", fr: "Le lac Kivu vu des collines de l'ouest du Rwanda", ch: "从卢旺达西部山丘眺望基伍湖" },
   crumb: { en: "Business travel", fr: "Voyages d'affaires", ch: "商务出行" },
   title: { en: "Business travel and visit programmes in Rwanda", fr: "Voyages d'affaires et programmes de visite au Rwanda", ch: "卢旺达商务出行与考察行程" },
   lead: {
@@ -76,25 +76,25 @@ export const EXECUTIVE_TRAVEL: ServiceContent = {
     items: [
       {
         image: "/assets/photos/gorilla.jpg",
-        alt: "Mountain gorilla in Volcanoes National Park, Rwanda",
+        alt: { en: "Mountain gorilla in Volcanoes National Park, Rwanda", fr: "Gorille de montagne dans le parc national des Volcans, Rwanda", ch: "卢旺达火山国家公园的山地大猩猩" },
         title: { en: "Volcanoes National Park", fr: "Parc national des Volcans", ch: "火山国家公园" },
         text: { en: "Mountain gorilla trekking, about two and a half hours by road from Kigali.", fr: "Trekking des gorilles de montagne, à environ deux heures et demie de route de Kigali.", ch: "山地大猩猩徒步，距基加利约两个半小时车程。" },
       },
       {
         image: "/assets/photos/akagera.jpg",
-        alt: "Savannah landscape in Akagera National Park, Rwanda",
+        alt: { en: "Savannah landscape in Akagera National Park, Rwanda", fr: "Savane du parc national de l'Akagera, Rwanda", ch: "卢旺达阿卡盖拉国家公园的草原" },
         title: { en: "Akagera National Park", fr: "Parc national de l'Akagera", ch: "阿卡盖拉国家公园" },
         text: { en: "Savannah game drives and a boat trip on Lake Ihema. Possible as a day trip.", fr: "Safaris en savane et sortie en bateau sur le lac Ihema. Faisable dans la journée.", ch: "草原游猎和伊赫马湖游船，可当日往返。" },
       },
       {
         image: "/assets/photos/kivu.jpg",
-        alt: "Shore of Lake Kivu, Rwanda",
+        alt: { en: "Shore of Lake Kivu, Rwanda", fr: "Rive du lac Kivu, Rwanda", ch: "卢旺达基伍湖畔" },
         title: { en: "Lake Kivu", fr: "Lac Kivu", ch: "基伍湖" },
         text: { en: "Lakeside hotels in Rubavu and Karongi for a weekend or a team retreat.", fr: "Hôtels au bord du lac à Rubavu et Karongi pour un week-end ou un séminaire.", ch: "鲁巴武和卡隆吉的湖畔酒店，适合周末休憩或团队活动。" },
       },
       {
         image: "/assets/photos/nyungwe.jpg",
-        alt: "Rainforest canopy in Nyungwe National Park, Rwanda",
+        alt: { en: "Rainforest canopy in Nyungwe National Park, Rwanda", fr: "Canopée du parc national de Nyungwe, Rwanda", ch: "卢旺达纽恩威国家公园的雨林树冠" },
         title: { en: "Nyungwe National Park", fr: "Parc national de Nyungwe", ch: "纽恩威国家公园" },
         text: { en: "Rainforest, the canopy walkway and chimpanzee tracking in the south-west.", fr: "Forêt tropicale, passerelle de canopée et pistage des chimpanzés dans le sud-ouest.", ch: "西南部的热带雨林、树冠步道和黑猩猩追踪。" },
       },

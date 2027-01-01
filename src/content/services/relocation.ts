@@ -7,7 +7,7 @@ const DGIE = { name: "DGIE", url: "https://migration.gov.rw" };
 export const RELOCATION: ServiceContent = {
   path: "/relocation-services",
   image: "/assets/photos/kigali-golf.jpg",
-  imageAlt: "Residential hills around Kigali Golf Club in Nyarutarama",
+  imageAlt: { en: "Residential hills around Kigali Golf Club in Nyarutarama", fr: "Collines résidentielles autour du Kigali Golf Club, à Nyarutarama", ch: "尼亚鲁塔拉马基加利高尔夫俱乐部周边的住宅山丘" },
   crumb: { en: "Relocation", fr: "Relocalisation", ch: "搬迁安置" },
   title: { en: "Relocation to Kigali for executives and families", fr: "S'installer à Kigali : cadres et familles", ch: "高管及家属迁居基加利" },
   lead: {
@@ -81,25 +81,25 @@ export const RELOCATION: ServiceContent = {
     items: [
       {
         image: "/assets/photos/kigali-golf.jpg",
-        alt: "Kigali Golf Club and the houses of Nyarutarama",
+        alt: { en: "Kigali Golf Club and the houses of Nyarutarama", fr: "Le Kigali Golf Club et les maisons de Nyarutarama", ch: "基加利高尔夫俱乐部与尼亚鲁塔拉马住宅" },
         title: "Nyarutarama",
         text: { en: "Large houses with gardens around the golf course. Quiet and green.", fr: "Grandes maisons avec jardin autour du golf. Calme et verdoyant.", ch: "高尔夫球场周边的带花园大宅，环境安静、绿意盎然。" },
       },
       {
         image: "/assets/photos/kacyiru.jpg",
-        alt: "Kacyiru district in Kigali",
+        alt: { en: "Kacyiru district in Kigali", fr: "Le quartier de Kacyiru à Kigali", ch: "基加利卡奇鲁区" },
         title: "Kacyiru",
         text: { en: "Close to ministries, RDB and many company offices. Apartments and houses.", fr: "Proche des ministères, du RDB et de nombreux bureaux. Appartements et maisons.", ch: "邻近政府部门、RDB和众多公司办公室，公寓与独栋住宅兼有。" },
       },
       {
         image: "/assets/photos/kcc-aerial.jpg",
-        alt: "Kigali Convention Centre seen from above, Kimihurura",
+        alt: { en: "Kigali Convention Centre seen from above, Kimihurura", fr: "Le Kigali Convention Centre vu du ciel, Kimihurura", ch: "俯瞰基米胡鲁拉的基加利会议中心" },
         title: "Kimihurura",
         text: { en: "Restaurants, cafés and the Convention Centre within a short drive. Popular with newcomers.", fr: "Restaurants, cafés et Convention Centre à quelques minutes. Apprécié des nouveaux arrivants.", ch: "餐厅、咖啡馆和会议中心近在咫尺，深受新到人士欢迎。" },
       },
       {
         image: "/assets/photos/car-free-zone.jpg",
-        alt: "Car-free zone in Kigali city centre",
+        alt: { en: "Car-free zone in Kigali city centre", fr: "Zone piétonne du centre de Kigali", ch: "基加利市中心步行区" },
         title: "Kiyovu",
         text: { en: "Older, leafy streets next to the city centre, near banks and head offices.", fr: "Rues anciennes et arborées à côté du centre-ville, près des banques et des sièges.", ch: "紧邻市中心的绿荫老街区，靠近银行和企业总部。" },
       },

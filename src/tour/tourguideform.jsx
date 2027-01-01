@@ -90,11 +90,11 @@ const TourGuideForm = ({ onTourSubmit }) => {
   const handleSubmit = async (ev) => {
     ev.preventDefault();
     if (!validate()) {
-      modernToast.error("📝 Please fill in all required fields correctly.");
+      modernToast.error(L("Please fill in all required fields correctly.", "Veuillez remplir correctement tous les champs obligatoires.", "请正确填写所有必填项。"));
       return;
     }
     if (!values.travelDates || values.travelDates.length !== 2 || !values.travelDates[0] || !values.travelDates[1]) {
-      modernToast.error("Please select both start and end dates for your trip.");
+      modernToast.error(L("Please select both start and end dates for your trip.", "Veuillez choisir les dates de début et de fin de votre voyage.", "请选择行程的开始和结束日期。"));
       return;
     }
     try {
@@ -123,7 +123,7 @@ const TourGuideForm = ({ onTourSubmit }) => {
         payload
       );
 
-      modernToast.success("Tour guide request sent. We will reply within one working day.");
+      modernToast.success(L("Tour guide request sent. We will reply within one working day.", "Demande de guide envoyée. Nous répondrons sous un jour ouvré.", "导游需求已提交，我们将在一个工作日内回复。"));
       setValues({
         fullName: "",
         email: "",
@@ -152,19 +152,19 @@ const TourGuideForm = ({ onTourSubmit }) => {
       }
     } catch (error) {
       console.error(error);
-      modernToast.error("Your request could not be sent. Please try again.");
+      modernToast.error(L("Your request could not be sent. Please try again.", "Votre demande n'a pas pu être envoyée. Veuillez réessayer.", "您的需求未能提交，请重试。"));
     } finally {
       setIsLoading(false);
     }
   };
 
   const languageOptions = [
-    { value: "english", label: "English" },
-    { value: "french", label: "French" },
-    { value: "kinyarwanda", label: "Kinyarwanda" },
-    { value: "swahili", label: "Swahili" },
-    { value: "spanish", label: "Spanish" },
-    { value: "german", label: "German" },
+    { value: "english", label: L("English", "Anglais", "英语") },
+    { value: "french", label: L("French", "Français", "法语") },
+    { value: "kinyarwanda", label: L("Kinyarwanda", "Kinyarwanda", "卢旺达语") },
+    { value: "swahili", label: L("Swahili", "Swahili", "斯瓦希里语") },
+    { value: "spanish", label: L("Spanish", "Espagnol", "西班牙语") },
+    { value: "german", label: L("German", "Allemand", "德语") },
   ];
   const tourTypeOptions = [
     { value: "cultural", label: L("Cultural & Historical","Culture et histoire","文化与历史") },

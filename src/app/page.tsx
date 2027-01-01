@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import HomePageClient, { type HomeBlog } from "./pageClient";
 import { HOME_FAQS } from "@/content/home-faq";
-import { getBlogs, blogDescription } from "@/lib/blog";
+import { getBlogs, blogSlug, blogTxt, blogDateTxt } from "@/lib/blog";
 import { JsonLd } from "@/components/ui/kit";
 
 const TITLE = "Company Registration and Investor Services in Rwanda | Bonet Elite";
@@ -34,9 +34,11 @@ export default async function HomePage() {
   // Latest posts, fetched on the server so the list is in the page source
   const blogs: HomeBlog[] = (await getBlogs()).slice(0, 3).map((b) => ({
     image: b.image || "",
-    title: b.title,
+    slug: blogSlug(b),
+    title: blogTxt(b, "title"),
     created_at: b.created_at,
-    summary: blogDescription(b),
+    date: blogDateTxt(b.created_at),
+    summary: blogTxt(b, "description"),
   }));
 
   return (

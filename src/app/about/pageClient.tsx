@@ -5,6 +5,7 @@ import Team from "../../aboutUs/Team";
 import HowWeWork from "@/components/HowWeWork";
 import { PageHero, CtaBand, ButtonLink, WhatsAppButton } from "@/components/ui/kit";
 import { COMPANY, AGENCIES } from "@/lib/company";
+import { Tx } from "@/components/T";
 
 export default function AboutPageClient() {
   const { i18n } = useTranslation();
@@ -30,7 +31,7 @@ export default function AboutPageClient() {
     <>
       <PageHero
         image="/assets/photos/kigali-skyline.jpg"
-        imageAlt="Kigali at dusk"
+        imageAlt={L("Kigali at dusk", "Kigali au crépuscule", "黄昏时分的基加利")}
         title={L("About Bonet Elite Services", "À propos de Bonet Elite Services", "关于Bonet Elite Services")}
         lead={L(
           "A firm in Kigali, founded in 2019, that sets up and runs the Rwandan side of foreign companies.",
@@ -77,7 +78,7 @@ export default function AboutPageClient() {
           </div>
           <div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-sand">
-              <Image src="/assets/images/cert.jpg" alt="Kigali Convention Centre seen from above" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+              <Image src="/assets/images/cert.jpg" alt={L("Kigali Convention Centre seen from above", "Le Kigali Convention Centre vu du ciel", "俯瞰基加利会议中心")} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
             </div>
             <h2 className="mt-10 font-display text-[1.05rem] font-semibold text-ink-900">{L("Agencies we file with on your behalf", "Administrations auprès desquelles nous déposons pour vous", "我们代您办理手续的机构")}</h2>
             <ul className="mt-4 border-t border-line">
@@ -86,7 +87,7 @@ export default function AboutPageClient() {
                   <a href={a.url} target="_blank" rel="noopener noreferrer" className="font-medium text-ink-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-700">
                     {a.name} ({a.short})
                   </a>
-                  <span className="mt-0.5 block text-ink-500">{a.role}</span>
+                  <span className="mt-0.5 block text-ink-500"><Tx t={a.role} /></span>
                 </li>
               ))}
             </ul>

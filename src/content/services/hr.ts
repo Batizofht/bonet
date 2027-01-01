@@ -7,7 +7,7 @@ const RRA = { name: "RRA", url: "https://www.rra.gov.rw/en/tax-calculator/paye-c
 export const HR: ServiceContent = {
   path: "/hr-recruitment",
   image: "/assets/photos/kigali-cbd-2.jpg",
-  imageAlt: "Office towers in central Kigali",
+  imageAlt: { en: "Office towers in central Kigali", fr: "Immeubles de bureaux dans le centre de Kigali", ch: "基加利市中心的办公楼" },
   crumb: { en: "HR and recruitment", fr: "RH et recrutement", ch: "人力资源与招聘" },
   title: { en: "Recruitment, contracts and HR support in Rwanda", fr: "Recrutement, contrats et appui RH au Rwanda", ch: "卢旺达招聘、劳动合同与人力资源支持" },
   lead: {

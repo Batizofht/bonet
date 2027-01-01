@@ -6,7 +6,7 @@ const RRA = { name: "RRA", url: "https://www.rra.gov.rw" };
 export const CONSULTING: ServiceContent = {
   path: "/consulting",
   image: "/assets/photos/kigali-cbd.jpg",
-  imageAlt: "Office buildings in central Kigali",
+  imageAlt: { en: "Office buildings in central Kigali", fr: "Immeubles de bureaux dans le centre de Kigali", ch: "基加利市中心的办公楼" },
   crumb: { en: "Business consulting", fr: "Conseil aux entreprises", ch: "企业咨询" },
   title: { en: "Business plans, feasibility studies and financial advice in Rwanda", fr: "Plans d'affaires, études de faisabilité et conseil financier au Rwanda", ch: "卢旺达商业计划、可行性研究与财务咨询" },
   lead: {

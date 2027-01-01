@@ -6,7 +6,8 @@ import { ToastProvider, ToastBridge } from "@/components/ui/toast";
 import PageLoader from "@/components/PageLoader";
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import i18n from "../../i18n";
+import i18n, { startVisitorLang } from "../../i18n";
+import T from "@/components/T";
 
 // SSR-safe: never runs useLayoutEffect during prerender (no React warning)
 const useIsomorphicLayoutEffect =
@@ -216,6 +217,8 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   // initImmediate:false, so this never shows for the default language.)
   const [ready, setReady] = useState(i18nReady);
 
+  useEffect(startVisitorLang, []);
+
   useEffect(() => {
     if (i18nReady()) {
       setReady(true);
@@ -263,7 +266,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100000] focus:rounded-lg focus:bg-gold-500 focus:px-4 focus:py-2 focus:text-ink-950"
           >
-            Skip to content
+            <T en="Skip to content" fr="Aller au contenu" ch="跳至正文" />
           </a>
           <Navbar />
           <ChatBot />

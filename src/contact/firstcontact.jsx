@@ -9,7 +9,7 @@ const FirstContact = () => {
 
   return (
     <section className="relative isolate overflow-hidden bg-ink-950 text-white">
-      <Image src="/assets/images/kiga1.jpeg" alt="Kigali skyline at dusk" fill priority sizes="100vw" className="-z-20 object-cover" />
+      <Image src="/assets/images/kiga1.jpeg" alt={L("Kigali skyline at dusk", "Kigali au crépuscule", "黄昏时分的基加利天际线")} fill priority sizes="100vw" className="-z-20 object-cover" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950/95 via-ink-950/80 to-ink-950/40" />
       <div className="container-x pb-36 pt-16 md:pb-44 md:pt-24">
         <Breadcrumbs light items={[{ name: L("Home", "Accueil", "首页"), href: "/" }, { name: L("Contact", "Contact", "联系我们") }]} />

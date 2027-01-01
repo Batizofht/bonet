@@ -11,7 +11,7 @@ const D = "2026-12-31";
 const REGISTRATION = { href: "/business-registration", label: "Company registration in Rwanda" };
 const INVESTMENT = { href: "/investment", label: "Investment certificate and tax incentives" };
 const HR = { href: "/hr-recruitment", label: "HR and recruitment in Rwanda" };
-// The two new service pages are linked only once their text is approved
+// A service page that is held back (lib/review.ts) is not linked
 const PERMITS = isPendingReview("/work-permits-rwanda") ? HR : { href: "/work-permits-rwanda", label: "Work permits in Rwanda" };
 const PAYROLL = isPendingReview("/employer-of-record-rwanda") ? HR : { href: "/employer-of-record-rwanda", label: "Employer of record and payroll" };
 

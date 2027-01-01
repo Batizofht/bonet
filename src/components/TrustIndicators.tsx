@@ -2,18 +2,12 @@
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight } from "lucide-react";
 import { AGENCIES } from "@/lib/company";
+import { Tx } from "@/components/T";
 
 /** The government bodies Bonet files with on clients' behalf */
 const TrustIndicators = () => {
   const { i18n } = useTranslation();
   const L = (en: string, fr: string, ch: string) => (i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en);
-
-  const roles: Record<string, string> = {
-    RDB: L("Company registration and investment certificates", "Immatriculation des sociétés et certificats d'investissement", "公司注册与投资证书"),
-    RRA: L("TIN, VAT registration and tax declarations", "NIF, enregistrement à la TVA et déclarations fiscales", "税号、增值税登记与纳税申报"),
-    RSSB: L("Employer registration and monthly contributions", "Immatriculation de l'employeur et cotisations mensuelles", "雇主登记与每月缴费"),
-    DGIE: L("Work and residence permits", "Permis de travail et de séjour", "工作与居留许可"),
-  };
 
   return (
     <section className="border-t border-line bg-white py-14 md:py-20">
@@ -40,7 +34,7 @@ const TrustIndicators = () => {
                     <ArrowUpRight className="h-4 w-4 text-ink-300 transition-colors group-hover:text-gold-600" />
                   </span>
                   <span className="mt-0.5 block text-[14.5px] text-ink-700">{a.name}</span>
-                  <span className="mt-1 block text-[13.5px] text-ink-500">{roles[a.short]}</span>
+                  <span className="mt-1 block text-[13.5px] text-ink-500"><Tx t={a.role} /></span>
                 </a>
               </li>
             ))}

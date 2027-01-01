@@ -11,7 +11,7 @@ export default function GalleryClient() {
     <>
       <PageHero
         image="/assets/photos/nyungwe.jpg"
-        imageAlt="Canopy walkway in Nyungwe National Park, Rwanda"
+        imageAlt={L("Canopy walkway in Nyungwe National Park, Rwanda", "Passerelle dans la canopée du parc national de Nyungwe, Rwanda", "卢旺达纽恩威国家公园的树冠步道")}
         title={L("Rwanda in photographs", "Le Rwanda en images", "图说卢旺达")}
         lead={L(
           "Kigali, the national parks and Lake Kivu: places our clients visit on a business trip.",

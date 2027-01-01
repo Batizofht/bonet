@@ -1,12 +1,15 @@
-import React from "react";
+"use client";
+import { pick } from "@/lib/txt";
+import { useLang } from "@/components/T";
 
 // Branded activity indicator — used for route Suspense fallbacks.
 export default function PageLoader({ compact = false, label }: { compact?: boolean; label?: string }) {
+  const lang = useLang();
   return (
     <div
       className={"flex flex-col items-center justify-center gap-5 bg-ivory " + (compact ? "min-h-[320px]" : "min-h-[70vh]")}
       role="status"
-      aria-label="Loading"
+      aria-label={pick({ en: "Loading", fr: "Chargement", ch: "加载中" }, lang)}
     >
       <div className="relative h-14 w-14">
         <div className="absolute inset-0 rounded-full border-[2px] border-line" />

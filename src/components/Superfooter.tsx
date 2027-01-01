@@ -6,6 +6,7 @@ import { MARKETS } from "@/content/insights/markets";
 import { COMPANY } from "@/lib/company";
 import { isPendingReview } from "@/lib/review";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { Tx } from "@/components/T";
 
 const socials = [
   { Icon: Facebook, label: "Facebook", url: "https://www.facebook.com/profile.php?id=61579396603309&mibextid=ZbWKwL" },
@@ -88,7 +89,7 @@ export default function SuperFooter() {
           <ColTitle>{L("Guides", "Guides", "指南")}</ColTitle>
           <ul className="space-y-2.5">
             {MARKETS.map((m) => (
-              <li key={m.slug}><Link href={`/${m.slug}`} className="transition-colors hover:text-white">{m.hub.eyebrow}</Link></li>
+              <li key={m.slug}><Link href={`/${m.slug}`} className="transition-colors hover:text-white"><Tx t={m.label} /></Link></li>
             ))}
           </ul>
         </div>
@@ -111,7 +112,7 @@ export default function SuperFooter() {
             </li>
             <li className="grid grid-cols-[20px_1fr] gap-2.5">
               <MapPin className="mt-1 h-4 w-4 text-gold-500" />
-              <span>{COMPANY.address.street}<br />{COMPANY.address.city}, {COMPANY.address.country}</span>
+              <span>{COMPANY.address.street}<br />{L(`${COMPANY.address.city}, ${COMPANY.address.country}`, "Kigali, Rwanda", "卢旺达基加利")}</span>
             </li>
             <li className="grid grid-cols-[20px_1fr] gap-2.5">
               <Clock className="mt-1 h-4 w-4 text-gold-500" />

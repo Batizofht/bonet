@@ -2,6 +2,15 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { ChevronDown, Check, Calendar as CalendarIcon, Clock } from "lucide-react";
 import { cn } from "./cn";
+import { useLang } from "@/components/T";
+
+/** Words the form controls supply themselves, when the form gives none */
+const WORDS = {
+  en: { locale: "en-GB", select: "Select...", search: "Search...", none: "No options", prev: "Previous month", next: "Next month", date: "Select date", time: "Select time", checkIn: "Check-in", checkOut: "Check-out", pickIn: "Select check-in", pickOut: "Select check-out", done: "Done", clear: "Clear dates", days: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] },
+  fr: { locale: "fr-FR", select: "Sélectionner...", search: "Rechercher...", none: "Aucune option", prev: "Mois précédent", next: "Mois suivant", date: "Choisir une date", time: "Choisir une heure", checkIn: "Arrivée", checkOut: "Départ", pickIn: "Choisissez la date d'arrivée", pickOut: "Choisissez la date de départ", done: "Terminé", clear: "Effacer les dates", days: ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"] },
+  ch: { locale: "zh-CN", select: "请选择", search: "搜索", none: "无可选项", prev: "上个月", next: "下个月", date: "选择日期", time: "选择时间", checkIn: "入住", checkOut: "退房", pickIn: "请选择入住日期", pickOut: "请选择退房日期", done: "已完成", clear: "清除日期", days: ["一", "二", "三", "四", "五", "六", "日"] },
+};
+const useWords = () => WORDS[useLang()];
 
 /* ---------- shared ---------- */
 export const inputBase =
@@ -123,6 +132,7 @@ export function Select({
   multiple?: boolean;
   disabled?: boolean;
 }) {
+  const w = useWords();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const ref = useRef<HTMLDivElement>(null);
@@ -157,7 +167,7 @@ export function Select({
           open && "border-[#C9A84C] ring-2 ring-[#C9A84C]/20"
         )}
       >
-        <span className="truncate">{label || placeholder || "Select..."}</span>
+        <span className="truncate">{label || placeholder || w.select}</span>
         <ChevronDown className={cn("w-4 h-4 shrink-0 text-gray-400 transition-transform", open && "rotate-180")} />
       </button>
       {open && (
@@ -168,7 +178,7 @@ export function Select({
                 autoFocus
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Search..."
+                placeholder={w.search}
                 className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#C9A84C]"
               />
             </div>
@@ -202,7 +212,7 @@ export function Select({
                 </li>
               );
             })}
-            {!filtered.length && <li className="px-3 py-4 text-sm text-gray-400 text-center">No options</li>}
+            {!filtered.length && <li className="px-3 py-4 text-sm text-gray-400 text-center">{w.none}</li>}
           </ul>
         </div>
       )}
@@ -245,6 +255,7 @@ function CalendarGrid({
   onPick: (iso: string) => void;
   minDate?: string;
 }) {
+  const w = useWords();
   const year = cursor.getFullYear();
   const month = cursor.getMonth();
   const first = new Date(year, month, 1);
@@ -263,14 +274,14 @@ function CalendarGrid({
   return (
     <div className="p-3 w-[300px]">
       <div className="flex items-center justify-between mb-2">
-        <button type="button" className="rounded-lg px-2.5 py-1.5 text-sm hover:bg-gray-100" onClick={() => setCursor(new Date(year, month - 1, 1))} aria-label="Prev month">‹</button>
+        <button type="button" className="rounded-lg px-2.5 py-1.5 text-sm hover:bg-gray-100" onClick={() => setCursor(new Date(year, month - 1, 1))} aria-label={w.prev}>‹</button>
         <p className="text-sm font-bold text-gray-900">
-          {cursor.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
+          {cursor.toLocaleDateString(w.locale, { month: "long", year: "numeric" })}
         </p>
-        <button type="button" className="rounded-lg px-2.5 py-1.5 text-sm hover:bg-gray-100" onClick={() => setCursor(new Date(year, month + 1, 1))} aria-label="Next month">›</button>
+        <button type="button" className="rounded-lg px-2.5 py-1.5 text-sm hover:bg-gray-100" onClick={() => setCursor(new Date(year, month + 1, 1))} aria-label={w.next}>›</button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-gray-400 mb-1">
-        {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => <span key={d} className="py-1">{d}</span>)}
+        {w.days.map((d) => <span key={d} className="py-1">{d}</span>)}
       </div>
       <div className="grid grid-cols-7 gap-1">
         {cells.map((d, i) => {
@@ -318,6 +329,7 @@ export function DatePicker({
   error?: string;
   minDate?: string;
 }) {
+  const w = useWords();
   const [open, setOpen] = useState(false);
   const [cursor, setCursor] = useState(() => parseISO(value) ?? new Date());
   const ref = useRef<HTMLDivElement>(null);
@@ -332,7 +344,7 @@ export function DatePicker({
         className={cn(inputBase, "flex items-center gap-3 text-left", !value && "text-gray-400", error && "border-red-400", open && "border-[#C9A84C] ring-2 ring-[#C9A84C]/20")}
       >
         <CalendarIcon className="w-4 h-4 text-gray-400 shrink-0" />
-        <span className={value ? "text-gray-900" : ""}>{value ? formatISODate(value) : placeholder || "Select date"}</span>
+        <span className={value ? "text-gray-900" : ""}>{value ? formatISODate(value, w.locale) : placeholder || w.date}</span>
       </button>
       {open && (
         <div className="absolute z-40 mt-2 rounded-xl border border-gray-200 bg-white shadow-xl shadow-gray-900/10 overflow-hidden">
@@ -357,6 +369,7 @@ export function DateRangePicker({
   startPlaceholder?: string;
   endPlaceholder?: string;
 }) {
+  const w = useWords();
   const [open, setOpen] = useState(false);
   const [cursor, setCursor] = useState(() => parseISO(value?.[0]) ?? new Date());
   const [start, end] = value ?? [undefined, undefined];
@@ -373,7 +386,7 @@ export function DateRangePicker({
     }
   };
 
-  const label = start && end ? `${formatISODate(start)} → ${formatISODate(end)}` : start ? `${formatISODate(start)} → …` : null;
+  const label = start && end ? `${formatISODate(start, w.locale)} → ${formatISODate(end, w.locale)}` : start ? `${formatISODate(start, w.locale)} → …` : null;
 
   return (
     <div ref={ref} className="relative">
@@ -383,7 +396,7 @@ export function DateRangePicker({
         className={cn(inputBase, "flex items-center gap-3 text-left", !label && "text-gray-400", error && "border-red-400", open && "border-[#C9A84C] ring-2 ring-[#C9A84C]/20")}
       >
         <CalendarIcon className="w-4 h-4 text-gray-400 shrink-0" />
-        <span className={label ? "text-gray-900" : ""}>{label || `${startPlaceholder || "Check-in"}  →  ${endPlaceholder || "Check-out"}`}</span>
+        <span className={label ? "text-gray-900" : ""}>{label || `${startPlaceholder || w.checkIn}  →  ${endPlaceholder || w.checkOut}`}</span>
         {(start || end) && (
           <span
             role="button"
@@ -391,7 +404,7 @@ export function DateRangePicker({
             onClick={(e) => { e.stopPropagation(); onChange([undefined, undefined]); }}
             onKeyDown={(e) => { if (e.key === "Enter") onChange([undefined, undefined]); }}
             className="ml-auto text-gray-400 hover:text-gray-600 text-lg leading-none px-1"
-            aria-label="Clear dates"
+            aria-label={w.clear}
           >
             ×
           </span>
@@ -400,7 +413,7 @@ export function DateRangePicker({
       {open && (
         <div className="absolute z-40 mt-2 rounded-xl border border-gray-200 bg-white shadow-xl shadow-gray-900/10 overflow-hidden">
           <CalendarGrid cursor={cursor} setCursor={setCursor} start={start} end={end} minDate={toISO(new Date())} onPick={pick} />
-          <p className="px-3 pb-3 text-xs text-gray-400">{!start ? "Select check-in" : !end ? "Select check-out" : "Done"}</p>
+          <p className="px-3 pb-3 text-xs text-gray-400">{!start ? w.pickIn : !end ? w.pickOut : w.done}</p>
         </div>
       )}
     </div>
@@ -425,6 +438,7 @@ export function TimePicker({
   placeholder?: string;
   error?: string;
 }) {
+  const w = useWords();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useClickOutside(ref, () => setOpen(false));
@@ -436,7 +450,7 @@ export function TimePicker({
         className={cn(inputBase, "flex items-center gap-3 text-left", !value && "text-gray-400", error && "border-red-400", open && "border-[#C9A84C] ring-2 ring-[#C9A84C]/20")}
       >
         <Clock className="w-4 h-4 text-gray-400 shrink-0" />
-        <span className={value ? "text-gray-900" : ""}>{value || placeholder || "Select time"}</span>
+        <span className={value ? "text-gray-900" : ""}>{value || placeholder || w.time}</span>
       </button>
       {open && (
         <ul className="absolute z-40 mt-2 w-full max-h-60 overflow-auto rounded-xl border border-gray-200 bg-white p-1.5 shadow-xl shadow-gray-900/10">

@@ -1,6 +1,7 @@
 "use client";
 import React, { createContext, useCallback, useContext, useState } from "react";
 import { CheckCircle2, XCircle, AlertTriangle, Info, X } from "lucide-react";
+import { useLang } from "@/components/T";
 
 type Kind = "success" | "error" | "warning" | "info";
 type Toast = { id: number; kind: Kind; message: string };
@@ -10,6 +11,7 @@ const Ctx = createContext<{ push: (kind: Kind, message: string) => void }>({ pus
 let id = 0;
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
+  const lang = useLang();
   const [toasts, setToasts] = useState<Toast[]>([]);
   const push = useCallback((kind: Kind, message: string) => {
     const t = { id: ++id, kind, message };
@@ -36,7 +38,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           >
             {t.kind === "success" ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : t.kind === "error" ? <XCircle className="w-5 h-5 shrink-0" /> : t.kind === "warning" ? <AlertTriangle className="w-5 h-5 shrink-0" /> : <Info className="w-5 h-5 shrink-0" />}
             <span className="flex-1">{t.message}</span>
-            <button onClick={() => setToasts((p) => p.filter((x) => x.id !== t.id))} aria-label="Dismiss" className="opacity-80 hover:opacity-100">
+            <button onClick={() => setToasts((p) => p.filter((x) => x.id !== t.id))} aria-label={{ en: "Dismiss", fr: "Fermer", ch: "关闭" }[lang]} className="opacity-80 hover:opacity-100">
               <X className="w-4 h-4" />
             </button>
           </div>

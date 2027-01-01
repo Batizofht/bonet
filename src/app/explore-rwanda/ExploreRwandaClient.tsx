@@ -80,7 +80,7 @@ export default function ExploreRwandaClient() {
     <>
       <PageHero
         image="/assets/images/kiga1.jpeg"
-        imageAlt="Kigali skyline with the Kigali Convention Centre at dusk"
+        imageAlt={L("Kigali skyline with the Kigali Convention Centre at dusk", "Kigali et le Kigali Convention Centre au crépuscule", "黄昏时分的基加利天际线与会议中心")}
         title={L("Rwanda for investors: the facts", "Le Rwanda pour les investisseurs : les faits", "投资卢旺达：基本事实")}
         lead={L(
           "The country, its markets and the rules that apply to a foreign company, with the official source for each figure.",
@@ -159,7 +159,7 @@ export default function ExploreRwandaClient() {
               <li key={p.src}>
                 <figure>
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-sand">
-                    <Image src={p.src} alt={p.en} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
+                    <Image src={p.src} alt={p[lang]} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
                   </div>
                   <figcaption className="mt-2 text-[14px] text-ink-600">{p[lang]}</figcaption>
                 </figure>

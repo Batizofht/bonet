@@ -1,4 +1,5 @@
 "use client";
+import { pick } from "@/lib/txt";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -11,14 +12,14 @@ import type { Txt } from "@/content/services/types";
 export default function ServicesClient() {
   const { i18n } = useTranslation();
   const lang = i18n.language === "fr" ? "fr" : i18n.language === "ch" ? "ch" : "en";
-  const tr = (t: Txt) => (typeof t === "string" ? t : t[lang]);
+  const tr = (t: Txt) => pick(t, lang);
   const L = (e: string, f: string, z: string) => (lang === "fr" ? f : lang === "ch" ? z : e);
 
   return (
     <>
       <PageHero
         image="/assets/photos/kigali-skyline.jpg"
-        imageAlt="Kigali at dusk"
+        imageAlt={L("Kigali at dusk", "Kigali au crépuscule", "黄昏时分的基加利")}
         title={L("Services for foreign investors in Rwanda", "Services pour les investisseurs étrangers au Rwanda", "面向外国投资者的卢旺达服务")}
         lead={L(
           "Company registration, investment certificates, staff, payroll, relocation and business travel, handled by one team in Kigali.",

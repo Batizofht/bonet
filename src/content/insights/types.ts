@@ -1,4 +1,19 @@
-import type { MarketSlug } from "./markets";
+import type { Market, MarketSlug } from "./markets";
+
+/** An article's text in another site language. Links, dates and images come from the article itself. */
+export type ArticleText = {
+  title: string;
+  description: string;
+  category: string;
+  imageAlt: string;
+  /** Label of the related service page */
+  service: string;
+  body: string;
+  faqs: { q: string; a: string }[];
+};
+
+/** A hub page's text in another site language */
+export type HubText = Omit<Market["hub"], "metaTitle" | "description" | "keywords">;
 
 export type Article = {
   market: MarketSlug;
@@ -26,4 +41,6 @@ export type Article = {
   faqs: { q: string; a: string }[];
   /** Service page most relevant to the article */
   service: { href: string; label: string };
+  /** Only the general Rwanda guides have this. Country guides stay in their readers' language. */
+  tr?: { fr: ArticleText; ch: ArticleText };
 };
