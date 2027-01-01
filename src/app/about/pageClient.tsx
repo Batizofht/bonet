@@ -15,6 +15,7 @@ export default function AboutPageClient() {
   const facts = [
     { label: L("Founded", "Fondée en", "成立时间"), value: String(COMPANY.foundedYear) },
     { label: L("Legal name", "Raison sociale", "公司名称"), value: COMPANY.legalName },
+    { label: L("Company code and TIN", "Code société et NIF", "公司代码及税号"), value: COMPANY.registrationNumber },
     { label: L("Office", "Bureau", "办公地址"), value: `${COMPANY.address.street}, ${COMPANY.address.city}` },
     { label: L("Languages", "Langues", "工作语言"), value: L("English, French, Chinese", "Anglais, français, chinois", "英语、法语、中文") },
     {

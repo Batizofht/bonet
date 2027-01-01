@@ -44,8 +44,6 @@ export default function SuperFooter() {
     { href: "/contact", label: L("Contact", "Contact", "联系我们") },
   ];
 
-  const hasIds = Boolean(COMPANY.registrationNumber || COMPANY.tin);
-
   return (
     <footer className="bg-ink-950 text-[14.5px] text-white/65" role="contentinfo">
       <div className="container-x grid gap-12 pb-12 pt-16 md:grid-cols-2 md:pt-20 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1.25fr] lg:gap-10">
@@ -129,12 +127,9 @@ export default function SuperFooter() {
         <div className="container-x flex flex-col gap-3 py-6 text-[13px] text-white/45 md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {COMPANY.legalName}
-            {hasIds && (
-              <>
-                {COMPANY.registrationNumber && <> · {L("Company code", "Code société", "公司代码")} {COMPANY.registrationNumber}</>}
-                {COMPANY.tin && <> · TIN {COMPANY.tin}</>}
-              </>
-            )}
+            <span className="mt-1 block">
+              {L("Company code and TIN", "Code société et NIF", "公司代码及税号")} {COMPANY.registrationNumber}
+            </span>
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><Link href="/photo-credits" className="hover:text-white">{L("Photo credits", "Crédits photo", "图片来源")}</Link></li>
