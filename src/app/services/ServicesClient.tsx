@@ -3,15 +3,15 @@ import { pick } from "@/lib/txt";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import { PageHero, ButtonLink, WhatsAppButton, CtaBand } from "@/components/ui/kit";
 import HowWeWork from "@/components/HowWeWork";
-import { SERVICES } from "@/content/services";
-import type { Txt } from "@/content/services/types";
+import { useLang } from "@/components/T";
+import type { ServiceContent, Txt } from "@/content/services/types";
 
-export default function ServicesClient() {
-  const { i18n } = useTranslation();
-  const lang = i18n.language === "fr" ? "fr" : i18n.language === "ch" ? "ch" : "en";
+export type ServiceSummary = Pick<ServiceContent, "path" | "image" | "title" | "lead">;
+
+export default function ServicesClient({ services }: { services: ServiceSummary[] }) {
+  const lang = useLang();
   const tr = (t: Txt) => pick(t, lang);
   const L = (e: string, f: string, z: string) => (lang === "fr" ? f : lang === "ch" ? z : e);
 
@@ -38,7 +38,7 @@ export default function ServicesClient() {
       <section className="bg-white py-14 md:py-20">
         <div className="container-x">
           <ul className="border-t border-line">
-            {SERVICES.map((s) => (
+            {services.map((s) => (
               <li key={s.path} className="border-b border-line">
                 <Link href={s.path} className="group grid items-center gap-5 py-6 sm:grid-cols-[180px_1fr_auto] sm:gap-8 md:py-7">
                   <div className="relative hidden aspect-[3/2] overflow-hidden rounded-[8px] bg-sand sm:block">

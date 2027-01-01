@@ -35,9 +35,9 @@ export default function AboutPageClient() {
         imageAlt={L("Kigali at dusk", "Kigali au crépuscule", "黄昏时分的基加利")}
         title={L("About Bonet Elite Services", "À propos de Bonet Elite Services", "关于Bonet Elite Services")}
         lead={L(
-          "A firm in Kigali, founded in 2019, that sets up and runs the Rwandan side of foreign companies.",
-          "Un cabinet de Kigali, fondé en 2019, qui crée et gère l'activité rwandaise de sociétés étrangères.",
-          "一家2019年成立于基加利的公司，为外国企业设立并运营其在卢旺达的业务。"
+          "A firm in Kigali, founded in 2022, that sets up and runs the Rwandan side of foreign companies.",
+          "Un cabinet de Kigali, fondé en 2022, qui crée et gère l'activité rwandaise de sociétés étrangères.",
+          "一家2022年成立于基加利的公司，为外国企业设立并运营其在卢旺达的业务。"
         )}
         crumbs={[{ name: L("Home", "Accueil", "首页"), href: "/" }, { name: L("About", "À propos", "关于我们") }]}
         actions={

@@ -1,4 +1,4 @@
-import ServicesClient from "./ServicesClient";
+import ServicesClient, { type ServiceSummary } from "./ServicesClient";
 import { JsonLd } from "@/components/ui/kit";
 import { SERVICES } from "@/content/services";
 import { en } from "@/content/services/types";
@@ -23,11 +23,15 @@ const listJsonLd = {
   })),
 };
 
+// Only what the list shows. Importing SERVICES in the client file sent the full text of
+// every service page, in three languages, to each visitor.
+const summaries: ServiceSummary[] = SERVICES.map(({ path, image, title, lead }) => ({ path, image, title, lead }));
+
 export default function ServicesPage() {
   return (
     <>
       <JsonLd data={listJsonLd} />
-      <ServicesClient />
+      <ServicesClient services={summaries} />
     </>
   );
 }

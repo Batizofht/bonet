@@ -6,6 +6,7 @@ import { apiPost } from "@/lib/api";
 import { useScrollLock } from "@/lib/useScrollLock";
 import { MessageCircle, X, Send, Calendar, CheckCircle2, ChevronRight, MessageSquare } from "lucide-react";
 import WelcomeMessageAI from "./mesaai";
+import { ChatButton } from "./ChatButton";
 
 const BONET_WA = "250726300260";
 type Tab = "chat" | "book";
@@ -67,10 +68,11 @@ function fmt(text: string): React.ReactNode {
   });
 }
 
+/** Loaded when the visitor taps the chat button (components/ChatLauncher.tsx), so it starts open */
 const ChatBot = () => {
   const { i18n } = useTranslation();
   const lang = i18n.language;
-  const [showChat, setShowChat] = useState(false);
+  const [showChat, setShowChat] = useState(true);
   const [tab, setTab] = useState<Tab>("chat");
 
   // Chat
@@ -191,14 +193,7 @@ const ChatBot = () => {
     <>
       {/* Floating button */}
       {!showChat && (
-        <button
-          onClick={() => setShowChat(true)}
-          className="fixed bottom-5 right-5 z-40 flex h-12 items-center gap-2.5 rounded-full bg-ink-900 pl-4 pr-5 font-display text-[13.5px] font-semibold text-white shadow-[0_10px_30px_rgba(7,16,29,0.35)] ring-1 ring-white/10 transition-colors hover:bg-ink-700"
-          aria-label={L("Open chat", "Ouvrir la discussion", "打开聊天")}
-        >
-          <MessageCircle className="h-5 w-5 text-gold-500" />
-          {L("Chat with us", "Discuter", "在线咨询")}
-        </button>
+        <ChatButton onClick={() => setShowChat(true)} />
       )}
 
       {/* Chat window */}

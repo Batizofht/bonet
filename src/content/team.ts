@@ -6,9 +6,9 @@ export const TEAM = [
     role: { en: "Founder and Executive Chairman", fr: "Fondateur et président exécutif", ch: "创始人兼执行董事长" },
     image: "/image/Team/prince-bonfils-bimenyimana.jpg",
     bio: {
-      en: "Business strategist with executive experience in finance, operations and technology in Rwanda's private sector. He founded Bonet Elite Services in 2019 to give foreign investors one firm to deal with, from market entry to a working company.",
-      fr: "Stratège d'entreprise ayant exercé des fonctions de direction en finance, opérations et technologie dans le secteur privé rwandais. Il a fondé Bonet Elite Services en 2019 afin d'offrir aux investisseurs étrangers un interlocuteur unique, de l'entrée sur le marché à une société en activité.",
-      ch: "商业战略专家，曾在卢旺达私营部门担任财务、运营和技术领域的高级管理职务。2019年创立Bonet Elite Services，让外国投资者从进入市场到公司正式运营，只需与一家公司对接。",
+      en: "Business strategist with executive experience in finance, operations and technology in Rwanda's private sector. He founded Bonet Elite Services in 2022 to give foreign investors one firm to deal with, from market entry to a working company.",
+      fr: "Stratège d'entreprise ayant exercé des fonctions de direction en finance, opérations et technologie dans le secteur privé rwandais. Il a fondé Bonet Elite Services en 2022 afin d'offrir aux investisseurs étrangers un interlocuteur unique, de l'entrée sur le marché à une société en activité.",
+      ch: "商业战略专家，曾在卢旺达私营部门担任财务、运营和技术领域的高级管理职务。2022年创立Bonet Elite Services，让外国投资者从进入市场到公司正式运营，只需与一家公司对接。",
     },
     linkedin: "https://www.linkedin.com/in/prince-bonfils-bimenyimana",
   },

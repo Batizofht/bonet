@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from 'next/dynamic';
 import Navbar from "@/components/navbar";
 import { ToastProvider, ToastBridge } from "@/components/ui/toast";
 import PageLoader from "@/components/PageLoader";
@@ -14,9 +13,9 @@ import { whenIdle } from "@/lib/whenIdle";
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
-const ChatBot = dynamic(() => import("@/components/bot"), { ssr: false });
 // Server-rendered so crawlers see the footer's internal links
 import SuperFooterLazy from "@/components/Superfooter";
+import ChatLauncher from "@/components/ChatLauncher";
 import CookieBanner from "@/components/CookieBanner";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 
@@ -224,10 +223,6 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
 
   useEffect(startVisitorLang, []);
 
-  // The chat is a separate download; fetch it once the page itself is done
-  const [chat, setChat] = useState(false);
-  useEffect(() => whenIdle(() => setChat(true)), []);
-
   useEffect(() => {
     if (i18nReady()) {
       setReady(true);
@@ -278,7 +273,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
             <T en="Skip to content" fr="Aller au contenu" ch="跳至正文" />
           </a>
           <Navbar />
-          {chat && <ChatBot />}
+          <ChatLauncher />
           <WhatsAppFloat />
           <main id="main">{children}</main>
           <SuperFooterLazy />

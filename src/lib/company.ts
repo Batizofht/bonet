@@ -9,7 +9,7 @@ export const COMPANY = {
   name: "Bonet Elite Services",
   legalName: "Bonet Elite Services Ltd",
   /** The one founding year shown everywhere. Years in business are never written as a number. */
-  foundedYear: 2019,
+  foundedYear: 2022,
   /** From the RDB certificate of registration. In Rwanda the company code is also the tax number (TIN). */
   registrationNumber: "120479840",
   tin: "120479840",

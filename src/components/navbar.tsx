@@ -150,7 +150,7 @@ export default function Navbar() {
         <div className="container-x flex h-10 items-center justify-between">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-gold-500" />{L("Kigali, Rwanda", "Kigali, Rwanda", "卢旺达基加利")}</span>
-            <span className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 text-gold-500" />{L("Mon–Fri 09:00–17:00 · Sat 10:00–15:00 · WhatsApp 24/7", "Lun–Ven 09:00–17:00 · Sam 10:00–15:00 · WhatsApp 24/7", "周一至周五 09:00–17:00 · 周六 10:00–15:00 · WhatsApp 全天候")}</span>
+            <span className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 text-gold-500" />{L("Mon–Fri 09:00–17:00 · Sat 10:00–15:00", "Lun–Ven 09:00–17:00 · Sam 10:00–15:00", "周一至周五 09:00–17:00 · 周六 10:00–15:00")}</span>
           </div>
           <div className="flex items-center gap-6">
             <a href="tel:+250726300260" className="flex items-center gap-2 hover:text-white"><Phone className="h-3.5 w-3.5 text-gold-500" />+250 726 300 260</a>
