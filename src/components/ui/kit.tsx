@@ -183,7 +183,7 @@ export function PageHero({
 }) {
   return (
     <section className={cx("relative isolate flex items-end overflow-hidden bg-ink-950 text-white", size === "lg" ? "min-h-[620px]" : "min-h-[460px] md:min-h-[520px]")}>
-      <ImageTx src={image} alt={imageAlt} fill priority sizes="100vw" quality={72} className="-z-20 object-cover" style={{ objectPosition: position }} />
+      <ImageTx src={image} alt={imageAlt} fill priority sizes="100vw" quality={60} className="-z-20 object-cover" style={{ objectPosition: position }} />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(7,16,29,0.95)_0%,rgba(7,16,29,0.85)_38%,rgba(7,16,29,0.45)_72%,rgba(7,16,29,0.3)_100%),linear-gradient(0deg,rgba(7,16,29,0.9)_0%,rgba(7,16,29,0)_45%)]" />
       <Container className="pb-14 pt-24 md:pb-20">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">

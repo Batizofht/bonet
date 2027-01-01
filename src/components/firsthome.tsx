@@ -1,14 +1,14 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslation } from "react-i18next";
+import { useLang } from "@/components/T";
 import { ArrowRight } from "lucide-react";
 import BookingCards from "./CardHome";
 import { COMPANY } from "@/lib/company";
 
 export default function FirstHome() {
-  const { i18n } = useTranslation();
-  const L = (en: string, fr: string, ch: string) => (i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en);
+  const lang = useLang();
+  const L = (en: string, fr: string, ch: string) => (lang === "fr" ? fr : lang === "ch" ? ch : en);
 
   // Facts only: each one can be checked on this site or at the agency named
   const facts = [
@@ -28,7 +28,7 @@ export default function FirstHome() {
           priority
           fetchPriority="high"
           sizes="100vw"
-          quality={72}
+          quality={60}
           className="-z-20 object-cover object-[65%_center]"
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(7,16,29,0.96)_0%,rgba(7,16,29,0.86)_40%,rgba(7,16,29,0.4)_75%,rgba(7,16,29,0.25)_100%)]" />

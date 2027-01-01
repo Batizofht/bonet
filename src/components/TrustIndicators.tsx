@@ -1,13 +1,12 @@
 "use client";
-import { useTranslation } from "react-i18next";
 import { ArrowUpRight } from "lucide-react";
 import { AGENCIES } from "@/lib/company";
-import { Tx } from "@/components/T";
+import { Tx, useLang } from "@/components/T";
 
 /** The government bodies Bonet files with on clients' behalf */
 const TrustIndicators = () => {
-  const { i18n } = useTranslation();
-  const L = (en: string, fr: string, ch: string) => (i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en);
+  const lang = useLang();
+  const L = (en: string, fr: string, ch: string) => (lang === "fr" ? fr : lang === "ch" ? ch : en);
 
   return (
     <section className="border-t border-line bg-white py-14 md:py-20">

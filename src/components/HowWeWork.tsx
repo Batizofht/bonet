@@ -1,15 +1,15 @@
 "use client";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useLang } from "@/components/T";
 
 /**
  * The same three steps on every service page: a 30-minute call, a written
  * proposal within 48 hours, then the work itself.
  */
 export default function HowWeWork({ dark = false }: { dark?: boolean }) {
-  const { i18n } = useTranslation();
-  const L = (en: string, fr: string, ch: string) => (i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en);
+  const lang = useLang();
+  const L = (en: string, fr: string, ch: string) => (lang === "fr" ? fr : lang === "ch" ? ch : en);
 
   const steps = [
     {

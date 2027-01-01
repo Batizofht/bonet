@@ -1,12 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useTranslation } from "react-i18next";
 import { Facebook, Instagram, Twitter, Linkedin, Phone, Mail, MapPin, Clock } from "lucide-react";
 import { MARKETS } from "@/content/insights/markets";
 import { COMPANY } from "@/lib/company";
 import { isPendingReview } from "@/lib/review";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { Tx } from "@/components/T";
+import { Tx, useLang } from "@/components/T";
 
 const socials = [
   { Icon: Facebook, label: "Facebook", url: "https://www.facebook.com/profile.php?id=61579396603309&mibextid=ZbWKwL" },
@@ -20,8 +19,8 @@ function ColTitle({ children }: { children: React.ReactNode }) {
 }
 
 export default function SuperFooter() {
-  const { i18n } = useTranslation();
-  const L = (en: string, fr: string, ch: string) => (i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en);
+  const lang = useLang();
+  const L = (en: string, fr: string, ch: string) => (lang === "fr" ? fr : lang === "ch" ? ch : en);
 
   const services = [
     { href: "/business-registration", label: L("Company registration", "Immatriculation de société", "公司注册") },
@@ -45,7 +44,7 @@ export default function SuperFooter() {
   ];
 
   return (
-    <footer className="bg-ink-950 text-[14.5px] text-white/65" role="contentinfo">
+    <footer className="defer-footer bg-ink-950 text-[14.5px] text-white/65" role="contentinfo">
       <div className="container-x grid gap-12 pb-12 pt-16 md:grid-cols-2 md:pt-20 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1.25fr] lg:gap-10">
         <div>
           <img src="/assets/brand/bonet-logo.png" alt="Bonet Elite Services" width={327} height={128} loading="lazy" className="h-14 w-auto" />
@@ -80,6 +79,11 @@ export default function SuperFooter() {
             {company.map((s) => (
               <li key={s.href}><Link href={s.href} className="transition-colors hover:text-white">{s.label}</Link></li>
             ))}
+            <li>
+              <a href="https://inzira.co" target="_blank" rel="noopener" className="transition-colors hover:text-white">
+                {L("Inzira: cars for sale in Rwanda", "Inzira : voitures à vendre au Rwanda", "Inzira：卢旺达汽车买卖平台")}
+              </a>
+            </li>
           </ul>
         </div>
 

@@ -33,8 +33,9 @@ const nextConfig: NextConfig = {
   },
 
   images: {
-    formats: ['image/webp', 'image/avif'],
-    qualities: [70, 72, 75],
+    // AVIF came out larger than WebP at these qualities (measured on the hero and card photos)
+    formats: ['image/webp'],
+    qualities: [60, 70, 72, 75],
     remotePatterns: [
       {
         protocol: 'https',

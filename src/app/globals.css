@@ -235,3 +235,11 @@ details > summary::-webkit-details-marker { display: none; }
 /* Scroll entrance (fade only) — see ScrollReveal in LayoutWrapper */
 .js-reveal { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .js-reveal { opacity: 1 !important; } }
+
+/* Phones: lay out the sections below the screen only when the visitor gets near
+   them. The text stays in the page for search engines and find-in-page. Do not
+   use on a section that holds a fixed popup: it would be trapped inside. */
+@media (max-width: 767px) {
+  .defer-sections > section ~ section { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+  .defer-footer { content-visibility: auto; contain-intrinsic-size: auto 1750px; }
+}

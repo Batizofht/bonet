@@ -129,7 +129,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-scroll-behavior="smooth" className={`${heading.variable} ${body.variable}`}>
       <head>
         <meta name="google-site-verification" content="XmA718kfY8J4ixoy_mtJ-RWVR38ho1jxm4EycrG0pM0" />
-        <link rel="preconnect" href="https://api.bonet.rw" />
         {/* Consent bootstrap: everything starts denied until the visitor accepts
             in the cookie banner. A stored choice is replayed before any tag loads.
             Key must match CONSENT_KEY in components/CookieBanner.tsx. */}
@@ -147,18 +146,8 @@ window.__bonetConsent=null;try{var c=JSON.parse(localStorage.getItem('bonet_cook
       </head>
       <body>
         <LayoutWrapper>{children}</LayoutWrapper>
-        <noscript>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img height="1" width="1" style={{ display: "none" }} alt="" src="https://www.facebook.com/tr?id=1918347932949769&ev=PageView&noscript=1" />
-        </noscript>
-        {/* Deferred analytics — load after interactive, never block first paint */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-3BEG46CGMG" strategy="lazyOnload" />
-        <Script id="gtag-init" strategy="lazyOnload">
-          {`gtag('js', new Date());gtag('config', 'G-3BEG46CGMG');`}
-        </Script>
-        <Script id="fb-pixel" strategy="lazyOnload">
-          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('consent',(window.__bonetConsent&&window.__bonetConsent.marketing)?'grant':'revoke');fbq('init','1918347932949769');fbq('track','PageView');`}
-        </Script>
+        {/* Google Analytics and the Meta Pixel load from components/CookieBanner.tsx, once the
+            visitor has accepted cookies. Ahrefs sets no cookies, so it runs for everyone. */}
         <Script src="https://analytics.ahrefs.com/analytics.js" data-key="ZwyWK9S5Y9ynmnRi3oqhwQ" strategy="lazyOnload" />
       </body>
     </html>

@@ -19,7 +19,7 @@ export default function ServicePage({ content: c, children }: { content: Service
   const L = (e: string, f: string, z: string) => (lang === "fr" ? f : lang === "ch" ? z : e);
 
   return (
-    <>
+    <div className="defer-sections">
       <PageHero
         image={c.image}
         imageAlt={c.imageAlt}
@@ -84,6 +84,11 @@ export default function ServicePage({ content: c, children }: { content: Service
                 <li key={i} className="border-b border-line py-6">
                   <h3 className="text-[1.05rem] font-semibold text-ink-900">{tr(it.title)}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{tr(it.text)}</p>
+                  {it.link && (
+                    <a href={it.link.url} target="_blank" rel="noopener" className="mt-2 inline-block text-[15px] font-medium text-ink-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-700">
+                      {tr(it.link.label)}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -252,6 +257,6 @@ export default function ServicePage({ content: c, children }: { content: Service
         lead={tr(c.closing.lead)}
         actions={<WhatsAppButton variant="ghost-light" className="btn-lg">WhatsApp</WhatsAppButton>}
       />
-    </>
+    </div>
   );
 }

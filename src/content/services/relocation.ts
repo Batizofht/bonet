@@ -68,6 +68,7 @@ export const RELOCATION: ServiceContent = {
       {
         title: { en: "Transport", fr: "Transport", ch: "出行" },
         text: { en: "Airport pickup, a car and driver for the first weeks, and help with buying or leasing a vehicle.", fr: "Accueil à l'aéroport, voiture avec chauffeur les premières semaines et aide à l'achat ou à la location d'un véhicule.", ch: "机场接机，最初几周配备车辆和司机，并协助购车或租车。" },
+        link: { label: { en: "Cars for sale on Inzira, our marketplace", fr: "Voitures à vendre sur Inzira, notre plateforme", ch: "在我们的平台Inzira上查看在售车辆" }, url: "https://inzira.co/explore" },
       },
     ],
   },

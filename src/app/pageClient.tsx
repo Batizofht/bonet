@@ -17,12 +17,12 @@ export type HomeBlog = {
 
 export default function HomePageClient({ blogs }: { blogs: HomeBlog[] }) {
   return (
-    <>
+    <div className="defer-sections">
       <FirstHome />
       <WhyChooseBonet />
       <TrustIndicators />
       <FeaturedResources blogs={blogs} />
       <FAQ />
-    </>
+    </div>
   );
 }

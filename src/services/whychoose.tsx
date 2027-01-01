@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useLang } from "@/components/T";
 import HowWeWork from "@/components/HowWeWork";
 
 const SOURCES = {
@@ -12,9 +12,9 @@ const SOURCES = {
 
 /** Homepage: the rules investors ask about, with the agency that sets each one */
 const WhyRwandaSection = () => {
-  const { i18n } = useTranslation();
+  const lang = useLang();
   const L = (en: string, fr: string, ch: string) =>
-    i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en;
+    lang === "fr" ? fr : lang === "ch" ? ch : en;
 
   const rows: { topic: string; rule: string; source: keyof typeof SOURCES }[] = [
     {

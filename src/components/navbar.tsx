@@ -60,6 +60,13 @@ export default function Navbar() {
   const pathname = usePathname();
   const [menu, setMenu] = useState<null | "services" | "insights">(null);
   const [drawer, setDrawer] = useState(false);
+  // The phone menu is built the first time it is opened. While it sat closed in
+  // the page, every visit downloaded the six pages it links to.
+  const [drawerBuilt, setDrawerBuilt] = useState(false);
+  const openDrawer = () => {
+    setDrawerBuilt(true);
+    setDrawer(true);
+  };
   const [drawerView, setDrawerView] = useState<"main" | "services" | "insights">("main");
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -184,7 +191,7 @@ export default function Navbar() {
               className="group flex h-11 items-center gap-3 pl-2 font-display text-[12.5px] font-semibold uppercase tracking-[0.14em] text-white lg:hidden"
               onClick={() => {
                 setDrawerView("main");
-                setDrawer(true);
+                openDrawer();
               }}
               aria-label={t("quickButtons.ariaLabels.openMenu")}
               aria-expanded={drawer}
@@ -205,7 +212,7 @@ export default function Navbar() {
               <div className="flex flex-col gap-3 bg-ink-700/60 p-8">
                 <p className="font-display text-[1.2rem] font-semibold leading-snug text-white">{L("One team, from registration to daily operations", "Une seule équipe, de l’immatriculation aux opérations", "一个团队，从注册到日常运营")}</p>
                 <p className="text-[14px] leading-relaxed text-white/60">{L("Every service starts with a 30-minute call and a written proposal within 48 hours.", "Chaque service commence par un appel de 30 minutes et une proposition écrite sous 48 heures.", "每项服务都从30分钟通话开始，48小时内提供书面方案。")}</p>
-                <Link href="/services" className="mt-auto inline-flex items-center gap-2 pt-4 font-display text-[14px] font-semibold text-white hover:text-gold-400">
+                <Link prefetch={menu === "services" ? undefined : false} href="/services" className="mt-auto inline-flex items-center gap-2 pt-4 font-display text-[14px] font-semibold text-white hover:text-gold-400">
                   {t("menu.exploreAllServices")}<ArrowRight className="h-4 w-4 text-gold-500" />
                 </Link>
               </div>
@@ -216,7 +223,7 @@ export default function Navbar() {
                     <ul className="mt-2">
                       {g.items.map((it) => (
                         <li key={it.label}>
-                          <Link href={it.href} className="-mx-3 block rounded-md px-3 py-2 transition-colors hover:bg-white/[0.04]">
+                          <Link prefetch={menu === "services" ? undefined : false} href={it.href} className="-mx-3 block rounded-md px-3 py-2 transition-colors hover:bg-white/[0.04]">
                             <span className="block text-[14px] font-medium text-white/90">{it.label}</span>
                             <span className="mt-0.5 block text-[12.5px] leading-snug text-white/50">{it.description}</span>
                           </Link>
@@ -226,7 +233,7 @@ export default function Navbar() {
                   </div>
                 ))}
               </div>
-              <Link href="/business-registration" className="group relative isolate flex flex-col justify-end p-6 text-white">
+              <Link prefetch={menu === "services" ? undefined : false} href="/business-registration" className="group relative isolate flex flex-col justify-end p-6 text-white">
                 <Image src="/assets/images/rdb2.jpg" alt={L("Rwanda Development Board, Kigali", "Rwanda Development Board, Kigali", "基加利的卢旺达发展局")} fill sizes="260px" className="-z-20 object-cover" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950/95 via-ink-950/55 to-ink-950/10" />
                 <span className="eyebrow eyebrow-light">RDB</span>
@@ -244,14 +251,14 @@ export default function Navbar() {
               <div className="flex flex-col gap-3 bg-ink-700/60 p-8">
                 <p className="eyebrow eyebrow-light">{L("Insights", "Guides", "洞察")}</p>
                 <p className="font-display text-[1.2rem] font-semibold leading-snug text-white">{L("Guides for investors, by market", "Guides pour investisseurs, par marché", "按市场分类的投资指南")}</p>
-                <Link href="/blogs" className="mt-auto inline-flex items-center gap-2 pt-4 font-display text-[14px] font-semibold text-white hover:text-gold-400">
+                <Link prefetch={menu === "insights" ? undefined : false} href="/blogs" className="mt-auto inline-flex items-center gap-2 pt-4 font-display text-[14px] font-semibold text-white hover:text-gold-400">
                   {L("All articles", "Tous les articles", "全部文章")}<ArrowRight className="h-4 w-4 text-gold-500" />
                 </Link>
               </div>
               <ul className="grid grid-cols-3 gap-x-8 gap-y-1 p-8">
                 {MARKETS.map((m) => (
                   <li key={m.slug}>
-                    <Link href={`/${m.slug}`} className="-mx-3 block rounded-md px-3 py-3 transition-colors hover:bg-white/[0.04]">
+                    <Link prefetch={menu === "insights" ? undefined : false} href={`/${m.slug}`} className="-mx-3 block rounded-md px-3 py-3 transition-colors hover:bg-white/[0.04]">
                       <span className="block text-[11.5px] font-semibold uppercase tracking-[0.12em] text-gold-500"><Tx t={m.place} /></span>
                       <span className="mt-1 block text-[14px] font-medium text-white/90"><Tx t={m.label} /></span>
                     </Link>
@@ -272,6 +279,7 @@ export default function Navbar() {
           aria-hidden={!drawer}
           className={`fixed right-0 top-0 z-[70] flex h-[100dvh] w-[88vw] max-w-[380px] flex-col bg-ink-900 text-white shadow-2xl transition-[translate,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${drawer ? "visible translate-x-0" : "invisible translate-x-full"}`}
         >
+          {drawerBuilt && (<>
           <div className="flex h-[78px] items-center justify-between border-b border-white/10 px-5">
             <img src={LOGO} alt="Bonet Elite" width={327} height={128} className="h-10 w-auto" />
             <button type="button" onClick={() => setDrawer(false)} className="flex h-10 items-center gap-2 font-display text-[12.5px] font-semibold uppercase tracking-[0.14em] text-white/80 hover:text-white" aria-label={L("Close menu", "Fermer le menu", "关闭菜单")}>
@@ -347,6 +355,7 @@ export default function Navbar() {
               ))}
             </div>
           </div>
+          </>)}
         </div>
       </div>
     </>

@@ -13,7 +13,7 @@ export type ServiceContent = {
   intro: Txt[];
   /** Key figures with the agency that publishes them */
   facts?: { heading: Txt; rows: { label: Txt; value: Txt; source?: { name: string; url: string } }[]; note?: Txt };
-  includes?: { heading: Txt; lead?: Txt; items: { title: Txt; text: Txt }[] };
+  includes?: { heading: Txt; lead?: Txt; items: { title: Txt; text: Txt; link?: { label: Txt; url: string } }[] };
   /** A plain comparison table, e.g. incentives or permit classes */
   table?: { heading: Txt; lead?: Txt; columns: Txt[]; rows: Txt[][]; note?: Txt };
   /** Photo cards, e.g. neighbourhoods or places. Real photographs only. */

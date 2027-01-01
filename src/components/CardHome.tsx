@@ -1,13 +1,13 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslation } from "react-i18next";
+import { useLang } from "@/components/T";
 import { ArrowRight } from "lucide-react";
 
 /** Homepage service overview: four full-photo cards with rounded corners */
 export default function BookingCards() {
-  const { i18n } = useTranslation();
-  const L = (en: string, fr: string, ch: string) => (i18n.language === "fr" ? fr : i18n.language === "ch" ? ch : en);
+  const lang = useLang();
+  const L = (en: string, fr: string, ch: string) => (lang === "fr" ? fr : lang === "ch" ? ch : en);
 
   const services = [
     {
@@ -76,7 +76,7 @@ export default function BookingCards() {
               href={s.route}
               className="group relative isolate flex min-h-[400px] flex-col justify-end overflow-hidden rounded-[14px] p-7 text-white"
             >
-              <Image src={s.image} alt={s.alt} fill sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw" className="-z-20 object-cover" />
+              <Image src={s.image} alt={s.alt} fill quality={60} sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw" className="-z-20 object-cover" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-ink-950/70 to-ink-950/5" />
               <h3 className="text-[1.25rem] font-semibold leading-snug text-white">{s.title}</h3>
               <p className="mt-3 text-[14.5px] leading-relaxed text-white/75">{s.description}</p>

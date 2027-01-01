@@ -8,6 +8,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import i18n, { startVisitorLang } from "../../i18n";
 import T from "@/components/T";
+import { whenIdle } from "@/lib/whenIdle";
 
 // SSR-safe: never runs useLayoutEffect during prerender (no React warning)
 const useIsomorphicLayoutEffect =
@@ -96,6 +97,8 @@ function ScrollReveal() {
   useIsomorphicLayoutEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Not on phones: preparing the fade cost more time there than the rest of the page
+    if (window.innerWidth < 768) return;
 
     const decided = new Set<HTMLElement>(); // every block already handled
     // Hidden blocks, each held at opacity 0 by a Web Animation. No class or
@@ -167,10 +170,7 @@ function ScrollReveal() {
 
     const scan = () => {
       const vh = window.innerHeight;
-      // Phones: animate bigger groups. Every animated block costs a GPU
-      // layer + repaint, and a short screen would otherwise split a page
-      // into dozens of them (measured: that is what made phone scroll stutter).
-      splitAt = vh * (window.innerWidth < 768 ? 1.8 : 0.9);
+      splitAt = vh * 0.9;
       const offset = navigated ? window.scrollY : 0;
       const blocks: HTMLElement[] = [];
       Array.from(document.body.children).forEach((root) => {
@@ -187,7 +187,11 @@ function ScrollReveal() {
       });
     };
 
-    scan();
+    // On the first load, wait until the page is ready to use: measuring every
+    // block straight away held up the phone. Blocks below the screen can wait.
+    let cancelFirstScan = () => {};
+    if (navigated) scan();
+    else cancelFirstScan = whenIdle(scan);
     // Catch content that mounts later (lazy sections, API data). Debounced
     // so React updates never trigger a layout read on every frame.
     let timer = 0;
@@ -199,6 +203,7 @@ function ScrollReveal() {
     mo.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      cancelFirstScan();
       clearTimeout(timer);
       io.disconnect();
       mo.disconnect();
@@ -218,6 +223,10 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   const [ready, setReady] = useState(i18nReady);
 
   useEffect(startVisitorLang, []);
+
+  // The chat is a separate download; fetch it once the page itself is done
+  const [chat, setChat] = useState(false);
+  useEffect(() => whenIdle(() => setChat(true)), []);
 
   useEffect(() => {
     if (i18nReady()) {
@@ -269,7 +278,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
             <T en="Skip to content" fr="Aller au contenu" ch="跳至正文" />
           </a>
           <Navbar />
-          <ChatBot />
+          {chat && <ChatBot />}
           <WhatsAppFloat />
           <main id="main">{children}</main>
           <SuperFooterLazy />

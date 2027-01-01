@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { whenIdle } from "@/lib/whenIdle";
 
 export const CONSENT_KEY = "bonet_cookie_consent";
 
@@ -23,10 +24,53 @@ function apply(c: Consent) {
   window.fbq?.("consent", c.marketing ? "grant" : "revoke");
 }
 
+const GA_ID = "G-3BEG46CGMG";
+const PIXEL_ID = "1918347932949769";
+
+function addScript(src: string) {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = src;
+  document.head.appendChild(s);
+}
+
+let analyticsLoaded = false;
+let pixelLoaded = false;
+
 /**
- * Cookie notice. Analytics and the Meta Pixel start in "denied" mode
- * (see the consent bootstrap in layout.tsx) and only switch on after
- * the visitor accepts. The choice is remembered in localStorage.
+ * Loads only what the visitor agreed to. Before consent these scripts could
+ * record nothing, yet they kept a phone busy for about three seconds.
+ */
+function loadTags(c: Consent) {
+  if (c.analytics && !analyticsLoaded) {
+    analyticsLoaded = true;
+    window.gtag?.("js", new Date());
+    window.gtag?.("config", GA_ID);
+    addScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`);
+  }
+  if (c.marketing && !pixelLoaded) {
+    pixelLoaded = true;
+    // Meta's standard queue: calls made before the script arrives are kept and replayed
+    const fbq: any = function (...args: unknown[]) {
+      if (fbq.callMethod) fbq.callMethod(...args);
+      else fbq.queue.push(args);
+    };
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = "2.0";
+    fbq.queue = [];
+    window.fbq = fbq;
+    (window as any)._fbq = fbq;
+    fbq("init", PIXEL_ID);
+    fbq("track", "PageView");
+    addScript("https://connect.facebook.net/en_US/fbevents.js");
+  }
+}
+
+/**
+ * Cookie notice. Google Analytics and the Meta Pixel are not loaded until the
+ * visitor accepts (the consent defaults are set in layout.tsx). The choice is
+ * remembered in localStorage.
  */
 export default function CookieBanner() {
   const { i18n } = useTranslation();
@@ -40,6 +84,7 @@ export default function CookieBanner() {
         const tm = setTimeout(() => setOpen(true), 800);
         return () => clearTimeout(tm);
       }
+      return whenIdle(() => loadTags(saved));
     } catch {
       setOpen(true);
     }
@@ -51,6 +96,7 @@ export default function CookieBanner() {
       localStorage.setItem(CONSENT_KEY, JSON.stringify(c));
     } catch {}
     apply(c);
+    loadTags(c);
     setOpen(false);
   };
 

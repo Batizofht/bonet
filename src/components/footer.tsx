@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useLang } from "@/components/T";
 import { CtaBand, FaqList, WhatsAppButton } from "./ui/kit";
 import { HOME_FAQS } from "@/content/home-faq";
 
@@ -11,8 +11,7 @@ import { HOME_FAQS } from "@/content/home-faq";
  * match the FAQ structured data written in app/page.tsx.
  */
 export default function FAQ() {
-  const { i18n } = useTranslation();
-  const lang = i18n.language === "fr" ? "fr" : i18n.language === "ch" ? "ch" : "en";
+  const lang = useLang();
   const L = (en: string, fr: string, ch: string) => (lang === "fr" ? fr : lang === "ch" ? ch : en);
 
   return (
